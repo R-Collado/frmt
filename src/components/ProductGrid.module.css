@@ -1,0 +1,94 @@
+.featured, .collection {
+  margin-inline: var(--edge);
+  padding-block-end: 10svh;
+}
+.featured {
+  border-top: 1px solid var(--ink);
+  padding-top: clamp(24px, 3vw, 56px);
+}
+.collection { padding-top: calc(var(--bar) + 6svh) }
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gutter);
+  margin-bottom: clamp(24px, 3vw, 56px);
+}
+.heading :is(h1, h2), .dialog h2 {
+  font-size: var(--heading);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  margin: 0;
+}
+.heading a {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--label);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.heading a span { border-bottom: 1px solid; line-height: 1.25 }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 72px) var(--gutter);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.card {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.08;
+  background: var(--stone);
+}
+.photo img { object-fit: cover }
+.plus {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  width: clamp(18px, 2vw, 32px);
+  aspect-ratio: 1;
+  background:
+    linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+@media (hover: hover) {
+  .plus { opacity: 0 }
+  .card:is(:hover, :focus-visible) .plus { opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plus { transition: opacity var(--frame-time) var(--ease) }
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: clamp(8px, 1vw, 16px);
+  font-size: var(--label);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: none;
+  width: min(90vw, 32rem);
+  padding: clamp(20px, 3vw, 44px);
+  font-size: 1.125rem;
+}
+.dialog::backdrop { background: rgb(0 0 0 / 40%) }
+.dialog form { text-align: right }
+.dialog button { font: var(--nav) var(--technical), monospace; text-transform: uppercase }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .caption span:last-child { color: var(--secondary) }
+}

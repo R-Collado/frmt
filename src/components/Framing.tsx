@@ -1,0 +1,116 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const smooth = (fraction: number) => {
+  const x = Math.max(0, Math.min(1, fraction));
+  return x * x * (3 - 2 * x);
+};
+
+function targetFor(node: EventTarget | null) {
+  return node instanceof Element
+    ? node.closest("a, button")?.querySelector<HTMLElement>("[data-frame]") ?? null
+    : null;
+}
+
+export function Framing() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const frame = ref.current!;
+    const body = document.body;
+    const logo = body.querySelector<HTMLElement>("[data-logo]")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const portraitLayout = matchMedia("(max-width: 760px)");
+    const delay = parseFloat(getComputedStyle(body).getPropertyValue("--return-delay"));
+    let hovered: HTMLElement | null = null;
+    let focused: HTMLElement | null = null;
+    let previous: HTMLElement | null = null;
+    let pending = 0;
+    let timer: number | undefined;
+    let previousProgress = -1;
+    let previousMobile = portraitLayout.matches;
+
+    function update() {
+      pending = 0;
+      const track = body.querySelector<HTMLElement>("[data-hero]");
+      const photo = track?.querySelector<HTMLElement>("[data-photo]");
+      const bounds = track?.getBoundingClientRect();
+      // The sticky stage occupies half the track. The other half is scroll travel.
+      const p = !bounds || reduced.matches ? 1 : smooth(-bounds.top / (bounds.height / 2));
+      if (p !== previousProgress || previousMobile !== portraitLayout.matches) {
+        previousMobile = portraitLayout.matches;
+        body.style.setProperty("--p", String(p));
+        body.toggleAttribute("data-dark-copy", p >= (previousMobile ? .25 : .45));
+        previousProgress = p;
+      }
+
+      // Read the new crop once, then write the fixed overlay in viewport coordinates.
+      const crop = p > .46 ? photo?.getBoundingClientRect() : null;
+      const idle = photo && crop && crop.bottom > 0 ? photo : logo;
+      const target = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : idle;
+      const rect = target === photo && crop ? crop : target.getBoundingClientRect();
+      const gap = target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51) : 6;
+      frame.classList.toggle("move", !!previous && previous !== target && !reduced.matches);
+      frame.toggleAttribute("data-photo", target === photo);
+      frame.style.transform = "translate3d(" + (rect.left - gap) + "px," + (rect.top - gap) + "px,0)";
+      frame.style.width = rect.width + gap * 2 + "px";
+      frame.style.height = rect.height + gap * 2 + "px";
+      previous = target;
+    }
+
+    function schedule() {
+      if (!pending && !document.hidden) pending = requestAnimationFrame(update);
+    }
+
+    function pointer(event: PointerEvent) {
+      if (event.pointerType === "touch") return;
+      const next = targetFor(event.type === "pointerover" ? event.target : event.relatedTarget);
+      clearTimeout(timer);
+      if (next === hovered) return;
+      if (next || reduced.matches) {
+        hovered = next;
+        schedule();
+      } else {
+        timer = window.setTimeout(() => { hovered = null; schedule(); }, delay);
+      }
+    }
+
+    function focus(event: FocusEvent) {
+      focused = event.type === "focusin" && event.target instanceof Element &&
+        event.target.matches(":focus-visible") ? targetFor(event.target) : null;
+      schedule();
+    }
+
+    function visibility() {
+      body.toggleAttribute("data-paused", document.hidden);
+      schedule();
+    }
+
+    const controller = new AbortController();
+    const options = { signal: controller.signal, passive: true };
+    window.addEventListener("scroll", schedule, options);
+    window.addEventListener("resize", schedule, options);
+    reduced.addEventListener("change", schedule, options);
+    document.addEventListener("visibilitychange", visibility, options);
+    document.addEventListener("pointerover", pointer, options);
+    document.addEventListener("pointerout", pointer, options);
+    document.addEventListener("focusin", focus, options);
+    document.addEventListener("focusout", focus, options);
+    document.fonts.addEventListener("loadingdone", schedule, options);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(body);
+    const mounts = new MutationObserver(schedule);
+    mounts.observe(body, { childList: true, subtree: true });
+    visibility();
+    return () => {
+      controller.abort();
+      observer.disconnect();
+      mounts.disconnect();
+      cancelAnimationFrame(pending);
+      clearTimeout(timer);
+    };
+  }, []);
+
+  return <div ref={ref} className="frmt-frame" aria-hidden="true" />;
+}

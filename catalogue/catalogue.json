@@ -1,0 +1,290 @@
+{
+  "currency": "EUR",
+  "products": [
+    {
+      "name": "Stoneware Mug",
+      "slug": "stoneware-mug",
+      "category": "drinkware",
+      "priceCents": 2400,
+      "description": "A speckled mug with a generous handle for morning coffee.",
+      "materials": [
+        "Glazed ceramic"
+      ],
+      "variants": [
+        {
+          "sku": "stoneware-mug-natural",
+          "color": "Natural"
+        },
+        {
+          "sku": "stoneware-mug-graphite",
+          "color": "Graphite"
+        },
+        {
+          "sku": "stoneware-mug-burnt-orange",
+          "color": "Burnt Orange"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/stoneware-mug.webp",
+          "alt": "Stoneware Mug in natural",
+          "placeholder": true
+        }
+      ],
+      "featured": true,
+      "related": [
+        "glass-tumbler",
+        "stackable-cup"
+      ]
+    },
+    {
+      "name": "Glass Tumbler",
+      "slug": "glass-tumbler",
+      "category": "drinkware",
+      "priceCents": 1600,
+      "description": "A straight-sided glass with a thick base for water or iced coffee.",
+      "materials": [
+        "Glass"
+      ],
+      "variants": [
+        {
+          "sku": "glass-tumbler-olive",
+          "color": "Olive"
+        },
+        {
+          "sku": "glass-tumbler-smoke",
+          "color": "Smoke"
+        },
+        {
+          "sku": "glass-tumbler-clear",
+          "color": "Clear"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/glass-tumbler.webp",
+          "alt": "Glass Tumbler in olive",
+          "placeholder": true
+        }
+      ],
+      "featured": true,
+      "related": [
+        "stoneware-mug",
+        "stackable-cup"
+      ]
+    },
+    {
+      "name": "Stackable Cup",
+      "slug": "stackable-cup",
+      "category": "drinkware",
+      "priceCents": 1800,
+      "description": "A compact porcelain cup for short coffees and small shelves.",
+      "materials": [
+        "Porcelain"
+      ],
+      "variants": [
+        {
+          "sku": "stackable-cup-ivory",
+          "color": "Ivory"
+        },
+        {
+          "sku": "stackable-cup-graphite",
+          "color": "Graphite"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/stackable-cup.webp",
+          "alt": "Stackable Cup in ivory",
+          "placeholder": true
+        }
+      ],
+      "featured": false,
+      "related": [
+        "stoneware-mug",
+        "glass-tumbler"
+      ]
+    },
+    {
+      "name": "Table Clock",
+      "slug": "table-clock",
+      "category": "living",
+      "priceCents": 4200,
+      "description": "A small analogue clock with a clean dial for a desk or bedside table.",
+      "materials": [
+        "ABS plastic"
+      ],
+      "variants": [
+        {
+          "sku": "table-clock-ivory",
+          "color": "Ivory"
+        },
+        {
+          "sku": "table-clock-graphite",
+          "color": "Graphite"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/table-clock.webp",
+          "alt": "Table Clock in ivory",
+          "placeholder": true
+        }
+      ],
+      "featured": false,
+      "related": [
+        "desk-organizer",
+        "storage-box"
+      ]
+    },
+    {
+      "name": "Desk Organizer",
+      "slug": "desk-organizer",
+      "category": "living",
+      "priceCents": 2800,
+      "description": "Divided compartments keep pens, cables and small tools within reach.",
+      "materials": [
+        "Recycled plastic"
+      ],
+      "variants": [
+        {
+          "sku": "desk-organizer-stone",
+          "color": "Stone"
+        },
+        {
+          "sku": "desk-organizer-graphite",
+          "color": "Graphite"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/desk-organizer.webp",
+          "alt": "Desk Organizer in stone",
+          "placeholder": true
+        }
+      ],
+      "featured": false,
+      "related": [
+        "table-clock",
+        "storage-box"
+      ]
+    },
+    {
+      "name": "Storage Box",
+      "slug": "storage-box",
+      "category": "living",
+      "priceCents": 2200,
+      "description": "A lidded box with translucent sides so you can see what’s inside.",
+      "materials": [
+        "Polypropylene"
+      ],
+      "variants": [
+        {
+          "sku": "storage-box-frosted",
+          "color": "Frosted"
+        },
+        {
+          "sku": "storage-box-smoke",
+          "color": "Smoke"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/storage-box.webp",
+          "alt": "Storage Box in frosted",
+          "placeholder": true
+        }
+      ],
+      "featured": false,
+      "related": [
+        "desk-organizer",
+        "table-clock"
+      ]
+    },
+    {
+      "name": "Analog Watch",
+      "slug": "analog-watch",
+      "category": "accessories",
+      "priceCents": 8900,
+      "description": "A black dial and silver link bracelet for everyday wear.",
+      "materials": [
+        "Stainless steel"
+      ],
+      "variants": [
+        {
+          "sku": "analog-watch-silver",
+          "color": "Silver"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/analog-watch.webp",
+          "alt": "Analog Watch in silver",
+          "placeholder": true
+        }
+      ],
+      "featured": false,
+      "related": [
+        "signet-ring",
+        "table-clock"
+      ]
+    },
+    {
+      "name": "Signet Ring",
+      "slug": "signet-ring",
+      "category": "accessories",
+      "priceCents": 6800,
+      "description": "A smooth silver band with a flat oval face.",
+      "materials": [
+        "Sterling silver"
+      ],
+      "variants": [
+        {
+          "sku": "signet-ring-silver",
+          "color": "Silver"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/signet-ring.webp",
+          "alt": "Signet Ring in silver",
+          "placeholder": true
+        }
+      ],
+      "featured": true,
+      "related": [
+        "analog-watch",
+        "glass-tumbler"
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "name": "Morning Ritual",
+      "slug": "morning-ritual",
+      "products": [
+        "stoneware-mug",
+        "glass-tumbler"
+      ],
+      "priceCents": 3600
+    },
+    {
+      "name": "Workspace",
+      "slug": "workspace",
+      "products": [
+        "table-clock",
+        "desk-organizer"
+      ],
+      "priceCents": 6400
+    },
+    {
+      "name": "Daily Essentials",
+      "slug": "daily-essentials",
+      "products": [
+        "analog-watch",
+        "signet-ring"
+      ],
+      "priceCents": 14500
+    }
+  ]
+}

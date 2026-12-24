@@ -1,0 +1,7 @@
+.frmt-frame{pointer-events:none;position:fixed;z-index:50;top:0;left:0;--l:9px;--d:2px;--s:linear-gradient(var(--orange),var(--orange));background:var(--s) top left,var(--s) top right,var(--s) bottom left,var(--s) bottom right;background-size:var(--l) var(--d);background-repeat:no-repeat}
+.frmt-frame:before{content:'';position:absolute;inset:0;background:inherit;background-size:var(--d) var(--l)}
+.frmt-frame.move{transition:transform var(--frame-time) var(--ease),width var(--frame-time) var(--ease),height var(--frame-time) var(--ease)}
+.frmt-grain{content:'';position:fixed;inset:-100px;pointer-events:none;z-index:30;background-image:url("/frmt/grain.png");opacity:.048;animation:grain 1s steps(8) infinite}
+.frmt-grain[hidden]{display:none}
+@keyframes grain{to{transform:translate(93px,-67px)}}
+@media(prefers-reduced-motion:reduce){.frmt-grain,.frmt-frame.move{animation:none;transition:none}}

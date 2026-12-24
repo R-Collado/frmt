@@ -1,0 +1,14 @@
+@font-face { font-family:Jost; src:url('/frmt/fonts/jost.ttf') format('truetype'); font-weight:400; font-display:swap; }
+@font-face { font-family:'DM Mono'; src:url('/frmt/fonts/dm-mono.ttf') format('truetype'); font-weight:400; font-display:swap; }
+:root {
+  --paper:#f7f3eb; --stone:#e6e1d7; --ink:#20201e; --secondary:#605d57; --orange:#d95519;
+  --body:Jost,sans-serif; --technical:'DM Mono',monospace;
+  --display:clamp(48px,7.3vw,132px); --heading:clamp(31px,3.8vw,72px);
+  --label:clamp(16px,1.65vw,32px); --nav:clamp(13px,1.05vw,19px);
+  --edge:6.1vw; --gutter:clamp(12px,1.5vw,28px);
+  --frame-time:220ms; --return-delay:120ms; --ease:cubic-bezier(.22,.75,.22,1);
+}
+@media (max-width:760px) { :root { --edge:5.5vw; } }
+@media (prefers-reduced-motion:reduce) {
+  :root { --frame-time:0ms; --return-delay:0ms; }
+}
