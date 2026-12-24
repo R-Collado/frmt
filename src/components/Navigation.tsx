@@ -16,7 +16,7 @@ export function Navigation() {
   return (
     <nav className={styles.nav} aria-label="Main">
       <a href="/#home" aria-label="frmt home">
-        <Image data-frame data-logo src="/frmt/frmt-logo.svg" width={48} height={48}
+        <Image data-frame data-logo src="/images/brand/logo.svg" width={48} height={48}
           loading="eager" alt="frmt" />
       </a>
       <div className={styles.categories}>{categories}</div>

@@ -26,7 +26,7 @@
       ],
       "gallery": [
         {
-          "src": "images/stoneware-mug.webp",
+          "src": "images/products/stoneware-mug/main.webp",
           "alt": "Stoneware Mug in natural",
           "placeholder": true
         }
@@ -62,7 +62,7 @@
       ],
       "gallery": [
         {
-          "src": "images/glass-tumbler.webp",
+          "src": "images/products/glass-tumbler/main.webp",
           "alt": "Glass Tumbler in olive",
           "placeholder": true
         }
@@ -94,7 +94,7 @@
       ],
       "gallery": [
         {
-          "src": "images/stackable-cup.webp",
+          "src": "images/products/stackable-cup/main.webp",
           "alt": "Stackable Cup in ivory",
           "placeholder": true
         }
@@ -126,7 +126,7 @@
       ],
       "gallery": [
         {
-          "src": "images/table-clock.webp",
+          "src": "images/products/table-clock/main.webp",
           "alt": "Table Clock in ivory",
           "placeholder": true
         }
@@ -158,7 +158,7 @@
       ],
       "gallery": [
         {
-          "src": "images/desk-organizer.webp",
+          "src": "images/products/desk-organizer/main.webp",
           "alt": "Desk Organizer in stone",
           "placeholder": true
         }
@@ -190,7 +190,7 @@
       ],
       "gallery": [
         {
-          "src": "images/storage-box.webp",
+          "src": "images/products/storage-box/main.webp",
           "alt": "Storage Box in frosted",
           "placeholder": true
         }
@@ -218,7 +218,7 @@
       ],
       "gallery": [
         {
-          "src": "images/analog-watch.webp",
+          "src": "images/products/analog-watch/main.webp",
           "alt": "Analog Watch in silver",
           "placeholder": true
         }
@@ -246,7 +246,7 @@
       ],
       "gallery": [
         {
-          "src": "images/signet-ring.webp",
+          "src": "images/products/signet-ring/main.webp",
           "alt": "Signet Ring in silver",
           "placeholder": true
         }

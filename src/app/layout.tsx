@@ -11,7 +11,7 @@ const mono = localFont({ src: "../../public/frmt/fonts/dm-mono.ttf", weight: "40
 export const metadata: Metadata = {
   title: { default: "Everyday objects | frmt", template: "%s | frmt" },
   description: "Explore frmt’s collection of drinkware, living objects and accessories for everyday use.",
-  icons: { icon: "/frmt/frmt-logo.svg" },
+  icons: { icon: "/images/brand/logo.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -8,7 +8,7 @@ export default function Home() {
       <section data-hero className={styles.track}>
         <div className={styles.stage}>
           <div className={styles.photo} data-photo>
-            <Image src="/frmt/window.webp" fill sizes="100vw" loading="eager"
+            <Image src="/images/homepage/hero.webp" fill sizes="100vw" loading="eager"
               fetchPriority="high" alt="A hand lifts a stoneware mug beside an olive glass on a sunlit windowsill" />
           </div>
           <div className={styles.copy}>

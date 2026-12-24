@@ -32,9 +32,16 @@ Treat placeholder content with the same care as production commerce content. Pre
 
 - Read `frmt-kit/README.md` and inspect relevant references before visual changes. T5 governs typography and proportions, N4b the camera navigation and divider, A4 scroll choreography only, and N4b-B1 the featured grid and hover plus. Keep B3 for the later combos feature. Use the supplied outlined logo, separate orange corners and currentColor icons. Avoid extra accents, decorative numbering and rounded dashboard panels.
 - Use the supplied starter tokens and effects. Load only required local faces with `next/font/local` and retain licences. Use uppercase DM Mono for navigation and regular Jost for titles and body. Match fallback metrics and check wrapping during font swap.
-- Keep references, prototypes and source JSON outside public assets and client bundles. Serve production kit assets under `/frmt/` and gallery paths as `/` plus the catalogue src. Avoid duplicate requests and defer noncritical resources.
-- Use `next/image` where appropriate. Reserve intrinsic dimensions or a stable aspect ratio and match `sizes` to actual grid widths and gutters. Make the LCP hero discoverable in initial HTML with eager loading and appropriate fetch priority. Check the production waterfall before adding a preload. Never lazy-load critical above-the-fold images. Lazy-load below the fold. Use cover for window.webp with horizontal focus near 50% on desktop and 69% on mobile, keeping the mug visible.
+- Keep references, prototypes and source JSON outside public assets and client bundles. Avoid duplicate requests and defer noncritical resources.
+- Use `next/image` where appropriate. Reserve intrinsic dimensions or a stable aspect ratio and match `sizes` to actual grid widths and gutters. Make the LCP hero discoverable in initial HTML with eager loading and appropriate fetch priority. Check the production waterfall before adding a preload. Never lazy-load critical above-the-fold images. Lazy-load below the fold. Use cover for `/images/homepage/hero.webp` with horizontal focus near 50% on desktop and 69% on mobile, keeping the mug visible.
 - Use fluid type, spacing, intrinsic sizing, Grid and Flexbox. Use 12 columns with three products per row, switching to four columns with two products per row at 760px and below. Collapse navigation to Menu, Search and Bag before collisions. Account for mobile browser chrome and ultrawide screens. Fix overflow at its source.
+
+### Production assets
+
+- Use `public/images/` for production images. Reference them from JSX, metadata and CSS with root-relative URLs beginning with `/images/`.
+- Use `brand/logo.svg` for the navigation and site icon, `brand/grain.png` for the overlay, `homepage/hero.webp` for the hero and `categories/<category>.webp` for category images.
+- Store product photography under `products/<slug>/`. Catalogue gallery entries use `images/products/<slug>/main.webp` without a leading slash. Prefix the gallery src with one slash when rendering.
+- Keep fonts and licences in `public/frmt/fonts/` and navigation SVGs inline. Preserve the original kit, references and source catalogue outside the public directory. Do not copy their images into additional production paths.
 
 ## Motion and the shared frame
 
