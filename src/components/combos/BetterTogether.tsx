@@ -73,10 +73,13 @@ function Colours({ product, current, choose }: {
   );
 }
 
+type Connection = { slug: string; source: "row" | "spot" };
+
 export function BetterTogether({ combos }: { combos: Combo[] }) {
   const section = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+  const [connection, setConnection] = useState<Connection | null>(null);
   const [active, setActive] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const [variants, setVariants] = useState<Record<string, number>>({});
@@ -124,6 +127,25 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
     return () => document.removeEventListener("keydown", escape);
   }, [preview]);
 
+  function connect(slug: string, source: Connection["source"]) {
+    function clear() {
+      setConnection(current => current?.slug === slug && current.source === source ? null : current);
+    }
+
+    return {
+      "data-linked": connection?.slug === slug && connection.source !== source,
+      onPointerEnter(event: React.PointerEvent) {
+        if (event.pointerType === "mouse") setConnection({ slug, source });
+      },
+      onPointerLeave: clear,
+      onPointerCancel: clear,
+      onFocus(event: React.FocusEvent) {
+        if (event.target.matches(":focus-visible")) setConnection({ slug, source });
+      },
+      onBlur: clear,
+    };
+  }
+
   function dismiss() {
     setPreview(null);
   }
@@ -151,14 +173,16 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
           setPreview(null);
           setNotice("");
           section.current?.setAttribute("data-switched", "");
+          setConnection(null);
           setActive(index);
         }} />
       </div>
       <div role="tabpanel" id="combo-panel" aria-labelledby={combo.slug} className={styles.panel}>
         <div className={styles.scene} data-preview={!!enlarged}>
-          <Scene combo={combo}
+          <Scene combo={combo} connect={slug => connect(slug, "spot")}
             preview={enlarged ? { src: variant(enlarged).image, name: enlarged.name } : null}
             open={(index, trigger) => {
+              setConnection(null);
               opener.current = trigger;
               setPreview(index);
             }} />
@@ -169,47 +193,52 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
           </>}
         </div>
         <div className={styles.details}>
-          <div key={combo.slug} className={styles.intro}>
-            <h3>{combo.name}</h3>
-            <p>{combo.description}</p>
-          </div>
-          {combo.products.map((item, index) => (
-            <div className={styles.row} data-item={index} key={item.slug}>
-              <label className={styles.check}>
-                <input type="checkbox" checked={!excluded[item.slug]} aria-label={"Include " + item.name}
-                  onChange={event => {
-                    setNotice("");
-                    setExcluded({ ...excluded, [item.slug]: !event.target.checked });
-                  }} />
-              </label>
-              <button className={styles.thumb} aria-label={"Preview " + item.name}
-                aria-pressed={preview === index}
-                onClick={event => {
-                  if (preview === index) return dismiss();
-                  opener.current = event.currentTarget;
-                  setPreview(index);
-                }}>
-                <span data-frame id={"thumb-" + item.slug}>
-                  <Photo src={variant(item).image} />
-                </span>
-              </button>
-              <div className={styles.product}>
-                <div><span>{item.name}</span><span>{euros(item.priceCents)}</span></div>
-                <Colours product={item} current={variants[item.slug] ?? 0} choose={value => {
-                  setNotice("");
-                  setVariants({ ...variants, [item.slug]: value });
-                }} />
-              </div>
+          <div>
+            <div key={combo.slug} className={styles.intro}>
+              <h3>{combo.name}</h3>
+              <p>{combo.description}</p>
             </div>
-          ))}
-          <div className={styles.price} aria-live="polite" aria-atomic="true" data-bundle={complete}>
-            <s aria-hidden={!complete}>{euros(original)}</s>
-            <strong>{euros(total)}</strong>
-            <span aria-hidden={!complete}>Save {euros(original - combo.priceCents)}</span>
+            {combo.products.map((item, index) => (
+              <div className={styles.row} key={item.slug} {...connect(item.slug, "row")}>
+                <label className={styles.check}>
+                  <input type="checkbox" checked={!excluded[item.slug]} aria-label={"Include " + item.name}
+                    onChange={event => {
+                      setNotice("");
+                      setExcluded({ ...excluded, [item.slug]: !event.target.checked });
+                    }} />
+                </label>
+                <button className={styles.thumb} aria-label={"Preview " + item.name}
+                  aria-pressed={preview === index}
+                  onClick={event => {
+                    if (preview === index) return dismiss();
+                    setConnection(null);
+                    opener.current = event.currentTarget;
+                    setPreview(index);
+                  }}>
+                  <span data-frame id={"thumb-" + item.slug}>
+                    <Photo src={variant(item).image} />
+                  </span>
+                </button>
+                <div className={styles.product}>
+                  <div><span>{item.name}</span><span>{euros(item.priceCents)}</span></div>
+                  <Colours product={item} current={variants[item.slug] ?? 0} choose={value => {
+                    setNotice("");
+                    setVariants({ ...variants, [item.slug]: value });
+                  }} />
+                </div>
+              </div>
+            ))}
           </div>
-          <button className={styles.buy} disabled={!selected.length} onClick={purchase}>
-            <span aria-live="polite"><span key={notice}>{notice || label}</span></span> {!notice && !!selected.length && "↗"}
-          </button>
+          <div className={styles.purchase}>
+            <div className={styles.price} aria-live="polite" aria-atomic="true" data-bundle={complete}>
+              <s aria-hidden={!complete}>{euros(original)}</s>
+              <strong>{euros(total)}</strong>
+              <span aria-hidden={!complete}>Save {euros(original - combo.priceCents)}</span>
+            </div>
+            <button className={styles.buy} disabled={!selected.length} onClick={purchase}>
+              <span aria-live="polite"><span key={notice}>{notice || label}</span></span> {!notice && !!selected.length && "↗"}
+            </button>
+          </div>
         </div>
       </div>
     </section>

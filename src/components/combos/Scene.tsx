@@ -7,13 +7,14 @@ type Layer = { src: string; name: string; combo?: Combo };
 
 type SceneProps = {
   combo: Combo;
+  connect: (slug: string) => React.HTMLAttributes<HTMLButtonElement>;
   preview: Layer | null;
   open: (index: number, trigger: HTMLButtonElement) => void;
 };
 
 // Keep visited photos mounted so interrupted opacity transitions can reverse.
 // Unrequested photos are never rendered. A pending layer is inert until decoded.
-export function Scene({ combo, preview, open }: SceneProps) {
+export function Scene({ combo, preview, open, connect }: SceneProps) {
   const request = preview ?? { src: combo.image, name: combo.name, combo };
   const [loaded, setLoaded] = useState<Layer[]>([]);
   const [last, setLast] = useState(request.src);
@@ -38,7 +39,7 @@ export function Scene({ combo, preview, open }: SceneProps) {
 
               }} />
             {layer.combo?.products.map(({ slug, name, point: [x, y] }, index) => (
-              <button key={slug} className={styles.spot} data-item={index}
+              <button key={slug} className={styles.spot} {...(current && ready ? connect(slug) : {})}
                 style={{ left: x + "%", top: y + "%" }} data-left={x > 50}
                 data-frame-for={"thumb-" + slug} aria-label={"Preview " + name}
                 onClick={event => open(index, event.currentTarget)}>

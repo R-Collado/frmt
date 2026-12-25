@@ -94,33 +94,27 @@
 .spot:focus-visible::before { transform: rotate(-35deg) scaleX(1) }
 .spot[data-left="true"]:focus-visible::before { transform: rotate(-145deg) scaleX(1) }
 .spot:focus-visible .callout { opacity: 1 }
-/* Match the two catalogue positions independently of preview controls. */
-.panel:has(.row[data-item="0"]:focus-within) .layer:not([inert]) .spot[data-item="0"],
-.panel:has(.row[data-item="1"]:focus-within) .layer:not([inert]) .spot[data-item="1"],
-.spot:focus-visible {
-  --ring: var(--orange);
-}
-.panel:has(.layer:not([inert]) .spot[data-item="0"]:focus-visible) .row[data-item="0"],
-.panel:has(.layer:not([inert]) .spot[data-item="1"]:focus-visible) .row[data-item="1"] {
-  --wash: 5%;
-}
 @media (hover: hover) {
   .spot:hover::before { transform: rotate(-35deg) scaleX(1) }
   .spot[data-left="true"]:hover::before { transform: rotate(-145deg) scaleX(1) }
   .spot:hover .callout { opacity: 1 }
-  .panel:has(.row[data-item="0"]:hover) .layer:not([inert]) .spot[data-item="0"],
-  .panel:has(.row[data-item="1"]:hover) .layer:not([inert]) .spot[data-item="1"],
-  .spot:hover { --ring: var(--orange) }
-  .panel:has(.layer:not([inert]) .spot[data-item="0"]:hover) .row[data-item="0"],
-  .panel:has(.layer:not([inert]) .spot[data-item="1"]:hover) .row[data-item="1"] {
-    --wash: 5%;
-  }
 }
-.spot span:first-child { box-shadow: 0 0 0 2px var(--ring, transparent) }
-.row { background-color: color-mix(in srgb, var(--ink) var(--wash, 0%), transparent) }
+.spot[data-linked="true"] span:first-child,
+.spot:focus-visible span:first-child {
+  box-shadow: 0 0 0 3px var(--orange);
+}
+.row[data-linked="true"] {
+  background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+}
 @media (min-width: 901px) {
-  .details { align-self: stretch; display: flex; flex-direction: column }
-  .price { margin-top: auto }
+  .panel { align-items: stretch }
+  .scene { align-self: start }
+  .details {
+    display: flex;
+    flex-direction: column;
+  }
+  .purchase { margin-top: auto }
+  .purchase .buy { display: block }
 }
 .details { container-type: inline-size }
 .intro { padding-block: 1cqw 3cqw }
@@ -226,7 +220,9 @@
   .layer { transition: opacity var(--fade) var(--ease) }
   .row { transition: background-color 180ms var(--ease) }
   .incoming[data-ready] { animation: blend var(--fade) var(--ease) }
-  .spot::before, .spot span:first-child { transition: transform 200ms var(--ease), box-shadow 180ms }
+  .spot::before { transition: transform 200ms var(--ease) }
+  .spot span:first-child { transition: transform 180ms var(--ease), box-shadow 180ms var(--ease) }
+  .spot[data-linked="true"] span:first-child { transform: scale(1.08) }
   .callout { transition: opacity 140ms }
   .spot:is(:hover,:focus-visible) .callout { transition-delay: 130ms }
   .colours input { transition: box-shadow 180ms }
