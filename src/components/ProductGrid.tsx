@@ -1,37 +1,30 @@
 import Image from "next/image";
-import catalogue from "../../catalogue/catalogue.json";
+import { products } from "../catalogue/products";
 import { QuickView } from "./QuickView";
+import { euros } from "../catalogue/price";
 import styles from "./ProductGrid.module.css";
 
-const euros = new Intl.NumberFormat("en-IE", {
-  style: "currency",
-  currency: catalogue.currency,
-  minimumFractionDigits: 0,
-});
-
 export function ProductGrid({ featured = false }: { featured?: boolean }) {
-  const products = catalogue.products.filter(product => !featured || product.featured);
+  const visible = featured ? products.filter(product => product.featured).slice(0, 3) : products;
 
   return (
     <ul className={styles.grid}>
-      {products.map(({ slug, name, gallery, priceCents, description, materials, variants }, index) => {
-        const image = gallery[0];
-        const price = euros.format(priceCents / 100);
+      {visible.map(({ id, name, defaultVariant, option, variants }, index) => {
+        const image = defaultVariant.gallery.main;
+        const price = euros(defaultVariant.priceCents);
         return (
-          <li key={slug}>
+          <li key={id}>
             <QuickView
               name={name}
               details={
                 <>
                   <p>{price}</p>
-                  <p>{description}</p>
-                  <p>{materials.join(", ")}</p>
-                  <p>Colours — {variants.map(variant => variant.color).join(", ")}</p>
+                  <p>{option} — {variants.map(variant => variant.value).join(", ")}</p>
                 </>
               }
             >
               <span className={styles.photo} data-frame>
-                <Image src={"/" + image.src} alt={image.alt} fill
+                <Image src={image.src} alt={image.alt} fill
                   loading={!featured && index < 3 ? "eager" : "lazy"}
                   sizes="(max-width: 760px) calc(44.5vw - 6px), (min-width: 1867px) calc(29.27vw - 19px), 28.27vw" />
                 <span className={styles.plus} aria-hidden="true" />

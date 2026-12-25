@@ -1,5 +1,5 @@
 import Image from "next/image";
-import catalogue from "../../catalogue/catalogue.json";
+import { getProduct } from "../catalogue/products";
 import { Icon, type IconName } from "./Icon";
 import { Menu } from "./Menu";
 import styles from "./Navigation.module.css";
@@ -13,20 +13,19 @@ function Control({ name }: { name: IconName }) {
 }
 
 const rows = [
-  { title: "Shop all", product: "stoneware-mug", href: "/shop" },
-  { title: "Homeware", product: "table-clock" },
-  { title: "Accessories", product: "signet-ring" },
+  { title: "Shop all", image: getProduct("stoneware-mug").defaultVariant.gallery.main.src, href: "/shop" },
+  { title: "Living", image: getProduct("desk-clock").defaultVariant.gallery.main.src },
+  { title: "Accessories", image: getProduct("edge-ring").defaultVariant.gallery.main.src },
   { title: "About", href: "/#about-title" },
 ];
 
 export function Navigation() {
   const panel = (
     <nav className={mobile.links} aria-label="Mobile">
-      {rows.map(({ title, product, href }) => {
-        const image = catalogue.products.find(item => item.slug === product)?.gallery[0];
+      {rows.map(({ title, image, href }) => {
         const content = <>
           {image && (
-            <Image data-menu-thumb="" data-frame src={"/" + image.src}
+            <Image data-menu-thumb="" data-frame src={image}
               width={72} height={72} sizes="(max-width: 430px) 16vw, 72px" alt="" />
           )}
           <span>{title}</span>
@@ -52,7 +51,7 @@ export function Navigation() {
           loading="eager" alt="frmt" />
       </a>
       <div className={styles.categories}>
-        {(["shop", "drinkware", "living", "accessories"] as const)
+        {(["shop", "tableware", "living", "accessories"] as const)
           .map(name => <Control key={name} name={name} />)}
       </div>
       <div className={styles.tools}>

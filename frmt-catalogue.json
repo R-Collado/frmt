@@ -1,0 +1,608 @@
+{
+  "brand": "frmt",
+  "currency": "EUR",
+  "products": [
+    {
+      "id": "stoneware-mug",
+      "reference": "A",
+      "name": "Stoneware mug",
+      "category": "Tableware",
+      "featured": true,
+      "priceCents": 1800,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-A-NATURAL",
+          "value": "Natural",
+          "priceCents": 1800
+        },
+        {
+          "sku": "FRMT-A-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 1800
+        },
+        {
+          "sku": "FRMT-A-BURNT-ORANGE",
+          "value": "Burnt orange",
+          "priceCents": 1800
+        }
+      ],
+      "photoNote": "Round handle, speckled glaze"
+    },
+    {
+      "id": "stackable-cup",
+      "reference": "B",
+      "name": "Stackable cup",
+      "category": "Tableware",
+      "featured": false,
+      "priceCents": 1400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-B-IVORY",
+          "value": "Ivory",
+          "priceCents": 1400
+        },
+        {
+          "sku": "FRMT-B-SAGE",
+          "value": "Sage",
+          "priceCents": 1400
+        }
+      ],
+      "photoNote": "Show two cups nested"
+    },
+    {
+      "id": "ribbed-glass",
+      "reference": "C",
+      "name": "Ribbed glass",
+      "category": "Tableware",
+      "featured": false,
+      "priceCents": 1200,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-C-CLEAR",
+          "value": "Clear",
+          "priceCents": 1200
+        },
+        {
+          "sku": "FRMT-C-SMOKE",
+          "value": "Smoke",
+          "priceCents": 1200
+        }
+      ],
+      "photoNote": "Vertical flutes"
+    },
+    {
+      "id": "step-tumbler",
+      "reference": "D2",
+      "name": "Step tumbler",
+      "category": "Tableware",
+      "featured": false,
+      "priceCents": 1400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-D2-SMOKE",
+          "value": "Smoke",
+          "priceCents": 1400
+        },
+        {
+          "sku": "FRMT-D2-CLEAR",
+          "value": "Clear",
+          "priceCents": 1400
+        }
+      ],
+      "photoNote": "Stepped lower third"
+    },
+    {
+      "id": "facet-tumbler",
+      "reference": "D3",
+      "name": "Facet tumbler",
+      "category": "Tableware",
+      "featured": true,
+      "priceCents": 1400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-D3-AMBER",
+          "value": "Amber",
+          "priceCents": 1400
+        },
+        {
+          "sku": "FRMT-D3-CLEAR",
+          "value": "Clear",
+          "priceCents": 1400
+        }
+      ],
+      "photoNote": "Eight faces, heavy base"
+    },
+    {
+      "id": "glass-carafe",
+      "reference": "E",
+      "name": "Glass carafe",
+      "category": "Tableware",
+      "featured": false,
+      "priceCents": 3200,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-E-CLEAR",
+          "value": "Clear",
+          "priceCents": 3200
+        },
+        {
+          "sku": "FRMT-E-SMOKE",
+          "value": "Smoke",
+          "priceCents": 3200
+        }
+      ],
+      "photoNote": "Oak stopper"
+    },
+    {
+      "id": "travel-tumbler",
+      "reference": "F",
+      "name": "Travel tumbler",
+      "category": "Tableware",
+      "featured": false,
+      "priceCents": 3400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-F-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 3400
+        },
+        {
+          "sku": "FRMT-F-SAND",
+          "value": "Sand",
+          "priceCents": 3400
+        },
+        {
+          "sku": "FRMT-F-BURNT-ORANGE",
+          "value": "Burnt orange",
+          "priceCents": 3400
+        }
+      ],
+      "photoNote": "Orange lid alignment mark"
+    },
+    {
+      "id": "desk-clock",
+      "reference": "I",
+      "name": "Desk clock",
+      "category": "Living",
+      "featured": false,
+      "priceCents": 3800,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-I-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 3800
+        },
+        {
+          "sku": "FRMT-I-IVORY",
+          "value": "Ivory",
+          "priceCents": 3800
+        }
+      ],
+      "photoNote": "Orange seconds hand"
+    },
+    {
+      "id": "digital-alarm-clock",
+      "reference": "K",
+      "name": "Digital alarm clock",
+      "category": "Living",
+      "featured": true,
+      "priceCents": 3200,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-K-FROST",
+          "value": "Frost",
+          "priceCents": 3200
+        },
+        {
+          "sku": "FRMT-K-SMOKE",
+          "value": "Smoke",
+          "priceCents": 3200
+        }
+      ],
+      "photoNote": "Orange snooze button"
+    },
+    {
+      "id": "portable-radio",
+      "reference": "L",
+      "name": "Portable radio",
+      "category": "Living",
+      "featured": false,
+      "priceCents": 6500,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-L-OLIVE",
+          "value": "Olive",
+          "priceCents": 6500
+        },
+        {
+          "sku": "FRMT-L-SAND",
+          "value": "Sand",
+          "priceCents": 6500
+        }
+      ],
+      "photoNote": "Orange tuning pointer"
+    },
+    {
+      "id": "pivot-desk-lamp",
+      "reference": "M1",
+      "name": "Pivot desk lamp",
+      "category": "Living",
+      "featured": true,
+      "priceCents": 7900,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-M1-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 7900
+        }
+      ],
+      "photoNote": "Orange pivot screw"
+    },
+    {
+      "id": "pleat-table-lamp",
+      "reference": "M4",
+      "name": "Pleat table lamp",
+      "category": "Living",
+      "featured": false,
+      "priceCents": 8900,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-M4-WALNUT",
+          "value": "Walnut",
+          "priceCents": 8900
+        }
+      ],
+      "photoNote": "Ivory shade, orange pull"
+    },
+    {
+      "id": "beam-cordless-lamp",
+      "reference": "N2",
+      "name": "Beam cordless lamp",
+      "category": "Living",
+      "featured": false,
+      "priceCents": 6500,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-N2-SAND",
+          "value": "Sand",
+          "priceCents": 6500
+        },
+        {
+          "sku": "FRMT-N2-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 6500
+        }
+      ],
+      "photoNote": "Orange pivot knob"
+    },
+    {
+      "id": "desk-organiser",
+      "reference": "P",
+      "name": "Desk organiser",
+      "category": "Organisation",
+      "featured": false,
+      "priceCents": 2400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-P-IVORY",
+          "value": "Ivory",
+          "priceCents": 2400
+        },
+        {
+          "sku": "FRMT-P-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 2400
+        },
+        {
+          "sku": "FRMT-P-SAGE",
+          "value": "Sage",
+          "priceCents": 2400
+        }
+      ],
+      "photoNote": "Orange insert tab"
+    },
+    {
+      "id": "catchall-tray",
+      "reference": "Q",
+      "name": "Catchall tray",
+      "category": "Organisation",
+      "featured": false,
+      "priceCents": 2600,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-Q-WALNUT",
+          "value": "Walnut",
+          "priceCents": 2600
+        },
+        {
+          "sku": "FRMT-Q-OAK",
+          "value": "Oak",
+          "priceCents": 2600
+        }
+      ],
+      "photoNote": "Carved wood"
+    },
+    {
+      "id": "folding-crate",
+      "reference": "T",
+      "name": "Folding crate",
+      "category": "Organisation",
+      "featured": false,
+      "priceCents": 2200,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-T-OLIVE",
+          "value": "Olive",
+          "priceCents": 2200
+        },
+        {
+          "sku": "FRMT-T-SAND",
+          "value": "Sand",
+          "priceCents": 2200
+        },
+        {
+          "sku": "FRMT-T-BURNT-ORANGE",
+          "value": "Burnt orange",
+          "priceCents": 2200
+        }
+      ],
+      "photoNote": "Show folded and open"
+    },
+    {
+      "id": "drawer-unit",
+      "reference": "U",
+      "name": "Drawer unit",
+      "category": "Organisation",
+      "featured": true,
+      "priceCents": 3400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-U-SMOKE",
+          "value": "Smoke",
+          "priceCents": 3400
+        },
+        {
+          "sku": "FRMT-U-FROST",
+          "value": "Frost",
+          "priceCents": 3400
+        },
+        {
+          "sku": "FRMT-U-ICE-BLUE",
+          "value": "Ice blue",
+          "priceCents": 3400
+        }
+      ],
+      "photoNote": "Translucent, orange pulls"
+    },
+    {
+      "id": "stationery-case",
+      "reference": "Z",
+      "name": "Stationery case",
+      "category": "Organisation",
+      "featured": false,
+      "priceCents": 1400,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-Z-FROST",
+          "value": "Frost",
+          "priceCents": 1400
+        },
+        {
+          "sku": "FRMT-Z-SMOKE",
+          "value": "Smoke",
+          "priceCents": 1400
+        },
+        {
+          "sku": "FRMT-Z-ICE-BLUE",
+          "value": "Ice blue",
+          "priceCents": 1400
+        }
+      ],
+      "photoNote": "Show orange latch"
+    },
+    {
+      "id": "classic-watch",
+      "reference": "W1",
+      "name": "Classic watch",
+      "category": "Accessories",
+      "featured": true,
+      "priceCents": 11900,
+      "option": "Dial",
+      "variants": [
+        {
+          "sku": "FRMT-W1-BLACK",
+          "value": "Black",
+          "priceCents": 11900
+        },
+        {
+          "sku": "FRMT-W1-IVORY",
+          "value": "Ivory",
+          "priceCents": 11900
+        }
+      ],
+      "photoNote": "Silver links, orange seconds hand"
+    },
+    {
+      "id": "digital-watch",
+      "reference": "W3",
+      "name": "Digital watch",
+      "category": "Accessories",
+      "featured": false,
+      "priceCents": 6900,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-W3-BRUSHED-SILVER",
+          "value": "Brushed silver",
+          "priceCents": 6900
+        }
+      ],
+      "photoNote": "Orange side button"
+    },
+    {
+      "id": "edge-ring",
+      "reference": "R2",
+      "name": "Edge ring",
+      "category": "Accessories",
+      "featured": false,
+      "priceCents": 3500,
+      "option": "EU size",
+      "variants": [
+        {
+          "sku": "FRMT-R2-54",
+          "value": "54",
+          "priceCents": 3500
+        },
+        {
+          "sku": "FRMT-R2-56",
+          "value": "56",
+          "priceCents": 3500
+        },
+        {
+          "sku": "FRMT-R2-58",
+          "value": "58",
+          "priceCents": 3500
+        },
+        {
+          "sku": "FRMT-R2-60",
+          "value": "60",
+          "priceCents": 3500
+        },
+        {
+          "sku": "FRMT-R2-62",
+          "value": "62",
+          "priceCents": 3500
+        }
+      ],
+      "photoNote": "Brushed silver, polished bevel"
+    },
+    {
+      "id": "box-chain",
+      "reference": "C2",
+      "name": "Box chain",
+      "category": "Accessories",
+      "featured": false,
+      "priceCents": 4900,
+      "option": "Length",
+      "variants": [
+        {
+          "sku": "FRMT-C2-45-CM",
+          "value": "45 cm",
+          "priceCents": 4900
+        },
+        {
+          "sku": "FRMT-C2-50-CM",
+          "value": "50 cm",
+          "priceCents": 4900
+        }
+      ],
+      "photoNote": "Fine silver square links"
+    },
+    {
+      "id": "curb-bracelet",
+      "reference": "C1",
+      "name": "Curb bracelet",
+      "category": "Accessories",
+      "featured": false,
+      "priceCents": 3500,
+      "option": "Length",
+      "variants": [
+        {
+          "sku": "FRMT-C1-18-CM",
+          "value": "18 cm",
+          "priceCents": 3500
+        },
+        {
+          "sku": "FRMT-C1-20-CM",
+          "value": "20 cm",
+          "priceCents": 3500
+        }
+      ],
+      "photoNote": "Flat silver links"
+    },
+    {
+      "id": "canvas-tote",
+      "reference": "A6",
+      "name": "Canvas tote",
+      "category": "Accessories",
+      "featured": false,
+      "priceCents": 2500,
+      "option": "Finish",
+      "variants": [
+        {
+          "sku": "FRMT-A6-NATURAL",
+          "value": "Natural",
+          "priceCents": 2500
+        },
+        {
+          "sku": "FRMT-A6-GRAPHITE",
+          "value": "Graphite",
+          "priceCents": 2500
+        }
+      ],
+      "photoNote": "Small framed logo at lower left"
+    }
+  ],
+  "betterTogether": [
+    {
+      "name": "Slow mornings",
+      "style": "Window light",
+      "photoSkus": [
+        "FRMT-A-NATURAL",
+        "FRMT-C-CLEAR",
+        "FRMT-I-IVORY"
+      ]
+    },
+    {
+      "name": "A clearer desk",
+      "style": "Window light",
+      "photoSkus": [
+        "FRMT-M1-GRAPHITE",
+        "FRMT-P-IVORY",
+        "FRMT-U-SMOKE"
+      ]
+    },
+    {
+      "name": "Everyday silver",
+      "style": "Direct flash",
+      "photoSkus": [
+        "FRMT-W1-BLACK",
+        "FRMT-R2-58",
+        "FRMT-C1-18-CM"
+      ]
+    },
+    {
+      "name": "At the table",
+      "style": "Window light",
+      "photoSkus": [
+        "FRMT-E-CLEAR",
+        "FRMT-D2-SMOKE",
+        "FRMT-D3-AMBER"
+      ]
+    }
+  ],
+  "reserveReferences": {
+    "Tableware": "G H",
+    "Living": "J M2 N1 N3 N4 O",
+    "Organisation": "R S V W X Y",
+    "Accessories": "W2 W4 R1 R3 R4 C3 C4 A1 A2 A3 A4 A5"
+  }
+}

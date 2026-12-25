@@ -5,12 +5,8 @@ import type { Combo, Product } from "./catalogue";
 import { addToBag } from "./bag";
 import { Scene } from "./Scene";
 import { Photo } from "./Photo";
+import { euros } from "../../catalogue/price";
 import styles from "./combos.module.css";
-
-const currency = new Intl.NumberFormat("en-IE", {
-  style: "currency", currency: "EUR", minimumFractionDigits: 0,
-});
-const euros = (cents: number) => currency.format(cents / 100);
 
 function Tabs({ combos, active, select }: {
   combos: Combo[]; active: number; select: (index: number) => void;
@@ -55,12 +51,23 @@ function Tabs({ combos, active, select }: {
   );
 }
 
-function Colours({ product, current, choose }: {
+function Options({ product, current, choose }: {
   product: Product; current: number; choose: (index: number) => void;
 }) {
-  if (product.variants.length === 1) return <span>{product.material}</span>;
+  if (product.sized) {
+    return (
+      <label className={styles.size}>
+        {product.option}
+        <select value={current} onChange={event => choose(Number(event.target.value))}>
+          {product.variants.map(({ sku, color }, index) => (
+            <option key={sku} value={index}>{color}</option>
+          ))}
+        </select>
+      </label>
+    );
+  }
   return (
-    <div className={styles.colours} role="group" aria-label={product.name + " colour"}>
+    <div className={styles.colours} role="group" aria-label={product.name + " " + product.option}>
       {product.variants.map(({ sku, color, swatch }, index) => (
         <label key={sku}>
           <input type="radio" name={product.slug} aria-label={color}
@@ -87,13 +94,11 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
   const [excluded, setExcluded] = useState<Record<string, boolean>>({});
   const [notice, setNotice] = useState("");
   const combo = combos[active];
-  const variant = (item: Product) => item.variants[variants[item.slug] ?? 0];
+  const variant = (item: Product) => item.variants[variants[item.slug] ?? item.defaultIndex];
   const enlarged = preview === null ? null : combo.products[preview];
   const selected = combo.products.filter(item => !excluded[item.slug]);
   const complete = selected.length === combo.products.length;
-  const original = combo.products.reduce((sum, item) => sum + item.priceCents, 0);
-  const subtotal = selected.reduce((sum, item) => sum + item.priceCents, 0);
-  const total = complete ? combo.priceCents : subtotal;
+  const total = selected.reduce((sum, item) => sum + variant(item).priceCents, 0);
   const label = complete ? "Add both to bag" : selected.length ? "Add to bag" : "Select a product";
 
   useEffect(() => {
@@ -207,7 +212,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
               setAnnotation(current => current === slug ? null : slug);
             }}
             connect={slug => connect(slug, "spot")}
-            preview={enlarged ? { src: variant(enlarged).image, name: enlarged.name } : null}
+            preview={enlarged ? { src: variant(enlarged).image, name: variant(enlarged).alt } : null}
             open={(index, trigger) => {
               setAnnotation(null);
               setConnection(null);
@@ -216,8 +221,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
             }} />
           {enlarged && <>
             <button className={styles.close} ref={close} onClick={dismiss} aria-label="Close preview">×</button>
-            <span className={styles.caption}>{enlarged.name}　/　{enlarged.variants.length === 1
-              ? enlarged.material : variant(enlarged).color}</span>
+            <span className={styles.caption}>{enlarged.name}　/　{enlarged.sized && enlarged.option + " "}{variant(enlarged).color}</span>
           </>}
         </div>
         <div className={styles.details}>
@@ -248,8 +252,8 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
                   </span>
                 </button>
                 <div className={styles.product}>
-                  <div><span>{item.name}</span><span>{euros(item.priceCents)}</span></div>
-                  <Colours product={item} current={variants[item.slug] ?? 0} choose={value => {
+                  <div><span>{item.name}</span><span>{euros(variant(item).priceCents)}</span></div>
+                  <Options product={item} current={variants[item.slug] ?? item.defaultIndex} choose={value => {
                     setNotice("");
                     setVariants({ ...variants, [item.slug]: value });
                   }} />
@@ -258,10 +262,8 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
             ))}
           </div>
           <div className={styles.purchase}>
-            <div className={styles.price} aria-live="polite" aria-atomic="true" data-bundle={complete}>
-              <s aria-hidden={!complete}>{euros(original)}</s>
+            <div className={styles.price} aria-live="polite" aria-atomic="true">
               <strong>{euros(total)}</strong>
-              <span aria-hidden={!complete}>Save {euros(original - combo.priceCents)}</span>
             </div>
             <button className={styles.buy} disabled={!selected.length} onClick={purchase}>
               <span aria-live="polite"><span key={notice}>{notice || label}</span></span> {!notice && !!selected.length && "↗"}

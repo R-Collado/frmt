@@ -4,7 +4,7 @@ import { Newsletter } from "./Newsletter";
 import styles from "./Footer.module.css";
 
 const groups = [
-  { title: "Shop", items: ["Drinkware", "Living", "Accessories"] },
+  { title: "Shop", items: ["Tableware", "Living", "Organisation", "Accessories"] },
   { title: "Help", items: ["Shipping", "Returns", "Contact"] },
   { title: "FRMT", items: ["Our story", "Instagram ↗", "Pinterest ↗"] },
 ];

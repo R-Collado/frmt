@@ -1,4 +1,5 @@
-const key = "frmt.bag.v1";
+// Keep prototype SKUs out of the live catalogue bag without deleting saved data.
+const key = "frmt.bag.v2";
 
 type Addition = {
   bundle: string | null;

@@ -155,6 +155,16 @@
   gap: 4px;
   margin-bottom: 1cqw;
 }
+.size { display: flex; align-items: center; gap: .5em; flex-wrap: wrap }
+.size select {
+  min-height: 44px;
+  min-width: 56px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
 .colours { justify-content: start; flex-wrap: wrap; margin-left: -10px }
 .colours label { justify-content: center; width: max(44px, 9cqw) }
 .colours input {
@@ -176,10 +186,7 @@
   padding-block: 3cqw;
   min-height: 18cqw;
 }
-.price s { font-size: 5.4cqw }
 .price strong { font-size: 9.5cqw; font-weight: 600; line-height: 1 }
-.price[data-bundle="false"] :is(s,span) { opacity: 0 }
-.price[data-bundle="false"] strong { order: -1 }
 .buy {
   width: 100%;
   min-height: max(54px, 15cqw);
@@ -270,7 +277,6 @@
     flex-wrap: wrap;
     font-variant-numeric: tabular-nums;
   }
-  .price s { font-size: clamp(1rem, 5cqw, 1.375rem) }
   .price strong { font-size: clamp(1.875rem, 9cqw, 2.5rem) }
   .buy { min-height: 54px; font-size: 1.25rem; padding-block: 8px }
 }

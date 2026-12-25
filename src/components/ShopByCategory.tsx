@@ -3,8 +3,8 @@ import styles from "./ShopByCategory.module.css";
 
 const categories = [
   {
-    slug: "drinkware",
-    label: "Drinkware",
+    slug: "tableware",
+    label: "Tableware",
     src: "/images/categories/drinkware.webp",
     width: 576,
     height: 409,
@@ -37,7 +37,7 @@ export function ShopByCategory() {
           <button key={slug} type="button" className={styles.item} aria-disabled="true">
             <span className={styles.photo} data-frame>
               <Image src={src} width={width} height={height} alt="" loading="lazy"
-                sizes={`(max-width: 760px) ${slug === "drinkware" ? "89vw" : "calc(44.5vw - clamp(5px, 1.3vw, 7px))"}, ${sizes}`} />
+                sizes={`(max-width: 760px) ${slug === "tableware" ? "89vw" : "calc(44.5vw - clamp(5px, 1.3vw, 7px))"}, ${sizes}`} />
             </span>
             <span className={styles.label}>
               {label}
