@@ -1,5 +1,8 @@
+import { combos } from "../components/combos/catalogue";
+import { BetterTogether } from "../components/combos/BetterTogether";
 import Image from "next/image";
 import { FeaturedObjects } from "../components/ProductGrid";
+import { ShopByCategory } from "../components/ShopByCategory";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -24,6 +27,8 @@ export default function Home() {
         </div>
       </section>
       <FeaturedObjects />
+      <ShopByCategory />
+      <BetterTogether combos={combos} />
     </main>
   );
 }

@@ -8,9 +8,12 @@ const smooth = (fraction: number) => {
 };
 
 function targetFor(node: EventTarget | null) {
-  return node instanceof Element
-    ? node.closest("a, button")?.querySelector<HTMLElement>("[data-frame]") ?? null
-    : null;
+  if (!(node instanceof Element)) return null;
+  const control = node.closest("a, button");
+  const targetId = control?.getAttribute("data-frame-for");
+  return targetId
+    ? document.getElementById(targetId)
+    : control?.querySelector<HTMLElement>("[data-frame]") ?? null;
 }
 
 export function Framing() {
@@ -26,6 +29,8 @@ export function Framing() {
     let hovered: HTMLElement | null = null;
     let focused: HTMLElement | null = null;
     let previous: HTMLElement | null = null;
+    let fade: Animation | undefined;
+    let leaving = false;
     let pending = 0;
     let timer: number | undefined;
     let previousProgress = -1;
@@ -49,9 +54,36 @@ export function Framing() {
       const crop = p > .46 ? photo?.getBoundingClientRect() : null;
       const idle = photo && crop && crop.bottom > 0 ? photo : logo;
       const target = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : idle;
+      const switchingLogo = previous && previous !== target && (previous === logo || target === logo);
+      if (reduced.matches && fade) {
+        fade?.cancel();
+        fade = undefined;
+        leaving = false;
+      }
+      if (switchingLogo && !reduced.matches) {
+        // Keep the frame in place until invisible, then measure the latest target.
+        if (!leaving) {
+          const opacity = getComputedStyle(frame).opacity;
+          fade?.cancel();
+          leaving = true;
+          fade = frame.animate([{ opacity }, { opacity: 0 }], { duration: 80, fill: "forwards" });
+          fade.onfinish = schedule;
+          return;
+        }
+        if (fade?.playState !== "finished") return;
+      }
+      if (leaving) {
+        const opacity = getComputedStyle(frame).opacity;
+        leaving = false;
+        fade?.cancel();
+        fade = frame.animate(
+          [{ opacity }, { opacity: 1 }],
+          { duration: 120, delay: switchingLogo ? 40 : 0, fill: "backwards" },
+        );
+      }
       const rect = target === photo && crop ? crop : target.getBoundingClientRect();
       const gap = target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51) : 6;
-      frame.classList.toggle("move", !!previous && previous !== target && !reduced.matches);
+      frame.classList.toggle("move", !!previous && previous !== target && !switchingLogo && !reduced.matches);
       frame.toggleAttribute("data-photo", target === photo);
       frame.style.transform = "translate3d(" + (rect.left - gap) + "px," + (rect.top - gap) + "px,0)";
       frame.style.width = rect.width + gap * 2 + "px";
@@ -108,6 +140,7 @@ export function Framing() {
       observer.disconnect();
       mounts.disconnect();
       cancelAnimationFrame(pending);
+      fade?.cancel();
       clearTimeout(timer);
     };
   }, []);

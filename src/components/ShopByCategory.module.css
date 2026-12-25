@@ -1,0 +1,97 @@
+.section {
+  margin-inline: var(--edge);
+  padding-bottom: 10svh;
+  container-type: inline-size;
+}
+
+.section h2 {
+  margin: 0 0 clamp(24px, 3vw, 56px);
+  font-size: var(--heading);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 4fr 3fr;
+  align-items: start;
+  gap: var(--gutter);
+}
+
+.item {
+  width: 100%;
+  --start: 0%;
+}
+
+.item:nth-child(2) {
+  margin-top: 7cqw;
+  --start: 6%;
+}
+
+.item:nth-child(3) { --start: 12% }
+
+.photo {
+  display: block;
+  overflow: hidden;
+  background: var(--stone);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(12px, 1.2vw, 24px);
+  font-size: clamp(22px, 2.1vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+
+.label svg { width: .85em }
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .item:nth-child(2) { margin-top: 0 }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo img { transition: transform 500ms var(--ease) }
+  .label svg { transition: transform var(--frame-time) var(--ease) }
+  .item:focus-visible img { transform: scale(1.03) }
+  .item:focus-visible svg { transform: translateX(4px) }
+
+  @media (hover: hover) {
+    .item:hover img { transform: scale(1.03) }
+    .item:hover svg { transform: translateX(4px) }
+  }
+
+  @supports (animation-timeline: view()) {
+    .grid { view-timeline-name: --categories }
+    .item:not(:focus-visible) {
+      animation: reveal linear both;
+      animation-timeline: --categories;
+      animation-range: entry var(--start) entry calc(var(--start) + 32%);
+    }
+    @media (max-width: 760px) {
+      .grid .item:not(:focus-visible) {
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+      }
+    }
+  }
+}
+
+@keyframes reveal {
+  from { opacity: .35; translate: 0 12px }
+  to { opacity: 1; translate: 0 0 }
+}
