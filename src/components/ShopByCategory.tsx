@@ -31,7 +31,7 @@ const categories = [
 export function ShopByCategory() {
   return (
     <section className={styles.section} aria-labelledby="category-title">
-      <h2 id="category-title">Shop by category</h2>
+      <h2 className="shopping-heading" id="category-title">Shop by category</h2>
       <div className={styles.grid}>
         {categories.map(({ slug, label, src, width, height, sizes }) => (
           <button key={slug} type="button" className={styles.item} aria-disabled="true">

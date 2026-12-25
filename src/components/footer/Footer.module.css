@@ -48,8 +48,9 @@
 }
 .newsletter p {
   margin: 0 0 1.6em;
-  font-size: clamp(18px, 1.75vw, 34px);
-  line-height: 1.3;
+  font-size: var(--supporting-copy);
+  letter-spacing: -.01em;
+  line-height: 1.45;
 }
 .field {
   margin-top: auto;
@@ -85,7 +86,8 @@
   overflow-wrap: anywhere;
 }
 .groups h2 {
-  font: 400 clamp(14px, 1.2vw, 22px)/1.2 var(--technical), monospace;
+  font: 400 var(--mono-label)/1.2 var(--technical), monospace;
+  letter-spacing: .04em;
   text-transform: uppercase;
   margin: 0;
 }

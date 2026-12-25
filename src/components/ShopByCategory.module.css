@@ -1,15 +1,11 @@
 .section {
   margin-inline: var(--edge);
-  padding-bottom: 10svh;
+  padding-bottom: var(--section-gap);
   container-type: inline-size;
 }
 
 .section h2 {
-  margin: 0 0 clamp(24px, 3vw, 56px);
-  font-size: var(--heading);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -.04em;
+  margin-bottom: var(--heading-gap);
 }
 
 .grid {
@@ -47,14 +43,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: clamp(12px, 1.2vw, 24px);
-  font-size: clamp(22px, 2.1vw, 38px);
+  margin-top: var(--caption-gap);
+  font-size: clamp(1.375rem, 1.8vw, 2rem);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -.03em;
 }
 
-.label svg { width: .85em }
+.label svg { width: var(--link-arrow) }
 
 @media (max-width: 760px) {
   .grid {

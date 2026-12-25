@@ -143,7 +143,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
   return (
     <section ref={section} className={styles.section} aria-labelledby="combos-title">
       <div className={styles.header}>
-        <h2 id="combos-title">Better together.</h2>
+        <h2 className="shopping-heading" id="combos-title">Better together.</h2>
         <Tabs combos={combos} active={active} select={index => {
           if (index === active) return;
           opener.current = null;

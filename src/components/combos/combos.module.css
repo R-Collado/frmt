@@ -1,6 +1,6 @@
 .section {
   margin-inline: var(--edge);
-  padding-block: 2vw 10svh;
+  padding-bottom: var(--section-gap);
   --line: 1px solid rgb(32 32 30 / 32%);
   --fade: 350ms;
   --step: 60ms;
@@ -10,13 +10,12 @@
   align-items: center;
   justify-content: space-between;
 }
-.header { margin-bottom: clamp(24px, 3.5vw, 72px) }
-.section :is(h2,h3,p) { margin: 0; font-weight: 400; letter-spacing: -.04em }
-.header h2 { font-size: clamp(38px, 4.5vw, 86px); line-height: 1.15 }
+.header { margin-bottom: var(--heading-gap) }
+.intro :is(h3,p) { margin: 0; font-weight: 400 }
 .tabs {
   position: relative;
   width: 53%;
-  font: 400 clamp(14px, 1.65vw, 32px)/1.2 var(--technical), monospace;
+  font: 400 clamp(.875rem, 1.2vw, 1.375rem)/1.2 var(--technical), monospace;
 }
 .tabs button { padding-block: .55em }
 .tabs::after {
@@ -93,11 +92,11 @@
 }
 .details { container-type: inline-size }
 .intro { padding-block: 1cqw 3cqw }
-.intro h3 { font-size: 9.3cqw; line-height: 1.25 }
-.intro p { font-size: max(17px, 4.9cqw); line-height: 1.35; min-height: 1.35em }
+.intro h3 { font-size: clamp(1.75rem, 7.8cqw, 3rem); line-height: 1.2; letter-spacing: -.035em }
+.intro p { margin-top: .35em; font-size: var(--product-label); line-height: 1.4; letter-spacing: -.01em }
 .row {
   display: grid;
-  grid-template-columns: max(44px, 10%) 25% 1fr;
+  grid-template-columns: max(44px, 10%) clamp(64px, 20cqw, 120px) minmax(0, 1fr);
   align-items: center;
   padding-block: 3cqw;
   border-bottom: var(--line);
@@ -110,8 +109,8 @@
 }
 .check input {
   margin: 0;
-  width: max(22px, 5.6cqw);
-  height: max(22px, 5.6cqw);
+  width: clamp(18px, 4.2cqw, 20px);
+  height: clamp(18px, 4.2cqw, 20px);
   accent-color: var(--ink);
   cursor: pointer;
 }
@@ -122,9 +121,9 @@
   overflow: hidden;
   --fade: 200ms;
 }
-.product { padding-left: 5cqw; font-size: max(15px, 3.9cqw); color: var(--secondary) }
+.product { padding-left: 5cqw; font-size: clamp(.9375rem, 3.5cqw, 1.25rem); color: var(--secondary) }
 .product > div:first-child {
-  font-size: max(17px, 5.4cqw);
+  font-size: clamp(1.0625rem, 4.6cqw, 1.625rem);
   letter-spacing: -.035em;
   color: var(--ink);
   gap: 4px;
@@ -145,21 +144,22 @@
 .colours input:checked { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink) }
 .colours span { padding-left: 1cqw; color: var(--ink) }
 .price {
-  font-size: 5.4cqw;
+  font-size: var(--product-label);
   justify-content: flex-start;
   gap: 6cqw;
-  padding: 3cqw 4cqw;
+  padding-block: 3cqw;
   min-height: 18cqw;
 }
-.price s { font-size: 6.4cqw }
-.price strong { font-size: 11cqw; font-weight: 600; line-height: 1 }
+.price s { font-size: 5.4cqw }
+.price strong { font-size: 9.5cqw; font-weight: 600; line-height: 1 }
 .price[data-bundle="false"] :is(s,span) { opacity: 0 }
+.price[data-bundle="false"] strong { order: -1 }
 .buy {
   width: 100%;
   min-height: max(54px, 15cqw);
   background: var(--ink);
   color: var(--paper);
-  font-size: max(20px, 6cqw);
+  font-size: clamp(1.25rem, 4.6cqw, 1.625rem);
   letter-spacing: -.03em;
 }
 .buy:focus-visible { outline-color: var(--ink) }
@@ -168,16 +168,15 @@
 
 @media (max-width: 900px) {
   .header { display: block }
-  .tabs { margin-top: 16px; width: 100%; font-size: clamp(13px, 3.4vw, 22px) }
+  .tabs { margin-top: 16px; width: 100%; font-size: clamp(13px, 3.4vw, 18px) }
   .panel { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .intro p { min-height: 1.35em }
   .spot::before { width: 19cqw }
   .callout { left: calc(50% + 10cqw); bottom: calc(50% + 10cqw); padding: .25em .4em }
   .spot[data-left="true"] .callout { right: calc(50% + 10cqw) }
 }
-@container (max-width: 460px) {
-  .intro p { min-height: 2.7em }
-  .row { min-height: 142px }
+@container (max-width: 410px) {
+  .intro p { min-height: 2.8em }
+  .row { min-height: 128px }
   .colours { min-height: 66px; align-content: center }
   .colours span { flex-basis: 100%; padding-left: 12px }
 }
@@ -185,7 +184,7 @@
   .tabs button { max-width: 32%; line-height: 1.35 }
   .product { padding-left: 3cqw }
   .product > div:first-child { font-size: 16px }
-  .row { min-height: 150px }
+  .row { min-height: 132px }
 }
 
 .incoming { opacity: 0 }

@@ -1,10 +1,10 @@
 .featured, .collection {
   margin-inline: var(--edge);
-  padding-block-end: 10svh;
+  padding-block-end: var(--section-gap);
 }
 .featured {
   border-top: 1px solid var(--ink);
-  padding-top: clamp(24px, 3vw, 56px);
+  padding-top: var(--heading-gap);
 }
 .collection { padding-top: calc(var(--bar) + 6svh) }
 .heading {
@@ -12,9 +12,9 @@
   justify-content: space-between;
   align-items: baseline;
   gap: var(--gutter);
-  margin-bottom: clamp(24px, 3vw, 56px);
+  margin-bottom: var(--heading-gap);
 }
-.heading :is(h1, h2), .dialog h2 {
+.heading h1, .dialog h2 {
   font-size: var(--heading);
   font-weight: 400;
   line-height: 1.04;
@@ -28,7 +28,14 @@
   letter-spacing: -.02em;
   white-space: nowrap;
 }
-.heading a span { border-bottom: 1px solid; line-height: 1.25 }
+.heading a span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  border-bottom: 1px solid;
+  line-height: 1.25;
+}
+.heading a svg { width: var(--link-arrow) }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -72,8 +79,8 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: clamp(8px, 1vw, 16px);
-  font-size: var(--label);
+  margin-top: var(--caption-gap);
+  font-size: var(--product-label);
   line-height: 1.2;
   letter-spacing: -.02em;
 }
