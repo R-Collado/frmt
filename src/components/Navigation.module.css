@@ -71,7 +71,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  opacity: .8;
+  opacity: calc(.8 * var(--divider, 1));
   pointer-events: none;
 }
 .rule::before, .rule::after { content: ""; flex: 1; background: currentColor; height: 1px }

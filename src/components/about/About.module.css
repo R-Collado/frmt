@@ -54,13 +54,13 @@
 .bedside {
   grid-column: 1 / span 4;
   margin-bottom: var(--offset);
-  --from: 20px;
+  --from: 12px;
 }
 
 .watch {
   grid-column: 9 / span 4;
   margin-top: var(--offset);
-  --from: -20px;
+  --from: -12px;
 }
 
 @media (max-width: 960px) {
@@ -85,15 +85,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .about[data-entered] :is(.bedside, .watch) {
-    animation: arrive 650ms var(--ease) backwards;
+    animation: arrive 500ms var(--ease) backwards;
   }
-  @media (min-width: 761px) {
-    .about[data-entered] h2 span {
-      animation: arrive 500ms var(--ease) backwards;
-    }
-    .about h2 span:nth-child(2) { animation-delay: 65ms }
-    .about h2 span:nth-child(3) { animation-delay: 130ms }
-  }
+
 }
 
 @keyframes arrive {

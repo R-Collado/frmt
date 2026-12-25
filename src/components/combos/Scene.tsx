@@ -1,0 +1,54 @@
+import Image from "next/image";
+import { useState } from "react";
+import type { Combo } from "./catalogue";
+import styles from "./combos.module.css";
+
+type Layer = { src: string; name: string; combo?: Combo };
+
+type SceneProps = {
+  combo: Combo;
+  preview: Layer | null;
+  open: (index: number, trigger: HTMLButtonElement) => void;
+};
+
+// Keep visited photos mounted so interrupted opacity transitions can reverse.
+// Unrequested photos are never rendered. A pending layer is inert until decoded.
+export function Scene({ combo, preview, open }: SceneProps) {
+  const request = preview ?? { src: combo.image, name: combo.name, combo };
+  const [loaded, setLoaded] = useState<Layer[]>([]);
+  const [last, setLast] = useState(request.src);
+  const ready = loaded.some(layer => layer.src === request.src);
+  const layers = ready ? loaded : [...loaded, request];
+  // Remember cached selections too, for the next uncached request.
+  if (ready && last !== request.src) setLast(request.src);
+  const visible = ready ? request.src : last;
+
+  return (
+    <div className={styles.picture} aria-busy={!ready}>
+      {layers.map(layer => {
+        const current = layer.src === request.src;
+        return (
+          <div key={layer.src} className={styles.layer}
+            data-visible={layer.src === visible} inert={!current || !ready}>
+            <Image src={layer.src} sizes="(max-width: 900px) 89vw, 52vw" fill
+              alt={layer.name} onLoad={event => {
+                if (!event.currentTarget.isConnected || !current || ready) return;
+                setLoaded(previous => previous.some(item => item.src === layer.src)
+                  ? previous : [...previous, layer]);
+
+              }} />
+            {layer.combo?.products.map(({ slug, name, point: [x, y] }, index) => (
+              <button key={slug} className={styles.spot} data-item={index}
+                style={{ left: x + "%", top: y + "%" }} data-left={x > 50}
+                data-frame-for={"thumb-" + slug} aria-label={"Preview " + name}
+                onClick={event => open(index, event.currentTarget)}>
+                <span aria-hidden="true">+</span>
+                <span className={styles.callout}>{name}</span>
+              </button>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

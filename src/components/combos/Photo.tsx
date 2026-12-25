@@ -3,11 +3,9 @@ import { useState } from "react";
 import styles from "./combos.module.css";
 
 // Keep the last loaded image underneath until the incoming image is ready.
-export function Photo({ src, thumbnail = false }: { src: string; thumbnail?: boolean }) {
+export function Photo({ src }: { src: string }) {
   const [base, setBase] = useState(src);
-  const sizes = thumbnail
-    ? "(max-width: 900px) 23vw, 8vw"
-    : "(max-width: 900px) 89vw, 52vw";
+  const sizes = "(max-width: 900px) 18vw, 7vw";
   return (
     <>
       <Image src={base} sizes={sizes} fill alt="" />

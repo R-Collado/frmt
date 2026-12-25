@@ -68,10 +68,16 @@
 }
 @media (hover: hover) {
   .plus { opacity: 0 }
-  .card:is(:hover, :focus-visible) .plus { opacity: 1 }
+  .grid:not(:has(.card:focus-visible)) .card:hover .plus,
+  .card:focus-visible .plus { opacity: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .plus { transition: opacity var(--frame-time) var(--ease) }
+  .plus { transition: opacity 70ms ease-out }
+  .grid:not(:has(.card:focus-visible)) .card:hover .plus,
+  .card:focus-visible .plus {
+    transition-duration: 140ms;
+    transition-delay: 70ms;
+  }
 }
 .caption {
   display: flex;

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Combo, Product } from "./catalogue";
 import { addToBag } from "./bag";
+import { Scene } from "./Scene";
 import { Photo } from "./Photo";
 import styles from "./combos.module.css";
 
@@ -47,7 +48,7 @@ function Tabs({ combos, active, select }: {
             if (next === undefined) return;
             event.preventDefault();
             select(next);
-            document.getElementById(combos[next].slug)?.focus();
+            document.getElementById(combos[next].slug)?.focus({ preventScroll: true });
           }}>{name}</button>
       ))}
     </div>
@@ -149,28 +150,23 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
           opener.current = null;
           setPreview(null);
           setNotice("");
+          section.current?.setAttribute("data-switched", "");
           setActive(index);
         }} />
       </div>
       <div role="tabpanel" id="combo-panel" aria-labelledby={combo.slug} className={styles.panel}>
         <div className={styles.scene} data-preview={!!enlarged}>
-          <div className={styles.picture} role="img" aria-label={enlarged?.name ?? combo.name}>
-            <Photo src={enlarged ? variant(enlarged).image : combo.image} />
-          </div>
+          <Scene combo={combo}
+            preview={enlarged ? { src: variant(enlarged).image, name: enlarged.name } : null}
+            open={(index, trigger) => {
+              opener.current = trigger;
+              setPreview(index);
+            }} />
           {enlarged && <>
             <button className={styles.close} ref={close} onClick={dismiss} aria-label="Close preview">×</button>
             <span className={styles.caption}>{enlarged.name}　/　{enlarged.variants.length === 1
               ? enlarged.material : variant(enlarged).color}</span>
           </>}
-          {combo.products.map(({ slug, name, point: [x, y] }, index) => (
-            <button key={slug} hidden={!!enlarged} className={styles.spot}
-              style={{ left: x + "%", top: y + "%" }} data-left={x > 50}
-              data-frame-for={"thumb-" + slug} aria-label={"Preview " + name}
-              onClick={event => { opener.current = event.currentTarget; setPreview(index); }}>
-              <span aria-hidden="true">+</span>
-              <span className={styles.callout}>{name}</span>
-            </button>
-          ))}
         </div>
         <div className={styles.details}>
           <div key={combo.slug} className={styles.intro}>
@@ -178,7 +174,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
             <p>{combo.description}</p>
           </div>
           {combo.products.map((item, index) => (
-            <div className={styles.row} key={item.slug}>
+            <div className={styles.row} data-item={index} key={item.slug}>
               <label className={styles.check}>
                 <input type="checkbox" checked={!excluded[item.slug]} aria-label={"Include " + item.name}
                   onChange={event => {
@@ -194,7 +190,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
                   setPreview(index);
                 }}>
                 <span data-frame id={"thumb-" + item.slug}>
-                  <Photo src={variant(item).image} thumbnail />
+                  <Photo src={variant(item).image} />
                 </span>
               </button>
               <div className={styles.product}>
@@ -208,7 +204,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
           ))}
           <div className={styles.price} aria-live="polite" aria-atomic="true" data-bundle={complete}>
             <s aria-hidden={!complete}>{euros(original)}</s>
-            <strong key={total}>{euros(total)}</strong>
+            <strong>{euros(total)}</strong>
             <span aria-hidden={!complete}>Save {euros(original - combo.priceCents)}</span>
           </div>
           <button className={styles.buy} disabled={!selected.length} onClick={purchase}>

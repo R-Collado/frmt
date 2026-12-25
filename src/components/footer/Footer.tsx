@@ -31,7 +31,7 @@ export function Footer() {
         <span>© frmt {new Date().getFullYear()}</span>
         <span>Privacy</span>
         <span>Terms</span>
-        <a href="#home"><span data-frame>Back to top ↑</span></a>
+        <a href="#home"><span data-frame>Back to top <span aria-hidden="true">↑</span></span></a>
       </div>
     </footer>
   );

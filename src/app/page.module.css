@@ -2,13 +2,17 @@
 .stage {
   --top: max(14svh, var(--bar) + 22px);
   --bottom: max(20.5svh, min(10vw, 165px));
+  /* Give the title room as it clears the crop, without moving either endpoint. */
+  --clearance: min(clamp(12px, 1vw, 16px), var(--bottom) / 8);
+  --lift-progress: clamp(0, (var(--p) - .5) * 2, 1);
+  --photo-bottom: calc(var(--p) * var(--bottom) + var(--clearance) * 4 * var(--lift-progress) * (1 - var(--lift-progress)));
   height: 100svh;
   position: sticky;
   top: 0;
 }
 .photo {
   position: absolute;
-  inset: calc(var(--p) * var(--top)) calc(var(--edge) * var(--p)) calc(var(--p) * var(--bottom));
+  inset: calc(var(--p) * var(--top)) calc(var(--edge) * var(--p)) var(--photo-bottom);
 }
 .photo img { object-fit: cover }
 .photo::after {
@@ -39,7 +43,7 @@
 /* Keep each part of the title legible as the photo edge passes through it. */
 @media (forced-colors: none) {
   .copy h1 {
-    --cut: calc(50% + (var(--center) - var(--bottom) * var(--p)) / var(--scale));
+    --cut: calc(50% + (var(--center) - var(--photo-bottom)) / var(--scale));
     background: linear-gradient(white var(--cut), var(--ink) var(--cut));
     background-clip: text;
     color: transparent;

@@ -68,6 +68,11 @@
   padding: 0;
   background: transparent;
 }
+.field:focus-within { box-shadow: inset 0 -2px currentColor }
+.field input:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+@media (forced-colors: active) {
+  .field input:focus-visible { outline: 2px solid Highlight }
+}
 .field input::placeholder { color: currentColor; opacity: .8 }
 .field button {
   display: grid;
@@ -120,6 +125,15 @@
 .bottom > :first-child { margin-right: auto }
 .bottom a { margin-left: 5vw }
 @media (prefers-reduced-motion: no-preference) {
+  .field { transition: box-shadow 180ms var(--ease) }
+  .bottom a [aria-hidden] { display: inline-block }
+  .field button svg, .bottom a [aria-hidden] { transition: transform 200ms var(--ease) }
+  .field button:focus-visible svg { transform: translate(3px, -3px) }
+  .bottom a:focus-visible [aria-hidden] { transform: translateY(-4px) }
+  @media (hover: hover) {
+    .field button:hover svg { transform: translate(3px, -3px) }
+    .bottom a:hover [aria-hidden] { transform: translateY(-4px) }
+  }
   .flap { transition: transform 260ms var(--ease) }
 }
 @media (max-width: 760px) {

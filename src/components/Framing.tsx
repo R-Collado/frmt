@@ -57,9 +57,18 @@ export function Framing() {
       // Read the new crop once, then write the fixed overlay in viewport coordinates.
       const crop = photo?.getBoundingClientRect();
       // Switch at the actual photo edge, including short viewports with a minimum bar height.
-      const onPaper = !crop || p === 1 || crop.top >= nav.offsetHeight / 2;
+      const barHeight = nav.offsetHeight;
+      const onPaper = !crop || p === 1 || crop.top >= barHeight / 2;
+      // Fade the rule through the crop edge and bring it back on clear paper.
+      const divider = !crop || p === 1 ? 1 : onPaper
+        ? smooth((crop.top - barHeight - 4) / 12)
+        : smooth((.5 - crop.top / barHeight) / .2);
       const idle = photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
       const target = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : idle;
+      const visibility = String(divider);
+      if (nav.style.getPropertyValue("--divider") !== visibility) {
+        nav.style.setProperty("--divider", visibility);
+      }
       nav.toggleAttribute("data-paper", onPaper);
       nav.toggleAttribute("data-solid", p === 1);
       const switchingLogo = previous && previous !== target && (previous === logo || target === logo);

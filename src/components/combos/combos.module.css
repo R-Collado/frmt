@@ -2,7 +2,7 @@
   margin-inline: var(--edge);
   padding-bottom: var(--section-gap);
   --line: 1px solid rgb(32 32 30 / 32%);
-  --fade: 350ms;
+  --fade: 280ms;
   --step: 60ms;
 }
 .header, .tabs, .product > div:first-child, .price, .colours {
@@ -40,7 +40,17 @@
   background: var(--stone);
   container-type: inline-size;
 }
-.picture { position: absolute; inset: 0; overflow: hidden }
+.picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Add complementary opacities without exposing the background mid-fade. */
+.layer { position: absolute; inset: 0; opacity: 0; mix-blend-mode: plus-lighter }
+.layer[data-visible="true"] { opacity: 1 }
+.layer[inert] { pointer-events: none }
+.picture[aria-busy="true"] ~ .caption { visibility: hidden }
 .section img { object-fit: cover }
 .scene[data-preview="true"] { --fade: 300ms }
 .spot, .close, .caption, .callout {
@@ -81,14 +91,36 @@
   opacity: 0;
 }
 .spot[data-left="true"] .callout { left: auto; right: calc(50% + 18cqw) }
-.spot:is(:hover,:focus-visible)::before { transform: rotate(-35deg) scaleX(1) }
-.spot[data-left="true"]:is(:hover,:focus-visible)::before { transform: rotate(-145deg) scaleX(1) }
-.spot:is(:hover,:focus-visible) .callout { opacity: 1 }
-.panel:has(.row:nth-of-type(2) .thumb:is(:hover,:focus-visible)) .spot:first-of-type span:first-child,
-.panel:has(.row:nth-of-type(3) .thumb:is(:hover,:focus-visible)) .spot:last-of-type span:first-child,
-.spot:is(:hover,:focus-visible) span:first-child {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 45%);
+.spot:focus-visible::before { transform: rotate(-35deg) scaleX(1) }
+.spot[data-left="true"]:focus-visible::before { transform: rotate(-145deg) scaleX(1) }
+.spot:focus-visible .callout { opacity: 1 }
+/* Match the two catalogue positions independently of preview controls. */
+.panel:has(.row[data-item="0"]:focus-within) .layer:not([inert]) .spot[data-item="0"],
+.panel:has(.row[data-item="1"]:focus-within) .layer:not([inert]) .spot[data-item="1"],
+.spot:focus-visible {
+  --ring: var(--orange);
+}
+.panel:has(.layer:not([inert]) .spot[data-item="0"]:focus-visible) .row[data-item="0"],
+.panel:has(.layer:not([inert]) .spot[data-item="1"]:focus-visible) .row[data-item="1"] {
+  --wash: 5%;
+}
+@media (hover: hover) {
+  .spot:hover::before { transform: rotate(-35deg) scaleX(1) }
+  .spot[data-left="true"]:hover::before { transform: rotate(-145deg) scaleX(1) }
+  .spot:hover .callout { opacity: 1 }
+  .panel:has(.row[data-item="0"]:hover) .layer:not([inert]) .spot[data-item="0"],
+  .panel:has(.row[data-item="1"]:hover) .layer:not([inert]) .spot[data-item="1"],
+  .spot:hover { --ring: var(--orange) }
+  .panel:has(.layer:not([inert]) .spot[data-item="0"]:hover) .row[data-item="0"],
+  .panel:has(.layer:not([inert]) .spot[data-item="1"]:hover) .row[data-item="1"] {
+    --wash: 5%;
+  }
+}
+.spot span:first-child { box-shadow: 0 0 0 2px var(--ring, transparent) }
+.row { background-color: color-mix(in srgb, var(--ink) var(--wash, 0%), transparent) }
+@media (min-width: 901px) {
+  .details { align-self: stretch; display: flex; flex-direction: column }
+  .price { margin-top: auto }
 }
 .details { container-type: inline-size }
 .intro { padding-block: 1cqw 3cqw }
@@ -190,22 +222,24 @@
 .incoming { opacity: 0 }
 .incoming[data-ready] { opacity: 1 }
 @media (prefers-reduced-motion: no-preference) {
-  .tabs::after { transition: transform 300ms var(--ease), width 300ms var(--ease) }
+  .tabs::after { transition: transform var(--frame-time) var(--ease), width var(--frame-time) var(--ease) }
+  .layer { transition: opacity var(--fade) var(--ease) }
+  .row { transition: background-color 180ms var(--ease) }
   .incoming[data-ready] { animation: blend var(--fade) var(--ease) }
-  .spot::before, .spot span:first-child { transition: transform 200ms var(--ease), box-shadow 200ms }
+  .spot::before, .spot span:first-child { transition: transform 200ms var(--ease), box-shadow 180ms }
   .callout { transition: opacity 140ms }
   .spot:is(:hover,:focus-visible) .callout { transition-delay: 130ms }
   .colours input { transition: box-shadow 180ms }
-  .price :is(s,span) { transition: opacity 180ms }
-  .section[data-enter] .picture { animation: uncover 650ms var(--ease) }
-  .section[data-enter] .picture img:first-child { animation: settle 650ms var(--ease) }
-  .section[data-enter] :is(.intro,.row,.price strong,.buy span span) {
+
+  .section[data-switched] :is(.intro,.row) { animation: switchList 200ms var(--ease) }
+  .section[data-enter] .picture { animation: uncover 500ms var(--ease) }
+  .section[data-enter]:not([data-switched]) :is(.intro,.row) {
     animation: rise 340ms var(--ease) backwards;
   }
-  .section[data-enter] .row:nth-of-type(2) { animation-delay: var(--step) }
-  .section[data-enter] .row:nth-of-type(3) { animation-delay: calc(2 * var(--step)) }
+  .section[data-enter]:not([data-switched]) .row:nth-of-type(2) { animation-delay: var(--step) }
+  .section[data-enter]:not([data-switched]) .row:nth-of-type(3) { animation-delay: calc(2 * var(--step)) }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px) } }
 @keyframes uncover { from { clip-path: inset(0 0 9% 0) } to { clip-path: inset(0) } }
-@keyframes settle { from { transform: scale(1.04) } }
+@keyframes switchList { from { opacity: 0; transform: translateY(6px) } }
 @keyframes blend { from { opacity: 0; transform: scale(1.025) } }
