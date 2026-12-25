@@ -70,17 +70,24 @@
 
 @media (max-width: 760px) {
   .about {
-    --offset: 32px;
+    --offset: clamp(24px, 7.8vw, 32px);
+    padding-bottom: clamp(36px, 10vw, 64px);
+    column-gap: clamp(8px, 2.4vw, 12px);
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 32px;
+    row-gap: clamp(26px, 7vw, 40px);
   }
   .copy { grid-column: 1 / -1 }
   .copy h2 {
-    font-size: clamp(2.75rem, 11vw, 5rem);
+    font-size: clamp(2.375rem, 12.8vw, 5rem);
+    margin-block: 18px 24px;
     text-wrap: balance;
   }
   .copy h2 span { display: inline }
-  .bedside, .watch { grid-row: 2; grid-column: span 2 }
+  .copy h2 span:last-child { display: block }
+  .copy .description { max-width: 32ch; line-height: 1.35 }
+  .bedside, .watch { grid-row: 2; grid-column: span 2; aspect-ratio: 2 / 3 }
+  .bedside img { object-position: 45% center }
+  .watch img { object-position: 56% center }
 }
 
 @media (prefers-reduced-motion: no-preference) {

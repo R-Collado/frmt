@@ -11,8 +11,8 @@
 }
 
 /* Return to normal flow on keyboard entry so covered controls scroll into view. */
-@media (prefers-reduced-motion: no-preference) {
-  .footer:not(:focus-within) {
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .footer[data-fits]:not(:focus-within) {
     position: sticky;
     bottom: 0;
   }
@@ -136,12 +136,128 @@
   }
   .flap { transition: transform 260ms var(--ease) }
 }
+.signature, .disclosure { display: none }
+
 @media (max-width: 760px) {
-  .footer { min-height: auto }
-  .upper { grid-template-columns: 100%; row-gap: 52px }
-  .newsletter { grid-row: auto }
-  .newsletter h2 { font-size: clamp(54px, 13vw, 84px) }
-  .groups { grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)) }
-  .bottom { display: grid; grid-template-columns: 1fr auto; gap: 12px }
-  .bottom a { grid-area: 1 / 2; margin: 0 }
+  .footer {
+    --rule: 1px solid rgb(247 243 235 / 60%);
+    min-height: auto;
+    padding: clamp(40px, 11vw, 56px) max(var(--edge), 7.8vw) 0;
+    overflow-wrap: anywhere;
+  }
+  .upper {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    margin-bottom: 0;
+  }
+  .envelope, .desktop, .logo, .bottom a { display: none }
+  .newsletter {
+    grid-row: auto;
+    margin-bottom: clamp(40px, 11vw, 48px);
+  }
+  .newsletter h2 {
+    font-size: clamp(2.625rem, 12.3vw, 4.5rem);
+    line-height: .98;
+    margin: 0 0 clamp(12px, 3.5vw, 16px);
+  }
+  .newsletter p { margin-bottom: clamp(20px, 5vw, 28px); line-height: 1.3 }
+  .newsletter output { position: static; margin-top: 8px }
+  .newsletter output:empty { display: none }
+  .field input {
+    min-height: 44px;
+    font-size: max(1rem, 16px, var(--supporting-copy));
+    scroll-margin-block: var(--bar) 24px;
+  }
+  .field button { justify-items: end }
+  .field button span { width: 22px; rotate: -45deg }
+  .field button:is(:hover, :focus-visible) svg { transform: translateX(3px) }
+
+  .groups {
+    display: block;
+    border-top: var(--rule);
+    font-size: clamp(1rem, 4.2vw, 1.125rem);
+  }
+  .disclosure {
+    display: block;
+    border-bottom: var(--rule);
+    overflow-anchor: none;
+  }
+  .disclosure summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gutter);
+    min-height: clamp(52px, 13vw, 60px);
+    padding-block: 8px;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.375rem, 5.7vw, 1.625rem);
+    line-height: 1.15;
+  }
+  .disclosure summary::-webkit-details-marker { display: none }
+  .disclosure summary span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: .75em;
+    aspect-ratio: 1;
+  }
+  .disclosure summary span::before, .disclosure summary span::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+  }
+  .disclosure summary span::after { transform: rotate(90deg) }
+  .disclosure[open] summary span::after { transform: rotate(0) }
+  .disclosure ul { padding-inline-start: clamp(16px, 5vw, 20px) }
+  .disclosure li:last-child { padding-bottom: 10px }
+  .disclosure a { width: 100% }
+  .disclosure a:focus-visible { outline-offset: -2px }
+
+  .signature {
+    display: grid;
+    gap: 24px;
+    padding-block: 12px 32px;
+  }
+  .signature a { justify-self: end; font-size: 1.0625rem }
+  .signature a:active { opacity: .75 }
+  .wordmark {
+    width: 90%;
+    aspect-ratio: 2007 / 700;
+    justify-self: center;
+    background: var(--paper);
+    mask: url("/images/brand/wordmark.svg") center / contain no-repeat;
+  }
+  .bottom {
+    flex-wrap: wrap;
+    border-top: var(--rule);
+    gap: 10px clamp(16px, 6vw, 32px);
+    padding-block: 18px calc(22px + env(safe-area-inset-bottom));
+    font-size: clamp(.875rem, 3.7vw, 1rem);
+  }
+  .bottom > :first-child { margin-right: 0 }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .footer[data-enter] .upper, .footer[data-enter] .bottom {
+    animation: appear 450ms var(--ease);
+  }
+  .disclosure summary span::after { transition: transform 260ms var(--ease) }
+  @supports selector(details::details-content) {
+    .disclosure::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 270ms var(--ease), opacity 200ms var(--ease),
+        content-visibility 270ms allow-discrete;
+    }
+    .disclosure[open]::details-content { grid-template-rows: 1fr; opacity: 1 }
+    .disclosure ul { min-height: 0; overflow: clip }
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(14px) }
 }

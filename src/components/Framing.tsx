@@ -33,6 +33,7 @@ export function Framing() {
     const menu = document.querySelector<HTMLElement>("[data-menu-panel]")!;
     const header = nav.closest("[data-site-header]")!;
     let menuOpen = false;
+    let wordmarkVisible = false;
     let previous: HTMLElement | null = null;
     let fade: Animation | undefined;
     let leaving = false;
@@ -66,7 +67,23 @@ export function Framing() {
       const divider = !crop || p === 1 ? 1 : onPaper
         ? smooth((crop.top - barHeight - 4) / 12)
         : smooth((.5 - crop.top / barHeight) / .2);
-      const idle = photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
+      const wordmark = portraitLayout.matches && p === 1
+        ? body.querySelector<HTMLElement>("[data-wordmark]") : null;
+      const markRect = wordmark?.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const viewportBottom = viewportTop + (viewport?.height ?? innerHeight);
+      // Allow the corners to clear the viewport before transferring. Keep them
+      // with the artwork through small reversals and disclosure height changes.
+      if (markRect && markRect.height > 0) {
+        const visibleHeight = Math.min(markRect.bottom, viewportBottom - 10)
+          - Math.max(markRect.top, viewportTop + barHeight + 10);
+        wordmarkVisible = visibleHeight >= markRect.height * (wordmarkVisible ? .65 : .95);
+      } else {
+        wordmarkVisible = false;
+      }
+      const idle = wordmark && wordmarkVisible ? wordmark
+        : photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
       const thumb = menuOpen ? menu.querySelector<HTMLElement>("[data-menu-thumb]") : null;
       const interaction = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : null;
       const target = thumb ? (interaction && menu.contains(interaction) ? interaction : thumb) : interaction ?? idle;
@@ -104,7 +121,8 @@ export function Framing() {
           { duration: 120, delay: switchingLogo ? 40 : 0, fill: "backwards" },
         );
       }
-      const rect = target === photo && crop ? crop : target.getBoundingClientRect();
+      const rect = target === wordmark && markRect ? markRect
+        : target === photo && crop ? crop : target.getBoundingClientRect();
       const windowTop = thumb ? menu.parentElement!.getBoundingClientRect().top : 0;
       let top = rect.top;
       if (thumb) {
@@ -112,13 +130,15 @@ export function Framing() {
         const row = target.parentElement!;
         top = windowTop + row.offsetTop + target.offsetTop - menu.scrollTop;
       }
-      const gap = target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51) : 6;
+      const gap = target === wordmark ? 10
+        : target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51) : 6;
       if (target !== previous || !transferring || reduced.matches) {
         frame.classList.toggle("move", !!previous && previous !== target && !switchingLogo && !reduced.matches);
         frame.toggleAttribute("data-menu-move", transferring);
       }
       frame.style.visibility = thumb && (top < windowTop || top > innerHeight)
         ? "hidden" : "";
+      frame.toggleAttribute("data-wordmark-frame", target === wordmark);
       frame.toggleAttribute("data-photo", target === photo);
       frame.style.transform = "translate3d(" + (rect.left - gap) + "px," + (top - gap) + "px,0)";
       frame.style.width = rect.width + gap * 2 + "px";
@@ -184,6 +204,7 @@ export function Framing() {
       if (renderedY !== window.scrollY) schedule();
     }, options);
     window.addEventListener("resize", schedule, options);
+    window.visualViewport?.addEventListener("resize", schedule, options);
     reduced.addEventListener("change", schedule, options);
     document.addEventListener("visibilitychange", visibility, options);
     document.addEventListener("frmt-menu", menuChange, options);

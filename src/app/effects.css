@@ -11,3 +11,5 @@
     transition-timing-function: cubic-bezier(.22, 1, .36, 1);
   }
 }
+.frmt-frame[data-wordmark-frame] { --l: clamp(14px, 4vw, 20px); --d: 3px }
+body:has(dialog:modal) .frmt-frame { display: none }
