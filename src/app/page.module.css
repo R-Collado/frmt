@@ -80,3 +80,10 @@
 @media (orientation: portrait), (max-width: 760px) {
   .photo img { object-position: 69% center }
 }
+
+/* The opaque page slides over the stationary footer. */
+.content {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+}

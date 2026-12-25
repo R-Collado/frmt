@@ -1,0 +1,131 @@
+.footer {
+  box-sizing: border-box;
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(40px, 4.2vw, 88px) var(--edge) 0;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: -.02em;
+}
+
+/* Return to normal flow on keyboard entry so covered controls scroll into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .footer:not(:focus-within) {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+.upper {
+  display: grid;
+  grid-template-columns: 42% 46%;
+  justify-content: space-between;
+  row-gap: 3vw;
+  margin-bottom: clamp(40px, 4.85vw, 100px);
+}
+.newsletter {
+  grid-row: span 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+.envelope {
+  width: clamp(36px, 3.125vw, 60px);
+  overflow: visible;
+}
+.flap { transform-origin: 50% 1px }
+.newsletter:has(input:focus) .flap { transform: scaleY(-1) }
+.newsletter h2 {
+  font-size: clamp(54px, 6.1vw, 120px);
+  line-height: 1;
+  letter-spacing: -.045em;
+  font-weight: 400;
+  margin: .28em 0 .36em;
+}
+.newsletter p {
+  margin: 0 0 1.6em;
+  font-size: clamp(18px, 1.75vw, 34px);
+  line-height: 1.3;
+}
+.field {
+  margin-top: auto;
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--label);
+  color: inherit;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+.field input::placeholder { color: currentColor; opacity: .8 }
+.field button {
+  display: grid;
+  place-items: center;
+  min-height: max(44px, 3.4vw);
+}
+.field button span { display: grid; place-items: center; width: 28px; height: 28px }
+.field button svg { width: 100%; color: var(--orange) }
+.newsletter output { position: absolute; top: calc(100% + 6px); font-size: 1rem; line-height: 1.2 }
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  font-size: clamp(16px, 1.55vw, 30px);
+  overflow-wrap: anywhere;
+}
+.groups h2 {
+  font: 400 clamp(14px, 1.2vw, 22px)/1.2 var(--technical), monospace;
+  text-transform: uppercase;
+  margin: 0;
+}
+.groups h2, .groups li, .footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.groups ul { margin: 0; padding: 0; list-style: none }
+.logo {
+  place-self: end;
+  width: clamp(100px, 11.1vw, 220px);
+  background: var(--paper);
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: invert(1) brightness(1.32) contrast(.74);
+  mix-blend-mode: multiply;
+}
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 4.5vw;
+  padding-block: clamp(14px, 1.6vw, 36px);
+  border-top: 1px solid rgb(247 243 235 / 60%);
+  font-size: clamp(14px, 1.25vw, 24px);
+}
+.bottom > :first-child { margin-right: auto }
+.bottom a { margin-left: 5vw }
+@media (prefers-reduced-motion: no-preference) {
+  .flap { transition: transform 260ms var(--ease) }
+}
+@media (max-width: 760px) {
+  .footer { min-height: auto }
+  .upper { grid-template-columns: 100%; row-gap: 52px }
+  .newsletter { grid-row: auto }
+  .newsletter h2 { font-size: clamp(54px, 13vw, 84px) }
+  .groups { grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)) }
+  .bottom { display: grid; grid-template-columns: 1fr auto; gap: 12px }
+  .bottom a { grid-area: 1 / 2; margin: 0 }
+}

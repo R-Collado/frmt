@@ -1,0 +1,101 @@
+.about {
+  --offset: min(8.5vw, 140px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  margin-inline: var(--edge);
+  padding-block: 2vw clamp(64px, 8vw, 160px);
+}
+
+.copy {
+  grid-column: 5 / span 4;
+  grid-row: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.copy p { margin: 0 }
+
+.eyebrow {
+  font: 400 var(--label)/1.2 var(--technical), monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.copy h2 {
+  margin: clamp(24px, 3vw, 64px) 0;
+  font-size: min(6.6vw, 132px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.copy h2 span { display: block }
+
+.description {
+  font-size: var(--label);
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.bedside, .watch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  grid-row: 1;
+}
+
+.about img { object-fit: cover }
+
+.bedside {
+  grid-column: 1 / span 4;
+  margin-bottom: var(--offset);
+  --from: 20px;
+}
+
+.watch {
+  grid-column: 9 / span 4;
+  margin-top: var(--offset);
+  --from: -20px;
+}
+
+@media (max-width: 960px) {
+  .about { --offset: 6vw }
+  .copy h2 { font-size: 6.2vw }
+}
+
+@media (max-width: 760px) {
+  .about {
+    --offset: 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  .copy { grid-column: 1 / -1 }
+  .copy h2 {
+    font-size: clamp(2.75rem, 11vw, 5rem);
+    text-wrap: balance;
+  }
+  .copy h2 span { display: inline }
+  .copy .description { max-width: 36ch; margin-inline: auto }
+  .bedside, .watch { grid-row: 2; grid-column: span 2 }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about[data-entered] :is(.bedside, .watch) {
+    animation: arrive 650ms var(--ease) backwards;
+  }
+  @media (min-width: 761px) {
+    .about[data-entered] h2 span {
+      animation: arrive 500ms var(--ease) backwards;
+    }
+    .about h2 span:nth-child(2) { animation-delay: 65ms }
+    .about h2 span:nth-child(3) { animation-delay: 130ms }
+  }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(var(--from, 12px)) }
+  to { opacity: 1; transform: translateY(0) }
+}
