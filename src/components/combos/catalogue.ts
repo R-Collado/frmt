@@ -31,20 +31,23 @@ export const combos = [
   {
     slug: "morning-ritual", name: "Morning Ritual",
     description: "Two everyday essentials for a slow morning.",
-    image: "/images/homepage/hero.webp",
-    products: pair("Slow mornings", ["stoneware-mug", "ribbed-glass"], [[77, 47], [12, 59]]),
+    image: "/images/combos/morning-ritual.webp",
+    alt: "A natural stoneware mug of coffee and a clear ribbed glass in sunlight on a dark walnut table.",
+    products: pair("Slow mornings", ["stoneware-mug", "ribbed-glass"], [[31, 62], [68, 43]]),
   },
   {
     slug: "workspace", name: "Workspace",
     description: "Two simple tools for a more organised desk.",
-    image: "/images/categories/living.webp",
-    products: pair("A clearer desk", ["desk-clock", "desk-organiser"], [[21, 65], [46, 65]]),
+    image: "/images/combos/workspace.webp",
+    alt: "Someone sketches beside an ivory desk organiser filled with pencils and a graphite desk clock.",
+    products: pair("A clearer desk", ["desk-clock", "desk-organiser"], [[68, 54], [36, 58]]),
   },
   {
     slug: "daily-essentials", name: "Daily Essentials",
     description: "Two pieces in silver for everyday wear.",
-    image: "/images/categories/accessories.webp",
-    products: pair("Everyday silver", ["classic-watch", "edge-ring"], [[43, 69], [83, 37]]),
+    image: "/images/combos/daily-essentials.webp",
+    alt: "A hand wearing a brushed silver ring rests on a light denim sleeve, with a black-dial silver watch just above the cuff.",
+    products: pair("Everyday silver", ["classic-watch", "edge-ring"], [[34, 58], [70, 39]]),
   },
 ];
 

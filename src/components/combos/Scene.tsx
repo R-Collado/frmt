@@ -17,7 +17,7 @@ type SceneProps = {
 // Keep visited photos mounted so interrupted opacity transitions can reverse.
 // Unrequested photos are never rendered. A pending layer is inert until decoded.
 export function Scene({ combo, preview, open, connect, annotation, annotate }: SceneProps) {
-  const request = preview ?? { src: combo.image, name: combo.name, combo };
+  const request = preview ?? { src: combo.image, name: combo.alt, combo };
   const [loaded, setLoaded] = useState<Layer[]>([]);
   const [last, setLast] = useState(request.src);
   const ready = loaded.some(layer => layer.src === request.src);
@@ -32,8 +32,8 @@ export function Scene({ combo, preview, open, connect, annotation, annotate }: S
         const current = layer.src === request.src;
         return (
           <div key={layer.src} className={styles.layer}
-            data-visible={layer.src === visible} inert={!current || !ready}>
-            <Image src={layer.src} sizes="(max-width: 760px) 89vw, (max-width: 900px) 87.8vw, 52vw" fill
+            data-editorial={!!layer.combo} data-visible={layer.src === visible} inert={!current || !ready}>
+            <Image src={layer.src} loading="lazy" sizes="(max-width: 760px) 89vw, (max-width: 900px) 87.8vw, (max-width: 1095px) calc(84.8vw - 360px), 52vw" fill
               alt={layer.name} onLoad={event => {
                 if (!event.currentTarget.isConnected || !current || ready) return;
                 setLoaded(previous => previous.some(item => item.src === layer.src)

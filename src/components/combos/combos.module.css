@@ -48,6 +48,13 @@
 }
 /* Add complementary opacities without exposing the background mid-fade. */
 .layer { position: absolute; inset: 0; opacity: 0; mix-blend-mode: plus-lighter }
+/* Centre the full photo and its hotspots together inside the narrower 1.23 crop. */
+.layer[data-editorial="true"] {
+  inset-inline: 50% auto;
+  height: 100%;
+  aspect-ratio: 1402 / 1122;
+  translate: -50% 0;
+}
 .layer[data-visible="true"] { opacity: 1 }
 .layer[inert] { pointer-events: none }
 .picture[aria-busy="true"] ~ .caption { visibility: hidden }
@@ -228,7 +235,6 @@
     overflow-wrap: anywhere;
   }
   .panel { grid-template-columns: minmax(0, 1fr); gap: 16px }
-  /* Keep the same crop as the percentage coordinates in the catalogue. */
   .scene { width: 100% }
   .spot::before { width: 19cqw }
   .callout {
