@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Navigation } from "../components/Navigation";
 import { Framing } from "../components/Framing";
+import "lenis/dist/lenis.css";
 import "./effects.css";
 import "./globals.css";
 

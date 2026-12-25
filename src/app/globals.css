@@ -44,23 +44,5 @@ body[data-paused] .frmt-grain { animation-play-state: paused }
 @media (prefers-reduced-motion: reduce) {
   body { --p: 1; --nav-color: var(--ink); --copy-color: var(--ink) }
 }
-@media (prefers-reduced-motion: no-preference) {
-  body {
-    --nav-color: color-mix(in srgb, white, var(--ink) clamp(0%, (var(--p) - .38) * 1600%, 100%));
-  }
-}
+html:has(dialog:modal) { overflow: hidden }
 
-/* Cover scrolling cards only once the hero has cleared the navigation. */
-body { timeline-scope: --hero-exit }
-[data-hero] { view-timeline-name: --hero-exit }
-@supports (animation-timeline: view()) {
-  body:has([data-hero]) > nav {
-    animation: paper-header steps(1, end) both;
-    animation-timeline: --hero-exit;
-    animation-range: exit 0% exit calc(100% - var(--bar));
-  }
-}
-@keyframes paper-header {
-  from { background-color: transparent }
-  to { background-color: var(--paper) }
-}

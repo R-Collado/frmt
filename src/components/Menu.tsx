@@ -18,7 +18,7 @@ export function Menu({ children }: { children: React.ReactNode }) {
     }}>
       <button ref={trigger} aria-expanded={open} aria-controls="categories"
         onClick={() => setOpen(!open)}>
-        <span data-frame>Menu</span>
+        <span>Menu</span>
       </button>
       <div className={styles.panel} id="categories" hidden={!open}>{children}</div>
     </div>

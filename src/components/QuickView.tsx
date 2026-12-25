@@ -19,7 +19,7 @@ export function QuickView({ name, children, details }: QuickViewProps) {
         onClick={() => dialog.current?.showModal()}>
         {children}
       </button>
-      <dialog className={styles.dialog} ref={dialog} aria-labelledby={title}>
+      <dialog data-lenis-prevent="" className={styles.dialog} ref={dialog} aria-labelledby={title}>
         <form method="dialog"><button>Close</button></form>
         <h2 id={title}>{name}</h2>
         {details}

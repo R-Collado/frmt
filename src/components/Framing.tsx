@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { attachSmoothScroll } from "./smoothScroll";
 
 const smooth = (fraction: number) => {
   const x = Math.max(0, Math.min(1, fraction));
@@ -23,6 +24,7 @@ export function Framing() {
     const frame = ref.current!;
     const body = document.body;
     const logo = body.querySelector<HTMLElement>("[data-logo]")!;
+    const nav = logo.closest("nav")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const portraitLayout = matchMedia("(max-width: 760px)");
     const delay = parseFloat(getComputedStyle(body).getPropertyValue("--return-delay"));
@@ -33,11 +35,13 @@ export function Framing() {
     let leaving = false;
     let pending = 0;
     let timer: number | undefined;
+    let renderedY = -1;
     let previousProgress = -1;
     let previousMobile = portraitLayout.matches;
 
     function update() {
       pending = 0;
+      renderedY = window.scrollY;
       const track = body.querySelector<HTMLElement>("[data-hero]");
       const photo = track?.querySelector<HTMLElement>("[data-photo]");
       const bounds = track?.getBoundingClientRect();
@@ -51,9 +55,13 @@ export function Framing() {
       }
 
       // Read the new crop once, then write the fixed overlay in viewport coordinates.
-      const crop = p > .46 ? photo?.getBoundingClientRect() : null;
-      const idle = photo && crop && crop.bottom > 0 ? photo : logo;
+      const crop = photo?.getBoundingClientRect();
+      // Switch at the actual photo edge, including short viewports with a minimum bar height.
+      const onPaper = !crop || p === 1 || crop.top >= nav.offsetHeight / 2;
+      const idle = photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
       const target = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : idle;
+      nav.toggleAttribute("data-paper", onPaper);
+      nav.toggleAttribute("data-solid", p === 1);
       const switchingLogo = previous && previous !== target && (previous === logo || target === logo);
       if (reduced.matches && fade) {
         fade?.cancel();
@@ -121,7 +129,16 @@ export function Framing() {
 
     const controller = new AbortController();
     const options = { signal: controller.signal, passive: true };
-    window.addEventListener("scroll", schedule, options);
+    // Lenis emits after writing the native scroll position. Paint in that same
+    // frame, ignoring the subsequent browser event for an already rendered offset.
+    const detachScroll = attachSmoothScroll(reduced, () => {
+      if (renderedY === window.scrollY) return;
+      cancelAnimationFrame(pending);
+      update();
+    });
+    window.addEventListener("scroll", () => {
+      if (renderedY !== window.scrollY) schedule();
+    }, options);
     window.addEventListener("resize", schedule, options);
     reduced.addEventListener("change", schedule, options);
     document.addEventListener("visibilitychange", visibility, options);
@@ -136,6 +153,7 @@ export function Framing() {
     mounts.observe(body, { childList: true, subtree: true });
     visibility();
     return () => {
+      detachScroll();
       controller.abort();
       observer.disconnect();
       mounts.disconnect();

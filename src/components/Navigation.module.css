@@ -1,4 +1,13 @@
+/* Animate only hover emphasis. The foreground must follow the crop without lag. */
+@property --frmt-hover {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 .nav {
+  --accent: color-mix(in srgb, var(--orange) 65%, white);
+  --halo: rgb(0 0 0 / 90%);
   position: fixed;
   z-index: 20;
   inset: 0 var(--margin) auto;
@@ -9,12 +18,49 @@
   font: 400 var(--nav)/1.2 var(--technical), monospace;
   color: var(--nav-color);
 }
+.nav[data-solid]::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--margin));
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+}
 .nav img { width: clamp(36px,3.55vw,60px); height: auto }
 .nav a, .nav span, .categories, .tools {
   display: flex;
   align-items: center;
 }
-.nav span { gap: .65em; text-transform: uppercase; letter-spacing: .015em }
+.nav[data-paper], .panel, :global(body:not(:has([data-hero]))) .nav {
+  --accent: color-mix(in srgb, var(--orange) 78%, var(--ink));
+  --halo: var(--paper);
+  color: var(--ink);
+}
+.nav span {
+  gap: .65em;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  color: color-mix(in srgb, currentColor, var(--accent) var(--frmt-hover));
+  text-shadow: 0 0 3px var(--halo);
+}
+.nav svg { filter: drop-shadow(0 0 1px var(--halo)) }
+.nav :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  box-shadow: 0 0 0 4px var(--halo);
+}
+.nav :is(a, button):focus-visible span { --frmt-hover: 100% }
+@media (hover: hover) {
+  .nav :is(a, button):hover span { --frmt-hover: 100% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav span { transition: --frmt-hover 180ms ease-out }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    --accent: color-mix(in srgb, var(--orange) 78%, var(--ink));
+    --halo: var(--paper);
+  }
+}
 .nav svg { width: 1.28em; height: 1.28em }
 .categories, .tools { gap: 3.1vw }
 .tools { margin-left: auto }
