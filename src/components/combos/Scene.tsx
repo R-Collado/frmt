@@ -9,12 +9,14 @@ type SceneProps = {
   combo: Combo;
   connect: (slug: string) => React.HTMLAttributes<HTMLButtonElement>;
   preview: Layer | null;
+  annotation: string | null;
+  annotate: (slug: string) => void;
   open: (index: number, trigger: HTMLButtonElement) => void;
 };
 
 // Keep visited photos mounted so interrupted opacity transitions can reverse.
 // Unrequested photos are never rendered. A pending layer is inert until decoded.
-export function Scene({ combo, preview, open, connect }: SceneProps) {
+export function Scene({ combo, preview, open, connect, annotation, annotate }: SceneProps) {
   const request = preview ?? { src: combo.image, name: combo.name, combo };
   const [loaded, setLoaded] = useState<Layer[]>([]);
   const [last, setLast] = useState(request.src);
@@ -31,7 +33,7 @@ export function Scene({ combo, preview, open, connect }: SceneProps) {
         return (
           <div key={layer.src} className={styles.layer}
             data-visible={layer.src === visible} inert={!current || !ready}>
-            <Image src={layer.src} sizes="(max-width: 900px) 89vw, 52vw" fill
+            <Image src={layer.src} sizes="(max-width: 760px) 89vw, (max-width: 900px) 87.8vw, 52vw" fill
               alt={layer.name} onLoad={event => {
                 if (!event.currentTarget.isConnected || !current || ready) return;
                 setLoaded(previous => previous.some(item => item.src === layer.src)
@@ -41,8 +43,17 @@ export function Scene({ combo, preview, open, connect }: SceneProps) {
             {layer.combo?.products.map(({ slug, name, point: [x, y] }, index) => (
               <button key={slug} className={styles.spot} {...(current && ready ? connect(slug) : {})}
                 style={{ left: x + "%", top: y + "%" }} data-left={x > 50}
+                data-hotspot={slug} data-annotated={current && annotation === slug}
                 data-frame-for={"thumb-" + slug} aria-label={"Preview " + name}
-                onClick={event => open(index, event.currentTarget)}>
+                onClick={event => {
+                  const input = event.nativeEvent;
+                  const touch = "pointerType" in input && input.pointerType === "touch";
+                  if (touch || (event.detail > 0 && matchMedia("(max-width: 900px)").matches)) {
+                    annotate(slug);
+                  } else {
+                    open(index, event.currentTarget);
+                  }
+                }}>
                 <span aria-hidden="true">+</span>
                 <span className={styles.callout}>{name}</span>
               </button>

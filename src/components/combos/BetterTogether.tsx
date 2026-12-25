@@ -79,6 +79,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
   const section = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+  const [annotation, setAnnotation] = useState<string | null>(null);
   const [connection, setConnection] = useState<Connection | null>(null);
   const [active, setActive] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
@@ -127,13 +128,33 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
     return () => document.removeEventListener("keydown", escape);
   }, [preview]);
 
+  // Dismiss on an outside tap without consuming the event or blocking scrolling.
+  useEffect(() => {
+    if (!annotation) return;
+    const controller = new AbortController();
+    const options = { signal: controller.signal, capture: true };
+    function outside(event: Event) {
+      if (!(event.target instanceof Element && event.target.closest("[data-hotspot]"))) {
+        setAnnotation(null);
+      }
+    }
+    document.addEventListener("pointerdown", outside, options);
+    document.addEventListener("focusin", outside, options);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setAnnotation(null);
+    }, options);
+    return () => controller.abort();
+  }, [annotation]);
+
   function connect(slug: string, source: Connection["source"]) {
     function clear() {
       setConnection(current => current?.slug === slug && current.source === source ? null : current);
     }
 
     return {
-      "data-linked": connection?.slug === slug && connection.source !== source,
+      "data-linked": annotation
+        ? source === "row" && annotation === slug
+        : connection?.slug === slug && connection.source !== source,
       onPointerEnter(event: React.PointerEvent) {
         if (event.pointerType === "mouse") setConnection({ slug, source });
       },
@@ -174,14 +195,21 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
           setNotice("");
           section.current?.setAttribute("data-switched", "");
           setConnection(null);
+          setAnnotation(null);
           setActive(index);
         }} />
       </div>
       <div role="tabpanel" id="combo-panel" aria-labelledby={combo.slug} className={styles.panel}>
         <div className={styles.scene} data-preview={!!enlarged}>
-          <Scene combo={combo} connect={slug => connect(slug, "spot")}
+          <Scene combo={combo} annotation={annotation}
+            annotate={slug => {
+              setConnection(null);
+              setAnnotation(current => current === slug ? null : slug);
+            }}
+            connect={slug => connect(slug, "spot")}
             preview={enlarged ? { src: variant(enlarged).image, name: enlarged.name } : null}
             open={(index, trigger) => {
+              setAnnotation(null);
               setConnection(null);
               opener.current = trigger;
               setPreview(index);
