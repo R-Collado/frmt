@@ -5,3 +5,9 @@
 .frmt-grain[hidden]{display:none}
 @keyframes grain{to{transform:translate(93px,-67px)}}
 @media(prefers-reduced-motion:reduce){.frmt-grain,.frmt-frame.move{animation:none;transition:none}}
+@media (prefers-reduced-motion: no-preference) {
+  .frmt-frame.move[data-menu-move] {
+    transition-duration: 380ms;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+}

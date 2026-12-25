@@ -54,10 +54,19 @@ body[data-dark-copy] { --copy-color: var(--ink) }
 body[data-paused] .frmt-grain { animation-play-state: paused }
 .frmt-frame[data-photo] { --l: clamp(12px,1.46vw,25px); --d: clamp(2px,.27vw,5px) }
 @media (max-width: 760px) {
-  body { --start: 5.5vw; --bar: clamp(60px,8svh,80px) }
+  body { --start: 5.5vw }
 }
 @media (prefers-reduced-motion: reduce) {
   body { --p: 1; --nav-color: var(--ink); --copy-color: var(--ink) }
 }
 html:has(dialog:modal) { overflow: hidden }
 
+
+html:has([data-menu-active]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+@media (max-width: 930px) {
+  body { --bar: calc(clamp(64px, 11svh, 100px) + env(safe-area-inset-top)) }
+  #about-title { scroll-margin-top: calc(var(--bar) + var(--gutter)) }
+}

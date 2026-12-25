@@ -30,6 +30,9 @@ export function Framing() {
     const delay = parseFloat(getComputedStyle(body).getPropertyValue("--return-delay"));
     let hovered: HTMLElement | null = null;
     let focused: HTMLElement | null = null;
+    const menu = document.querySelector<HTMLElement>("[data-menu-panel]")!;
+    const header = nav.closest("[data-site-header]")!;
+    let menuOpen = false;
     let previous: HTMLElement | null = null;
     let fade: Animation | undefined;
     let leaving = false;
@@ -64,15 +67,18 @@ export function Framing() {
         ? smooth((crop.top - barHeight - 4) / 12)
         : smooth((.5 - crop.top / barHeight) / .2);
       const idle = photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
-      const target = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : idle;
+      const thumb = menuOpen ? menu.querySelector<HTMLElement>("[data-menu-thumb]") : null;
+      const interaction = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : null;
+      const target = thumb ? (interaction && menu.contains(interaction) ? interaction : thumb) : interaction ?? idle;
+      const transferring = !!thumb || !!previous?.hasAttribute("data-menu-thumb");
       const visibility = String(divider);
       if (nav.style.getPropertyValue("--divider") !== visibility) {
         nav.style.setProperty("--divider", visibility);
       }
       nav.toggleAttribute("data-paper", onPaper);
       nav.toggleAttribute("data-solid", p === 1);
-      const switchingLogo = previous && previous !== target && (previous === logo || target === logo);
-      if (reduced.matches && fade) {
+      const switchingLogo = !transferring && previous && previous !== target && (previous === logo || target === logo);
+      if ((reduced.matches || transferring) && fade) {
         fade?.cancel();
         fade = undefined;
         leaving = false;
@@ -99,10 +105,22 @@ export function Framing() {
         );
       }
       const rect = target === photo && crop ? crop : target.getBoundingClientRect();
+      const windowTop = thumb ? menu.parentElement!.getBoundingClientRect().top : 0;
+      let top = rect.top;
+      if (thumb) {
+        // Use the resting row coordinates while the panel and row transform independently.
+        const row = target.parentElement!;
+        top = windowTop + row.offsetTop + target.offsetTop - menu.scrollTop;
+      }
       const gap = target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51) : 6;
-      frame.classList.toggle("move", !!previous && previous !== target && !switchingLogo && !reduced.matches);
+      if (target !== previous || !transferring || reduced.matches) {
+        frame.classList.toggle("move", !!previous && previous !== target && !switchingLogo && !reduced.matches);
+        frame.toggleAttribute("data-menu-move", transferring);
+      }
+      frame.style.visibility = thumb && (top < windowTop || top > innerHeight)
+        ? "hidden" : "";
       frame.toggleAttribute("data-photo", target === photo);
-      frame.style.transform = "translate3d(" + (rect.left - gap) + "px," + (rect.top - gap) + "px,0)";
+      frame.style.transform = "translate3d(" + (rect.left - gap) + "px," + (top - gap) + "px,0)";
       frame.style.width = rect.width + gap * 2 + "px";
       frame.style.height = rect.height + gap * 2 + "px";
       previous = target;
@@ -112,7 +130,24 @@ export function Framing() {
       if (!pending && !document.hidden) pending = requestAnimationFrame(update);
     }
 
+    function menuChange() {
+      menuOpen = header.hasAttribute("data-open");
+      hovered = focused = null;
+      clearTimeout(timer);
+      schedule();
+    }
+
     function pointer(event: PointerEvent) {
+      if (menuOpen) {
+        if (event.type === "pointerdown") focused = null;
+        const node = event.type === "pointerover" || event.type === "pointerdown"
+          ? event.target : event.relatedTarget;
+        hovered = node instanceof Element
+          ? node.closest("[data-menu-row]")?.querySelector<HTMLElement>("[data-menu-thumb]") ?? null
+          : null;
+        schedule();
+        return;
+      }
       if (event.pointerType === "touch") return;
       const next = targetFor(event.type === "pointerover" ? event.target : event.relatedTarget);
       clearTimeout(timer);
@@ -151,6 +186,14 @@ export function Framing() {
     window.addEventListener("resize", schedule, options);
     reduced.addEventListener("change", schedule, options);
     document.addEventListener("visibilitychange", visibility, options);
+    document.addEventListener("frmt-menu", menuChange, options);
+    menu.addEventListener("scroll", () => {
+      frame.classList.remove("move");
+      schedule();
+    }, options);
+    document.addEventListener("pointerdown", event => {
+      if (menuOpen && event.pointerType === "touch") pointer(event);
+    }, options);
     document.addEventListener("pointerover", pointer, options);
     document.addEventListener("pointerout", pointer, options);
     document.addEventListener("focusin", focus, options);
@@ -158,6 +201,7 @@ export function Framing() {
     document.fonts.addEventListener("loadingdone", schedule, options);
     const observer = new ResizeObserver(schedule);
     observer.observe(body);
+    observer.observe(menu);
     const mounts = new MutationObserver(schedule);
     mounts.observe(body, { childList: true, subtree: true });
     visibility();

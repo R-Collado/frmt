@@ -7,7 +7,7 @@ export function attachSmoothScroll(reduced: MediaQueryList, render: () => void) 
   const options = { signal: controller.signal };
 
   function sync() {
-    if (reduced.matches || document.hidden) {
+    if (reduced.matches || document.hidden || document.querySelector("[data-menu-active]")) {
       lenis?.destroy();
       lenis = undefined;
     } else if (!lenis) {
@@ -45,6 +45,7 @@ export function attachSmoothScroll(reduced: MediaQueryList, render: () => void) 
   document.addEventListener("beforetoggle", event => {
     if (event.target instanceof HTMLDialogElement) reset();
   }, { ...options, capture: true });
+  document.addEventListener("frmt-menu", sync, options);
   reduced.addEventListener("change", sync, options);
   document.addEventListener("visibilitychange", sync, options);
   sync();

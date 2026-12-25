@@ -50,31 +50,60 @@
   }
 }
 .copy a { display: flex; align-items: center; font-size: clamp(18px,2.1vw,36px); transform: translateY(.35em) }
-.copy span {
+.copy a > span {
   display: flex;
   align-items: center;
   gap: .3em;
   letter-spacing: -.035em;
   border-bottom: .055em solid;
 }
+.mobileLabel { display: none }
 .copy svg { width: .8em; stroke-width: 1.4 }
 @media (max-width: 760px) {
-  .stage { --top: max(10svh,var(--bar) + 16px); --bottom: max(22svh,125px) }
-
+  .stage {
+    --safe: max(4.5svh, env(safe-area-inset-bottom));
+    --top: max(10svh, var(--bar) + 16px);
+    --title: min(13.6vw, 8svh);
+    --action: max(44px, 5svh);
+    --bottom: calc(max(24svh, var(--title) * 2.1 + var(--action) + 28px) + var(--safe));
+  }
   .copy {
     display: grid;
-    grid-template-rows: 1fr 1fr;
-    align-items: center;
+    grid-template-rows: 1fr var(--action);
+    padding-bottom: var(--safe);
     justify-items: start;
   }
   .copy h1 {
-    font-size: min(10vw,8svh);
+    font-size: var(--title);
+    max-width: 6em;
+    line-height: 1;
+    /* Leave room for descenders inside the colour-clipped background. */
+    padding-block: .16em;
+    margin-block: -.16em;
+    text-wrap: balance;
     --scale: 1;
-    --lift: calc((1 - var(--p)) * 2.5svh);
-    --center: calc(var(--bottom) * .75 + var(--lift));
-    transform: translateY(calc(-1 * var(--lift)));
+    --center: calc((var(--bottom) + var(--action) + var(--safe)) / 2);
+    transform: none;
   }
-  .copy a { font-size: clamp(20px,5.1vw,28px); transform: none }
+  .copy a {
+    font: 400 clamp(.8125rem, 3.4vw, 1rem)/1.2 var(--technical), monospace;
+    text-transform: uppercase;
+    transform: none;
+  }
+  .copy a > span { padding-block: .45em; letter-spacing: .1em; border-width: 1px }
+  .desktopLabel { display: none }
+  .mobileLabel { display: inline }
+  .copy svg { width: 1em }
+  .photo::after {
+    background: linear-gradient(rgb(0 0 0 / 72%), transparent 25%, transparent 54%, rgb(0 0 0 / 84%));
+  }
+}
+@media (max-width: 930px) {
+  :global(body:has([data-site-header][data-open])) .copy { opacity: 0 }
+}
+@media (max-width: 930px) and (prefers-reduced-motion: no-preference) {
+  .copy { transition: opacity 240ms ease-out 140ms, translate 240ms var(--ease) 140ms }
+  :global(body:has([data-site-header][data-open])) .copy { transition-delay: 0ms; translate: 0 -3svh }
 }
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto }

@@ -31,7 +31,7 @@
   display: flex;
   align-items: center;
 }
-.nav[data-paper], .panel, :global(body:not(:has([data-hero]))) .nav {
+.nav[data-paper], :global(body:not(:has([data-hero]))) .nav {
   --accent: color-mix(in srgb, var(--orange) 78%, var(--ink));
   --halo: var(--paper);
   color: var(--ink);
@@ -82,21 +82,41 @@
     linear-gradient(currentColor,currentColor) center / 70% 1px no-repeat;
 }
 .mobile { display: none }
-.panel {
-  position: absolute;
-  inset: 100% calc(-1 * var(--margin)) auto;
-  padding: 1rem var(--margin);
-  background: var(--paper);
-  color: var(--ink);
-}
-.panel button { display: block }
-@media (max-width: 930px) {
-  .categories { display: none }
-  .mobile { display: block }
-  .nav, .tools { gap: 5vw }
-}
 :global(body:not(:has([data-hero]))) .nav {
   color: var(--ink);
   background: var(--paper);
 }
-.panel a { width: fit-content }
+
+
+@media (max-width: 930px) {
+  .nav {
+    inset-inline: var(--inset);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    padding-top: env(safe-area-inset-top);
+  }
+  .nav[data-solid]::before { inset-inline: calc(-1 * var(--inset)) }
+  .categories, .rule { display: none }
+  .nav .mobile span { letter-spacing: .1em; font-size: clamp(.8125rem, 3.4vw, 1rem) }
+  .mobile { display: grid; align-items: center; justify-self: start }
+  .mobile span { grid-area: 1 / 1; justify-self: start }
+  .mobile span[aria-hidden="true"] { opacity: 0 }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav .mobile span { transition: opacity 150ms ease-out, --frmt-hover 180ms ease-out }
+  }
+  .brand { justify-content: center }
+  .nav .brand img { width: clamp(38px, 10.5vw, 48px) }
+  .tools { justify-self: end; gap: 0; margin: 0 }
+  .tools button { display: grid; place-items: center }
+  .tools span { font-size: 0; gap: 0 }
+  .tools svg { width: clamp(20px, 6vw, 26px); height: auto }
+  :global([data-site-header][data-menu-active]) .nav {
+    background: transparent;
+    color: white;
+    --halo: rgb(0 0 0 / 90%);
+    --accent: color-mix(in srgb, var(--orange) 65%, white);
+  }
+  :global([data-site-header][data-menu-active]) .nav::before { display: none }
+  :global([data-site-header][data-menu-active]) .rule { opacity: .8 }
+}
