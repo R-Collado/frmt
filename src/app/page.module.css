@@ -110,7 +110,7 @@
   .stage { position: relative }
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait) and (aspect-ratio > 4/5) {
   .photo img { object-position: 44% center }
 }
 

@@ -1,6 +1,6 @@
 import { combos } from "../components/combos/catalogue";
 import { BetterTogether } from "../components/combos/BetterTogether";
-import Image from "next/image";
+import { HeroPicture } from "../components/HeroPicture";
 import { FeaturedObjects } from "../components/ProductGrid";
 import { ShopByCategory } from "../components/ShopByCategory";
 import { About } from "../components/about/About";
@@ -14,8 +14,7 @@ export default function Home() {
         <section data-hero className={styles.track}>
           <div className={styles.stage}>
             <div className={styles.photo} data-photo>
-              <Image src="/images/editorial/hero/analog-living.webp" fill sizes="(max-aspect-ratio: 16/9) 178svh, 100vw" loading="eager"
-                fetchPriority="high" alt="A burnt-orange stoneware mug beside a sand-coloured portable radio resting on vinyl records in warm afternoon sunlight." />
+              <HeroPicture />
             </div>
             <div className={styles.copy}>
               <h1>Everyday objects.</h1>
