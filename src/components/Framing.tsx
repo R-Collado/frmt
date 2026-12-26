@@ -29,6 +29,7 @@ export function Framing() {
     const portraitLayout = matchMedia("(max-width: 760px)");
     const delay = parseFloat(getComputedStyle(body).getPropertyValue("--return-delay"));
     let hovered: HTMLElement | null = null;
+    let pendingFocus: Element | null = null;
     let focused: HTMLElement | null = null;
     let expanded: HTMLElement | null = null;
     let activeRow: HTMLElement | null = null;
@@ -47,6 +48,17 @@ export function Framing() {
 
     function update() {
       pending = 0;
+      // Native tabbing can leave an already onscreen control under the fixed bar.
+      const control = pendingFocus;
+      pendingFocus = null;
+      if (control && control === document.activeElement && !menuOpen &&
+          control.closest("main, footer") && !control.closest("dialog, [aria-modal=true]")) {
+        const { top, height } = control.getBoundingClientRect();
+        const clearance = nav.getBoundingClientRect().bottom + 10;
+        if (top < clearance && height <= window.innerHeight - clearance) {
+          window.scrollBy({ top: Math.floor(top - clearance), behavior: "instant" });
+        }
+      }
       renderedY = window.scrollY;
       const track = body.querySelector<HTMLElement>("[data-hero]");
       const photo = track?.querySelector<HTMLElement>("[data-photo]");
@@ -195,8 +207,9 @@ export function Framing() {
     }
 
     function focus(event: FocusEvent) {
-      focused = event.type === "focusin" && event.target instanceof Element &&
-        event.target.matches(":focus-visible") ? targetFor(event.target) : null;
+      pendingFocus = event.type === "focusin" && event.target instanceof Element &&
+        event.target.matches(":focus-visible") ? event.target : null;
+      focused = targetFor(pendingFocus);
       schedule();
     }
 

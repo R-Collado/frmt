@@ -86,13 +86,14 @@
 
   @supports (animation-timeline: view()) {
     .grid { view-timeline-name: --categories }
-    .item:not(:focus-visible) {
+    .item:not(:focus-visible), .item:not(:focus-visible) .photo {
       animation: reveal linear both;
       animation-timeline: --categories;
       animation-range: entry var(--start) entry calc(var(--start) + 32%);
     }
+    .item:not(:focus-visible) .photo { animation-name: fadePhoto }
     @media (max-width: 930px) {
-      .grid .item:not(:focus-visible) {
+      .grid .item:not(:focus-visible), .grid .item:not(:focus-visible) .photo {
         animation-timeline: view();
         animation-range: entry 0% entry 30%;
       }
@@ -101,6 +102,10 @@
 }
 
 @keyframes reveal {
-  from { opacity: .35; translate: 0 12px }
-  to { opacity: 1; translate: 0 0 }
+  from { translate: 0 12px }
+  to { translate: 0 0 }
+}
+@keyframes fadePhoto {
+  from { opacity: .35 }
+  to { opacity: 1 }
 }

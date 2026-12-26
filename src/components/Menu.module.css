@@ -42,6 +42,7 @@
   }
   .window { position: absolute; z-index: 2; inset: var(--window) 0 0 }
   .panel {
+    container-type: inline-size;
     position: relative;
     height: 100%;
     background: var(--paper);
@@ -90,6 +91,11 @@
     letter-spacing: .08em;
     padding-block: 16px;
     font-size: clamp(.8125rem, 3.4vw, 1rem);
+  }
+  @container (width < 15rem) {
+    .row { gap: 6px }
+    .row img { width: clamp(20px, 100cqw - 9.375rem, 44px) }
+    .row svg { width: 16px }
   }
   .row:nth-child(2) { --delay: 30ms }
   .row:nth-child(3) { --delay: 60ms }

@@ -237,6 +237,16 @@
 .buy:disabled { opacity: .55; cursor: default }
 .tabs button[aria-selected="false"] { color: var(--secondary) }
 
+/* Let spacing recover as the scene grows beside the minimum-width panel. */
+@media (900px < width < 1024px) {
+  .details { --panel-space: clamp(7px, 12vw - 102px, 5.5cqw) }
+  .intro { padding-bottom: var(--panel-space) }
+  .row { padding-block: var(--panel-space) }
+  .purchase { padding-top: var(--panel-space) }
+  .colours { flex-wrap: nowrap }
+  .colours label { flex-shrink: 0 }
+}
+
 @media (max-width: 900px) {
   .header { display: block; margin-bottom: clamp(14px, 4vw, 22px) }
   .tabs {
