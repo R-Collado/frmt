@@ -9,18 +9,15 @@ import { save, type Line } from "../combos/bag";
 import { Icon } from "../Icon";
 import s from "./bag.module.css";
 
-type Row = Line & { product: Product; variant: Variant };
+import { label, type Row } from "./useBag";
 type Removal = { row: Row; index: number; expires: number };
 type Props = {
-  items: Product[]; rows: Row[]; count: number; recent: Line[];
+  checkout: () => void; subtotal: number; items: Product[]; rows: Row[]; count: number; recent: Line[];
   finish: () => void; dismiss: () => void; search: () => void;
 };
 
 const photo = (product: Product, variant: Variant) => gallery(product.id, slug(variant.finish)).main;
 const arrow = <span aria-hidden="true">→</span>;
-const label = ({product, variant}: Row) => variant.finish +
-  (product.sized ? " / " + product.option + " " + variant.value : "");
-
 function Empty({items, finish, search}: Pick<Props, "items" | "finish" | "search">) {
   return <div className={s.empty}>
     <div>
@@ -71,11 +68,11 @@ function Item({row, finish, change, remove}: {
   </div>;
 }
 
-export function Bag({items, rows, recent, count, finish, dismiss, search}: Props) {
+export function Bag({checkout, subtotal, items, rows, recent, count, finish, dismiss, search}: Props) {
   const [removed, setRemoved] = useState<Removal[]>([]);
   const [message, announce] = useState("");
   const [error, setError] = useState("");
-  const [checkout, setCheckout] = useState(false);
+
   const close = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const undo = useRef<HTMLButtonElement>(null);
@@ -87,7 +84,6 @@ export function Bag({items, rows, recent, count, finish, dismiss, search}: Props
     const links = list.current?.querySelectorAll<HTMLAnchorElement>("[data-row]:not([inert]) a");
     (links?.[index] ?? links?.[index-1] ?? close.current)?.focus();
   });
-  const subtotal = rows.reduce((sum, r) => sum + r.variant.priceCents * r.quantity, 0);
   const pending = removed.filter(r => !rows.some(line => line.sku === r.row.sku));
   const last = pending.at(-1);
   // Replay removals backwards to keep collapsing rows in their original slots.
@@ -121,7 +117,7 @@ export function Bag({items, rows, recent, count, finish, dismiss, search}: Props
       save(next);
       announce(notice);
       setError("");
-      setCheckout(false);
+
       return true;
     } catch {
       setError("Could not save your bag. Please try again.");
@@ -168,8 +164,8 @@ export function Bag({items, rows, recent, count, finish, dismiss, search}: Props
     </div>}
     {!!count && <footer>
       <div>Subtotal <span className={s.price} key={subtotal}>{euros(subtotal)}</span></div>
-      <small role="status">{checkout ? "Checkout is not available yet." : "Shipping calculated at checkout."}</small>
-      <button className={s.primary} onClick={() => setCheckout(true)}>Checkout {arrow}</button>
+      <small role="status">Shipping calculated at checkout.</small>
+      <button className={s.primary} onClick={checkout}>Checkout {arrow}</button>
     </footer>}
   </div>;
 }

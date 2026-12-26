@@ -1,35 +1,40 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Product } from "../../app/shop/listing";
 import { Icon } from "../Icon";
-import { added, readLines, snapshot, subscribe, type Line } from "../combos/bag";
+import { added, type Line } from "../combos/bag";
 import { Drawer } from "../search/Drawer";
 import { SearchContent } from "../search/Search";
 import { Bag } from "./Bag";
 import s from "./bag.module.css";
 
-const serverSnapshot = () => "[]";
+import { usePathname, useRouter } from "next/navigation";
+import { useBag } from "./useBag";
 
 export function Tools({ items }: { items: Product[] }) {
+  const router = useRouter();
+  const path = usePathname();
+  const entering = useRef(false);
   const [panel, setPanel] = useState<"search" | "bag" | null>(null);
   const [closing, setClosing] = useState(false);
   const [recent, setRecent] = useState<Line[]>([]);
   const finish = useCallback(() => {
+    entering.current = false;
     setPanel(null);
     setClosing(false);
     setRecent([]);
   }, []);
   const dismiss = () => setClosing(true);
-  const raw = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
-  const index = useMemo(() => new Map(items.flatMap(product =>
-    product.variants.map(variant => [variant.sku, {product, variant}] as const))), [items]);
-  const rows = readLines(raw).flatMap(line => {
-    const entry = index.get(line.sku);
-    return entry && Number.isSafeInteger(line.quantity * entry.variant.priceCents)
-      ? [{ ...line, ...entry }] : [];
-  });
-  const count = rows.reduce((sum, row) => sum + row.quantity, 0);
+  const {rows, count, subtotal} = useBag(items);
+  function checkout() {
+    entering.current = path !== "/checkout";
+    dismiss();
+  }
+  function closed() {
+    if (entering.current) router.push("/checkout");
+    finish();
+  }
 
   useEffect(() => {
     function show(event: Event) {
@@ -38,13 +43,17 @@ export function Tools({ items }: { items: Product[] }) {
       setPanel("bag");
     }
     window.addEventListener(added, show);
+    if (path === "/shop" && location.hash === "#bag") {
+      history.replaceState(null, "", location.pathname + location.search);
+      document.querySelector<HTMLButtonElement>('[data-tool="bag"]')?.click();
+    }
     return () => window.removeEventListener(added, show);
-  }, []);
+  }, [path]);
 
   return <>
     {(["search", "bag"] as const).map(tool => <button key={tool} type="button"
       aria-label={tool === "search" ? "Search" : count ? "Bag (" + count + ")" : "Bag"}
-      aria-haspopup="dialog" aria-expanded={panel === tool} data-drawer-trigger=""
+      aria-haspopup="dialog" aria-expanded={panel === tool} data-drawer-trigger="" data-tool={tool}
       onClick={event => {
         if (document.querySelector("dialog[open]")) return;
         event.currentTarget.focus({preventScroll:true});
@@ -54,9 +63,9 @@ export function Tools({ items }: { items: Product[] }) {
         {tool === "bag" && count > 0 && <b key={count} className={s.count}>{count}</b>}
       </span>
     </button>)}
-    {panel && <Drawer labelledBy={panel + "-title"} closing={closing} finish={finish} dismiss={dismiss}>
+    {panel && <Drawer onClosed={closed} labelledBy={panel + "-title"} closing={closing} finish={finish} dismiss={dismiss}>
       {panel === "search" ? <SearchContent items={items} finish={finish} dismiss={dismiss} /> :
-        <Bag items={items} rows={rows} count={count} recent={recent} finish={finish}
+        <Bag checkout={checkout} subtotal={subtotal} items={items} rows={rows} count={count} recent={recent} finish={finish}
           dismiss={dismiss} search={() => setPanel("search")} />}
     </Drawer>}
   </>;

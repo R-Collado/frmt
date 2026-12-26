@@ -96,8 +96,9 @@ export function Framing() {
       } else {
         wordmarkVisible = false;
       }
-      const idle = wordmark && wordmarkVisible ? wordmark
-        : photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
+      const checkoutLogo = body.querySelector<HTMLElement>("[data-checkout-logo]");
+      const idle = checkoutLogo ?? (wordmark && wordmarkVisible ? wordmark
+        : photo && p > .46 && crop && crop.bottom > 0 ? photo : logo);
       const thumb = menuOpen ? menu.querySelector<HTMLElement>("[data-menu-thumb]") : null;
       const drawer = frame.closest("[data-drawer]");
       const interaction = !drawer && expanded?.offsetWidth ? expanded

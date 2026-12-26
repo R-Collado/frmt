@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import s from "./search.module.css";
 
-export function Drawer({ children, dismiss, closing, finish, labelledBy }: {
-  children: ReactNode; labelledBy: string; dismiss: () => void; closing: boolean; finish: () => void;
+export function Drawer({ onClosed, children, dismiss, closing, finish, labelledBy }: {
+  onClosed: () => void; children: ReactNode; labelledBy: string; dismiss: () => void; closing: boolean; finish: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
@@ -43,10 +43,10 @@ export function Drawer({ children, dismiss, closing, finish, labelledBy }: {
     const panel = ref.current!.firstElementChild!;
     let active = true;
     Promise.allSettled(panel.getAnimations().map(a => a.finished)).then(() => {
-      if (active) finish();
+      if (active) onClosed();
     });
     return () => { active = false; };
-  }, [closing, finish]);
+  }, [closing, onClosed]);
 
   return createPortal(
     <dialog ref={ref} data-drawer="" data-closing={closing} className={s.drawer}
