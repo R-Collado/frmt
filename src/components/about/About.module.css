@@ -42,7 +42,7 @@
   text-wrap: balance;
 }
 
-.bedside, .watch {
+.studio, .selection {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -51,13 +51,13 @@
 
 .about img { object-fit: cover }
 
-.bedside {
+.studio {
   grid-column: 1 / span 4;
   margin-bottom: var(--offset);
   --from: 12px;
 }
 
-.watch {
+.selection {
   grid-column: 9 / span 4;
   margin-top: var(--offset);
   --from: -12px;
@@ -85,13 +85,13 @@
   .copy h2 span { display: inline }
   .copy h2 span:last-child { display: block }
   .copy .description { max-width: 32ch; line-height: 1.35 }
-  .bedside, .watch { grid-row: 2; grid-column: span 2; aspect-ratio: 2 / 3 }
-  .bedside img { object-position: 45% center }
-  .watch img { object-position: 56% center }
+  .studio, .selection { grid-row: 2; grid-column: span 2; aspect-ratio: 2 / 3 }
+  .studio img { object-position: 50% center }
+  .selection img { object-position: 44% center }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .about[data-entered] :is(.bedside, .watch) {
+  .about[data-entered] :is(.studio, .selection) {
     animation: arrive 500ms var(--ease) backwards;
   }
 

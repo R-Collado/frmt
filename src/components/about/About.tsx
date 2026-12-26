@@ -2,7 +2,7 @@ import Image from "next/image";
 import { AboutReveal } from "./AboutReveal";
 import styles from "./About.module.css";
 
-const sizes = "(max-width: 760px) calc(44.5vw - 6px), (min-width: 1867px) calc(29.27vw - 19px), 28.27vw";
+const sizes = "(max-width: 760px) calc(44.5vw - clamp(4px, 1.2vw, 6px)), (min-width: 1867px) calc(29.27vw - 19px), 28.27vw";
 
 export function About() {
   return (
@@ -17,13 +17,13 @@ export function About() {
           watch, a glass that feels right in your hand.
         </p>
       </div>
-      <div className={styles.bedside}>
-        <Image src="/images/about/bedside.webp" fill sizes={sizes} loading="lazy"
-          alt="A cream clock and an open book on a sunlit bedside table." />
+      <div className={styles.studio}>
+        <Image src="/images/editorial/about/studio.webp" fill sizes={sizes} loading="lazy"
+          alt="Sunlight falls across a red stool and wooden studio shelves lined with ceramics and amber glassware." />
       </div>
-      <div className={styles.watch}>
-        <Image src="/images/about/watch.webp" fill sizes={sizes} loading="lazy"
-          alt="A person adjusting a denim cuff beside a silver wristwatch." />
+      <div className={styles.selection}>
+        <Image src="/images/editorial/about/selection.webp" fill sizes={sizes} loading="lazy"
+          alt="A person turns a speckled stoneware mug in both hands over a wooden workbench." />
       </div>
     </AboutReveal>
   );
