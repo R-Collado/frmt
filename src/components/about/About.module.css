@@ -1,46 +1,60 @@
 .about {
-  --offset: min(8.5vw, 140px);
+  --offset: min(8.42vw, 140px);
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: 27.17vw minmax(0, 1fr) 27.17vw;
   column-gap: var(--gutter);
   align-items: center;
   margin-inline: var(--edge);
-  padding-bottom: var(--section-gap);
-}
-
-.copy {
-  grid-column: 5 / span 4;
-  grid-row: 1;
+  padding-bottom: min(var(--section-gap), 5.5vw);
   text-align: center;
   overflow-wrap: anywhere;
 }
 
-.copy p { margin: 0 }
+.copy { grid-area: 1 / 2 }
+.about p { margin: 0 }
 
 .eyebrow {
-  font: 400 var(--mono-label)/1.2 var(--technical), monospace;
+  font: 400 clamp(.75rem, 1.08vw, 1rem)/1.2 var(--technical), monospace;
   letter-spacing: .05em;
   text-transform: uppercase;
 }
 
-.copy h2 {
-  margin: var(--heading-gap) 0;
+.intro h2 {
+  max-width: 4em;
+  margin: clamp(20px, 2.2vw, 40px) auto clamp(24px, 2.8vw, 48px);
   font-size: min(6.6vw, 132px);
   font-weight: 400;
-  line-height: 1;
+  line-height: .95;
   letter-spacing: -.05em;
-}
-
-.copy h2 span { display: block }
-
-.copy .description {
-  max-width: 32ch;
-  margin-inline: auto;
-  font-size: var(--supporting-copy);
-  letter-spacing: -.01em;
-  line-height: 1.5;
   text-wrap: balance;
 }
+
+.story .description {
+  max-width: 17em;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: -.01em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: clamp(8px, 1.5vw, 24px);
+  font-size: clamp(1rem, 1.33vw, 1.25rem);
+  letter-spacing: -.02em;
+  max-width: 100%;
+}
+.link[aria-disabled] { cursor: default }
+.link span {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  line-height: 1.3;
+  border-bottom: 1px solid;
+}
+.link svg { flex: none; width: .75em }
 
 .studio, .selection {
   position: relative;
@@ -48,53 +62,50 @@
   aspect-ratio: 3 / 4;
   grid-row: 1;
 }
-
 .about img { object-fit: cover }
-
 .studio {
-  grid-column: 1 / span 4;
+  grid-column: 1;
   margin-bottom: var(--offset);
   --from: 12px;
 }
-
 .selection {
-  grid-column: 9 / span 4;
+  grid-column: 3;
   margin-top: var(--offset);
   --from: -12px;
 }
 
-@media (max-width: 960px) {
-  .about { --offset: 6vw }
-  .copy h2 { font-size: 6.2vw }
-}
-
 @media (max-width: 760px) {
   .about {
-    --offset: clamp(24px, 7.8vw, 32px);
-    padding-bottom: clamp(36px, 10vw, 64px);
-    column-gap: clamp(8px, 2.4vw, 12px);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: clamp(26px, 7vw, 40px);
+    --offset: clamp(20px, 6.4vw, 40px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(10px, 3.08vw, 14px);
+    row-gap: clamp(24px, 7.5vw, 40px);
+    padding-bottom: clamp(36px, 12vw, 64px);
   }
-  .copy { grid-column: 1 / -1 }
-  .copy h2 {
-    font-size: clamp(2.375rem, 12.8vw, 5rem);
-    margin-block: 18px 24px;
-    text-wrap: balance;
+  .copy { display: contents }
+  .intro { grid-area: 1 / 1 / 2 / -1 }
+  .eyebrow { font-size: clamp(.6875rem, 2.82vw, .8125rem) }
+  .intro h2 {
+    max-width: 6em;
+    font-size: clamp(2.375rem, 12.56vw, 5rem);
+    margin-block: .34em 0;
+    text-wrap: wrap;
   }
-  .copy h2 span { display: inline }
-  .copy h2 span:last-child { display: block }
-  .copy .description { max-width: 32ch; line-height: 1.35 }
-  .studio, .selection { grid-row: 2; grid-column: span 2; aspect-ratio: 2 / 3 }
-  .studio img { object-position: 50% center }
-  .selection img { object-position: 44% center }
+  .studio { grid-area: 2 / 1 }
+  .selection { grid-area: 2 / 2 }
+  .story { grid-area: 3 / 1 / 4 / -1 }
+  .link { margin-top: 6px }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .about[data-entered] :is(.studio, .selection) {
     animation: arrive 500ms var(--ease) backwards;
   }
-
+  .link svg { transition: transform var(--frame-time) var(--ease) }
+  .link:focus-visible svg { transform: translate(3px, -3px) }
+  @media (hover: hover) {
+    .link:hover svg { transform: translate(3px, -3px) }
+  }
 }
 
 @keyframes arrive {

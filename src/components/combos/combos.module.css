@@ -1,4 +1,5 @@
 .section {
+  container-type: inline-size;
   margin-inline: var(--edge);
   padding-bottom: var(--section-gap);
   --line: 1px solid rgb(32 32 30 / 32%);
@@ -30,13 +31,13 @@
 }
 .panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.58fr) minmax(360px, 1fr);
+  grid-template-columns: minmax(0, 59fr) minmax(360px, 41fr);
   gap: 3vw;
   align-items: start;
 }
 .scene {
   position: relative;
-  aspect-ratio: 1.23;
+  aspect-ratio: 1.2;
   background: var(--stone);
   container-type: inline-size;
 }
@@ -48,7 +49,7 @@
 }
 /* Add complementary opacities without exposing the background mid-fade. */
 .layer { position: absolute; inset: 0; opacity: 0; mix-blend-mode: plus-lighter }
-/* Centre the full photo and its hotspots together inside the narrower 1.23 crop. */
+/* Crop the image and its percentage-based markers as one layer. */
 .layer[data-editorial="true"] {
   inset-inline: 50% auto;
   height: 100%;
@@ -60,56 +61,84 @@
 .picture[aria-busy="true"] ~ .caption { visibility: hidden }
 .section img { object-fit: cover }
 .scene[data-preview="true"] { --fade: 300ms }
-.spot, .close, .caption, .callout {
+.close, .caption {
   position: absolute;
   z-index: 1;
+  background: var(--paper);
   font-size: clamp(14px, 2.45cqw, 26px);
 }
-.spot { transform: translate(-50%, -50%); width: 44px; height: 44px }
-.spot span:first-child, .close {
+.close { top: 4%; right: 3%; border-radius: 50%; font-size: 30px }
+.caption { bottom: 4%; left: 3%; max-width: 94%; padding: .35em .8em; pointer-events: none }
+.spot {
+  --reach: 17cqw;
+  --slope: .5;
+  position: absolute;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  background: var(--paper);
-  border-radius: 50%;
-  font-size: 24px;
-  line-height: 1;
+  color: var(--ink);
 }
-.spot span:first-child { width: 34px; height: 34px; margin: auto }
-.close { top: 4%; right: 3%; font-size: 30px }
-.caption, .callout { padding: .35em .8em; background: var(--paper); pointer-events: none }
-.caption { bottom: 4%; left: 3%; max-width: 94% }
+.spot:focus-visible { outline-color: var(--paper); box-shadow: 0 0 0 2px var(--ink) }
+.spot[data-hotspot="ribbed-glass"], .spot[data-hotspot="edge-ring"] { --slope: -.5 }
+.spot[data-hotspot="desk-clock"], .spot[data-hotspot="desk-organiser"] { --slope: .85 }
+.marker {
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 5.4cqw, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  outline: 1px solid rgb(255 255 255 / 75%);
+  outline-offset: 3px;
+  font: 24px/1 var(--body), sans-serif;
+}
+.spot[data-linked="true"] .marker { outline: 2px solid var(--orange) }
+.spot[aria-expanded="true"] .marker {
+  transform: scale(.25);
+  color: transparent;
+  outline-width: 4px;
+  outline-offset: 20px;
+}
+/* The transparent area around the line bridges the marker and label for hover. */
 .spot::before {
   content: "";
   position: absolute;
-  height: 2px;
-  width: 25cqw;
-  background: var(--paper);
   left: 50%;
-  top: 50%;
+  top: calc(50% - 14px);
+  width: calc(var(--reach) + 1px);
+  height: 28px;
+  background: linear-gradient(var(--paper) 0 0) center / 100% 1px no-repeat;
   transform-origin: left center;
-  transform: rotate(-35deg) scaleX(0);
-  z-index: -1;
+  transform: skewY(atan(var(--slope))) scaleX(0);
+  pointer-events: none;
 }
-.spot[data-left="true"]::before { transform: rotate(-145deg) scaleX(0) }
+.spot[data-left="true"]::before { scale: -1 1 }
 .callout {
-  bottom: calc(50% + 14cqw);
-  left: calc(50% + 18cqw);
-  white-space: nowrap;
+  position: absolute;
+  left: calc(50% + var(--reach));
+  top: calc(50% + var(--reach) * var(--slope));
+  translate: 0 -50%;
+  transform: translateY(5px);
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  width: max-content;
+  max-width: 42cqw;
+  padding: .4em .65em;
+  background: var(--paper);
+  font-size: clamp(.875rem, 2.6cqw, 1.25rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   opacity: 0;
+  pointer-events: none;
 }
-.spot[data-left="true"] .callout { left: auto; right: calc(50% + 18cqw) }
-.spot:focus-visible::before { transform: rotate(-35deg) scaleX(1) }
-.spot[data-left="true"]:focus-visible::before { transform: rotate(-145deg) scaleX(1) }
-.spot:focus-visible .callout { opacity: 1 }
-@media (hover: hover) {
-  .spot:hover::before { transform: rotate(-35deg) scaleX(1) }
-  .spot[data-left="true"]:hover::before { transform: rotate(-145deg) scaleX(1) }
-  .spot:hover .callout { opacity: 1 }
-}
-.spot[data-linked="true"] span:first-child,
-.spot:focus-visible span:first-child {
-  box-shadow: 0 0 0 3px var(--orange);
-}
+.callout span { font-size: 1.35em; line-height: 1 }
+.spot[data-left="true"] .callout { left: auto; right: calc(50% + var(--reach)) }
+.spot[aria-expanded="true"] { z-index: 1 }
+.spot[aria-expanded="true"]::before { transform: skewY(atan(var(--slope))) scaleX(1); pointer-events: auto }
+.spot[aria-expanded="true"] .callout { transform: none; opacity: 1; pointer-events: auto }
 .row[data-linked="true"] {
   background-color: color-mix(in srgb, var(--ink) 6%, transparent);
 }
@@ -120,18 +149,17 @@
     display: flex;
     flex-direction: column;
   }
-  .purchase { margin-top: auto }
-  .purchase .buy { display: block }
+  .purchase { margin-top: auto; padding-top: 5cqw }
 }
 .details { container-type: inline-size }
-.intro { padding-block: 1cqw 3cqw }
+.intro { padding-bottom: 6cqw; border-bottom: var(--line) }
 .intro h3 { font-size: clamp(1.75rem, 7.8cqw, 3rem); line-height: 1.2; letter-spacing: -.035em }
-.intro p { margin-top: .35em; font-size: var(--product-label); line-height: 1.4; letter-spacing: -.01em }
+.intro p { color: var(--secondary); margin-top: .35em; font-size: var(--product-label); line-height: 1.4; letter-spacing: -.01em }
 .row {
   display: grid;
-  grid-template-columns: max(44px, 10%) clamp(64px, 20cqw, 120px) minmax(0, 1fr);
+  grid-template-columns: clamp(64px, 22cqw, 120px) minmax(0, 1fr) 44px;
   align-items: center;
-  padding-block: 3cqw;
+  padding-block: 5.5cqw;
   border-bottom: var(--line);
 }
 .check, .colours label {
@@ -140,11 +168,13 @@
   min-height: 44px;
   cursor: pointer;
 }
+.check { justify-content: end }
 .check input {
   margin: 0;
   width: clamp(18px, 4.2cqw, 20px);
   height: clamp(18px, 4.2cqw, 20px);
   accent-color: var(--ink);
+  border-radius: 0;
   cursor: pointer;
 }
 .thumb span {
@@ -154,7 +184,7 @@
   overflow: hidden;
   --fade: 200ms;
 }
-.product { padding-left: 5cqw; font-size: clamp(.9375rem, 3.5cqw, 1.25rem); color: var(--secondary) }
+.product { overflow-wrap: anywhere; padding-left: 5cqw; font-size: clamp(.9375rem, 3.5cqw, 1.25rem); color: var(--secondary) }
 .product > div:first-child {
   font-size: clamp(1.0625rem, 4.6cqw, 1.625rem);
   letter-spacing: -.035em;
@@ -186,36 +216,26 @@
 }
 .colours input:checked { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink) }
 .colours span { padding-left: 1cqw; color: var(--ink) }
-.price {
-  font-size: var(--product-label);
-  justify-content: flex-start;
-  gap: 6cqw;
-  padding-block: 3cqw;
-  min-height: 18cqw;
-}
-.price strong { font-size: 9.5cqw; font-weight: 600; line-height: 1 }
+.price { gap: .65em; font-variant-numeric: tabular-nums; white-space: nowrap }
+.price svg { width: .8em }
 .buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6em;
+  padding: .65em 4.2%;
   width: 100%;
-  min-height: max(54px, 15cqw);
+  min-height: max(54px, 16.5cqw);
   background: var(--ink);
   color: var(--paper);
-  font-size: clamp(1.25rem, 4.6cqw, 1.625rem);
+  font-size: clamp(1.25rem, 4.9cqw, 1.625rem);
   letter-spacing: -.03em;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 .buy:focus-visible { outline-color: var(--ink) }
 .buy:disabled { opacity: .55; cursor: default }
-.buy span { display: inline-block }
-
-@container (max-width: 410px) {
-  .intro p { min-height: 2.8em }
-  .row { min-height: 128px }
-  .colours { min-height: 66px; align-content: center }
-  .colours span { flex-basis: 100%; padding-left: 12px }
-}
-
-.spot[data-annotated="true"]::before { transform: rotate(-35deg) scaleX(1) }
-.spot[data-annotated="true"][data-left="true"]::before { transform: rotate(-145deg) scaleX(1) }
-.spot[data-annotated="true"] .callout { opacity: 1 }
+.tabs button[aria-selected="false"] { color: var(--secondary) }
 
 @media (max-width: 900px) {
   .header { display: block; margin-bottom: clamp(14px, 4vw, 22px) }
@@ -235,26 +255,23 @@
     overflow-wrap: anywhere;
   }
   .panel { grid-template-columns: minmax(0, 1fr); gap: 16px }
-  .scene { width: 100% }
-  .spot::before { width: 19cqw }
-  .callout {
-    left: calc(50% + 10cqw);
-    bottom: calc(50% + 10cqw);
-    padding: .25em .4em;
-    max-width: 42cqw;
-    width: max-content;
-    white-space: normal;
-    overflow-wrap: anywhere;
+  .scene { width: 100%; aspect-ratio: 1.36 }
+  .layer[data-editorial="true"] {
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    width: 100%;
+    height: auto;
   }
-  .spot[data-left="true"] .callout { left: auto; right: calc(50% + 10cqw) }
+  .spot { --reach: 15cqw }
+  .callout { max-width: 44cqw; min-height: 38px; gap: .5em }
   .caption { overflow-wrap: anywhere }
-  .intro { padding-block: 0 10px }
+  .intro { padding-block: 0 16px }
   .intro h3 { font-size: clamp(1.625rem, 7cqw, 2.25rem) }
   .intro p { margin-top: 4px; text-wrap: pretty }
   .row {
-    grid-template-columns: 44px clamp(56px, 18cqw, 64px) minmax(0, 1fr);
+    grid-template-columns: clamp(52px, 17.4cqw, 72px) minmax(0, 1fr) 44px;
     min-height: calc(44px + 1.4rem + 22px);
-    padding-block: 10px;
+    padding-block: 12px;
   }
   .product {
     padding-left: clamp(10px, 3cqw, 16px);
@@ -276,19 +293,22 @@
   .colours label { width: 44px }
   .colours input { width: 20px }
   .colours span { flex-basis: auto; padding-left: 10px }
-  .price {
-    min-height: 0;
-    padding-block: 14px;
-    gap: clamp(12px, 5cqw, 24px);
-    flex-wrap: wrap;
-    font-variant-numeric: tabular-nums;
-  }
-  .price strong { font-size: clamp(1.875rem, 9cqw, 2.5rem) }
-  .buy { min-height: 54px; font-size: 1.25rem; padding-block: 8px }
+  .purchase { margin-top: clamp(24px, 9cqw, 36px) }
+  .buy { min-height: 64px; font-size: 1.1875rem; padding-inline: 5% }
 }
-@media (max-width: 440px) {
-  .row { min-height: calc(44px + 2.5rem + 22px) }
-  .colours span { flex-basis: 100%; line-height: 1.2 }
+@container (max-width: 20rem) {
+  .colours span { flex-basis: 100% }
+  .buy { flex-wrap: wrap }
+  .price { margin-left: auto }
+  .product > div:first-child { display: flex; flex-wrap: wrap }
+}
+
+/* Let enlarged tab labels keep whole words when three columns no longer fit. */
+@container (max-width: 17rem) {
+  .tabs { display: flex; flex-direction: column; align-items: start; gap: 0 }
+  .tabs::after { display: none }
+  .tabs button[aria-selected="true"] { text-decoration: underline; text-underline-offset: .3em }
+  .callout { font-size: clamp(14px, 5cqw, 18px); padding: .3em; gap: .3em }
 }
 
 .incoming { opacity: 0 }
@@ -299,10 +319,10 @@
   .row { transition: background-color 180ms var(--ease) }
   .incoming[data-ready] { animation: blend var(--fade) var(--ease) }
   .spot::before { transition: transform 200ms var(--ease) }
-  .spot span:first-child { transition: transform 180ms var(--ease), box-shadow 180ms var(--ease) }
-  .spot[data-linked="true"] span:first-child { transform: scale(1.08) }
-  .callout { transition: opacity 140ms }
-  .spot:is(:hover,:focus-visible) .callout { transition-delay: 130ms }
+  .marker { transition: transform 180ms var(--ease), color 180ms, outline-offset 180ms, outline-width 180ms }
+  .spot[data-linked="true"] .marker { transform: scale(1.08) }
+  .callout { transition: opacity 180ms, transform 200ms var(--ease) }
+  .spot[aria-expanded="true"] .callout { transition-delay: 65ms }
   .colours input { transition: box-shadow 180ms }
 
   .section[data-switched] :is(.intro,.row) { animation: switchList 200ms var(--ease) }

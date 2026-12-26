@@ -20,7 +20,7 @@ export default function Home() {
               <h1>Everyday objects.</h1>
               <a href="/shop">
                 <span data-frame>
-                  <span className={styles.desktopLabel}>Shop collection</span>
+                  <span className={styles.desktopLabel}>Shop all</span>
                   <span className={styles.mobileLabel}>Shop all</span>
                   <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor">
                     <path d="M2 18 18 2M2 2H18V18" />

@@ -5,7 +5,7 @@ import styles from "./combos.module.css";
 // Keep the last loaded image underneath until the incoming image is ready.
 export function Photo({ src }: { src: string }) {
   const [base, setBase] = useState(src);
-  const sizes = "(max-width: 900px) 64px, 7vw";
+  const sizes = "(max-width: 900px) clamp(52px, 15.5vw, 72px), clamp(80px, 7.65vw, 120px)";
   return (
     <>
       <Image src={base} sizes={sizes} fill alt="" />

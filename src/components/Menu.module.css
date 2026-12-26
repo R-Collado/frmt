@@ -1,8 +1,8 @@
 .header {
   --menu-ease: cubic-bezier(.22, 1, .36, 1);
   --duration: 370ms;
-  --window: max(calc(var(--bar) + 10px), 35dvh);
-  --inset: max(6vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --window: max(calc(var(--bar) + 10px), 27dvh);
+  --inset: max(var(--edge), env(safe-area-inset-left), env(safe-area-inset-right));
 }
 .header[data-open] { --duration: 450ms }
 .overlay { display: none }
@@ -18,35 +18,27 @@
     pointer-events: none;
     opacity: 0;
     overflow: hidden;
-    background: var(--paper);
   }
   .header[data-menu-active] .overlay {
     visibility: visible;
     pointer-events: auto;
   }
   .header[data-open] .overlay { opacity: 1 }
-  /* Keep the same focal point as the hero while pulling back to the paper edge. */
   .photo {
     position: absolute;
-    top: 50svh;
-    left: 69%;
-    width: 100%;
-    height: calc(100svh / 1.55);
-    transform-origin: 69% center;
-    transform: translate(-69%, -50%) scale(1.55);
+    inset: 0 0 auto;
+    height: var(--window);
     background: var(--ink);
   }
-  .photo img { object-fit: cover; object-position: 69% center }
-  .header[data-open] .photo {
-    transform: translate(-69%, calc(-50% - 38svh)) scale(1);
-  }
+  .photo img { object-fit: cover; object-position: 50% 54%; opacity: 0 }
+  .photo img[data-ready] { opacity: 1 }
   .overlay::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(rgb(0 0 0 / 68%), transparent max(16svh, var(--bar)));
+    background: linear-gradient(rgb(0 0 0 / 80%), rgb(0 0 0 / 48%) calc(var(--bar) * .65), transparent calc(var(--bar) * 1.65));
   }
   .window { position: absolute; z-index: 2; inset: var(--window) 0 0 }
   .panel {
@@ -62,14 +54,14 @@
     padding: 2dvh var(--inset) env(safe-area-inset-bottom);
     min-height: 100%;
     display: grid;
-    grid-template-rows: repeat(3, minmax(max-content, 21fr)) minmax(max-content, 16fr) minmax(max-content, 21fr);
+    grid-template-rows: repeat(6, minmax(max-content, 5fr)) minmax(max-content, 7fr);
     grid-template-columns: minmax(0, 1fr);
   }
   .row {
     position: relative;
     display: flex;
     align-items: center;
-    gap: clamp(16px, 5vw, 36px);
+    gap: clamp(14px, 5vw, 28px);
     min-height: 44px;
     padding-block: clamp(10px, 1.5svh, 18px);
     border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
@@ -79,13 +71,14 @@
     overflow-wrap: anywhere;
   }
   .row img {
-    width: clamp(44px, min(16vw, 8svh), 72px);
+    width: clamp(44px, min(13.2vw, 6.2svh), 64px);
+    flex: none;
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
   }
-  .row svg { width: .89em; flex: none; margin-left: auto }
-  .row[data-unavailable] svg { opacity: .4 }
+  .row svg { width: .7em; flex: none; margin-left: auto }
+  .row:last-of-type { font-size: clamp(1.375rem, 6vw, 2rem) }
   .secondary {
     display: flex;
     justify-content: space-between;
@@ -96,35 +89,38 @@
     align-items: center;
     letter-spacing: .08em;
     padding-block: 16px;
+    font-size: clamp(.8125rem, 3.4vw, 1rem);
   }
-  .row:nth-child(2) { --delay: 35ms }
-  .row:nth-child(3) { --delay: 70ms }
-  .row:nth-child(4) { --delay: 105ms }
-  .secondary { --delay: 105ms }
+  .row:nth-child(2) { --delay: 30ms }
+  .row:nth-child(3) { --delay: 60ms }
+  .row:nth-child(4) { --delay: 90ms }
+  .row:nth-child(5) { --delay: 120ms }
+  .row:nth-child(6) { --delay: 150ms }
+  .secondary { --delay: 180ms }
 }
-@media (max-width: 930px) and (max-height: 680px) {
-  .header { --window: max(calc(var(--bar) + 8px), 25dvh) }
+@media (max-width: 930px) and (max-height: 740px) {
+  .header { --window: max(calc(var(--bar) + 8px), 22dvh) }
   .links { padding-top: 6px }
-  .row { padding-block: 10px; font-size: clamp(1.5rem, 6vw, 2rem) }
-  .secondary { padding-top: 14px }
+  .row { padding-block: 7px; font-size: clamp(1.5rem, 6vw, 2rem) }
+  .secondary { padding-block: 10px }
 }
 @media (max-width: 930px) and (prefers-reduced-motion: no-preference) {
   .overlay { transition: opacity 150ms ease-out 210ms }
-  .header[data-open] .overlay { transition-delay: 0ms }
-  .photo { transition: transform var(--duration) var(--menu-ease) }
+  .header[data-open] .overlay { transition: opacity 300ms ease-out }
+  .photo img { transition: opacity 220ms ease-out }
   .panel { transition: transform var(--duration) var(--menu-ease) }
   .row, .secondary {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
     transition: opacity 130ms ease-out, transform 180ms var(--menu-ease);
   }
   .header[data-open] :is(.row,.secondary) {
     opacity: 1;
     transform: none;
     transition: opacity 240ms ease-out, transform 280ms var(--menu-ease);
-    transition-delay: calc(90ms + var(--delay, 0ms));
+    transition-delay: calc(70ms + var(--delay, 0ms));
   }
   @starting-style {
-    .header[data-open] :is(.row,.secondary) { opacity: 0; transform: translateY(12px) }
+    .header[data-open] :is(.row,.secondary) { opacity: 0; transform: translateY(10px) }
   }
 }

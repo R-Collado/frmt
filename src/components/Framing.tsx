@@ -11,10 +11,10 @@ const smooth = (fraction: number) => {
 function targetFor(node: EventTarget | null) {
   if (!(node instanceof Element)) return null;
   const control = node.closest("a, button");
+  // Expandable controls release their target on dismissal even if focus stays put.
   const targetId = control?.getAttribute("data-frame-for");
-  return targetId
-    ? document.getElementById(targetId)
-    : control?.querySelector<HTMLElement>("[data-frame]") ?? null;
+  if (targetId && !control?.hasAttribute("aria-expanded")) return document.getElementById(targetId);
+  return control?.querySelector<HTMLElement>("[data-frame]") ?? null;
 }
 
 export function Framing() {
@@ -30,6 +30,8 @@ export function Framing() {
     const delay = parseFloat(getComputedStyle(body).getPropertyValue("--return-delay"));
     let hovered: HTMLElement | null = null;
     let focused: HTMLElement | null = null;
+    let expanded: HTMLElement | null = null;
+    let activeRow: HTMLElement | null = null;
     const menu = document.querySelector<HTMLElement>("[data-menu-panel]")!;
     const header = nav.closest("[data-site-header]")!;
     let menuOpen = false;
@@ -85,9 +87,19 @@ export function Framing() {
       const idle = wordmark && wordmarkVisible ? wordmark
         : photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
       const thumb = menuOpen ? menu.querySelector<HTMLElement>("[data-menu-thumb]") : null;
-      const interaction = focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : null;
-      const target = thumb ? (interaction && menu.contains(interaction) ? interaction : thumb) : interaction ?? idle;
-      const transferring = !!thumb || !!previous?.hasAttribute("data-menu-thumb");
+      const interaction = expanded?.offsetWidth ? expanded
+        : focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : null;
+      const row = portraitLayout.matches && interaction ? interaction.closest<HTMLElement>("[data-frame-row]") : null;
+      if (row !== activeRow) {
+        activeRow?.removeEventListener("scroll", schedule);
+        activeRow = row;
+        activeRow?.addEventListener("scroll", schedule, { passive: true });
+      }
+      const cardRect = row && interaction ? interaction.getBoundingClientRect() : null;
+      const outside = cardRect && (cardRect.right <= 0 || cardRect.left >= innerWidth);
+      const target = thumb ? (interaction && menu.contains(interaction) ? interaction : thumb)
+        : outside ? idle : interaction ?? idle;
+      const transferring = !!thumb || !!previous?.closest("[data-menu-row]");
       const visibility = String(divider);
       if (nav.style.getPropertyValue("--divider") !== visibility) {
         nav.style.setProperty("--divider", visibility);
@@ -122,7 +134,8 @@ export function Framing() {
         );
       }
       const rect = target === wordmark && markRect ? markRect
-        : target === photo && crop ? crop : target.getBoundingClientRect();
+        : target === photo && crop ? crop
+        : target === interaction && cardRect ? cardRect : target.getBoundingClientRect();
       const windowTop = thumb ? menu.parentElement!.getBoundingClientRect().top : 0;
       let top = rect.top;
       if (thumb) {
@@ -131,7 +144,8 @@ export function Framing() {
         top = windowTop + row.offsetTop + target.offsetTop - menu.scrollTop;
       }
       const gap = target === wordmark ? 10
-        : target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51) : 6;
+        : target === photo ? Math.min(14, innerWidth * .012 + 4) * smooth((p - .46) / .51)
+        : target.dataset.frame === "photo" ? 3 : 6;
       if (target !== previous || !transferring || reduced.matches) {
         frame.classList.toggle("move", !!previous && previous !== target && !switchingLogo && !reduced.matches);
         frame.toggleAttribute("data-menu-move", transferring);
@@ -163,7 +177,7 @@ export function Framing() {
         const node = event.type === "pointerover" || event.type === "pointerdown"
           ? event.target : event.relatedTarget;
         hovered = node instanceof Element
-          ? node.closest("[data-menu-row]")?.querySelector<HTMLElement>("[data-menu-thumb]") ?? null
+          ? node.closest("[data-menu-row]")?.querySelector<HTMLElement>("[data-frame]") ?? null
           : null;
         schedule();
         return;
@@ -223,14 +237,36 @@ export function Framing() {
     const observer = new ResizeObserver(schedule);
     observer.observe(body);
     observer.observe(menu);
-    const mounts = new MutationObserver(schedule);
-    mounts.observe(body, { childList: true, subtree: true });
+    // Touch and Escape can change the active thumbnail without a pointer or focus event.
+    let release: number | undefined;
+    const mounts = new MutationObserver(changes => {
+      for (const change of changes) {
+        if (change.type !== "attributes" || !(change.target instanceof Element)) continue;
+        const id = change.target.getAttribute("data-frame-for");
+        if (!id) continue;
+        if (change.target.getAttribute("aria-expanded") === "true") {
+          clearTimeout(release);
+          expanded = document.getElementById(id);
+        } else if (expanded?.id === id) {
+          clearTimeout(release);
+          release = window.setTimeout(() => {
+            expanded = null;
+            schedule();
+          }, reduced.matches ? 0 : delay);
+        }
+      }
+      if (!expanded?.isConnected) expanded = null;
+      schedule();
+    });
+    mounts.observe(body, { childList: true, subtree: true, attributeFilter: ["aria-expanded"] });
     visibility();
     return () => {
       detachScroll();
+      activeRow?.removeEventListener("scroll", schedule);
       controller.abort();
       observer.disconnect();
       mounts.disconnect();
+      clearTimeout(release);
       cancelAnimationFrame(pending);
       fade?.cancel();
       clearTimeout(timer);

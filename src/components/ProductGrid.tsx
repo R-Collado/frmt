@@ -1,44 +1,43 @@
 import Image from "next/image";
 import { products } from "../catalogue/products";
+import { FeaturedRow } from "./FeaturedRow";
 import { QuickView } from "./QuickView";
 import { euros } from "../catalogue/price";
 import styles from "./ProductGrid.module.css";
 
 export function ProductGrid({ featured = false }: { featured?: boolean }) {
-  const visible = featured ? products.filter(product => product.featured).slice(0, 3) : products;
+  const visible = featured ? products.filter(product => product.featured) : products;
 
-  return (
-    <ul className={styles.grid}>
-      {visible.map(({ id, name, defaultVariant, option, variants }, index) => {
-        const image = defaultVariant.gallery.main;
-        const price = euros(defaultVariant.priceCents);
-        return (
-          <li key={id}>
-            <QuickView
-              name={name}
-              details={
-                <>
-                  <p>{price}</p>
-                  <p>{option} — {variants.map(variant => variant.value).join(", ")}</p>
-                </>
-              }
-            >
-              <span className={styles.photo} data-frame>
-                <Image src={image.src} alt={image.alt} fill
-                  loading={!featured && index < 3 ? "eager" : "lazy"}
-                  sizes="(max-width: 760px) calc(44.5vw - 6px), (min-width: 1867px) calc(29.27vw - 19px), 28.27vw" />
-                <span className={styles.plus} aria-hidden="true" />
-              </span>
-              <span className={styles.caption}>
-                <span>{name}</span>
-                <span>{price}</span>
-              </span>
-            </QuickView>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  const mobileSize = featured ? "min(41vw, 15rem)" : "calc(44.5vw - 6px)";
+  const cards = visible.map(({ id, name, defaultVariant, option, variants }, index) => {
+    const image = defaultVariant.gallery.main;
+    const price = euros(defaultVariant.priceCents);
+    return (
+      <li key={id}>
+        <QuickView
+          name={name}
+          details={
+            <>
+              <p>{price}</p>
+              <p>{option} — {variants.map(variant => variant.value).join(", ")}</p>
+            </>
+          }
+        >
+          <span className={styles.photo} data-frame>
+            <Image src={image.src} alt={image.alt} fill
+              loading={!featured && index < 3 ? "eager" : "lazy"}
+              sizes={`(max-width: 760px) ${mobileSize}, (min-width: 1867px) calc(29.27vw - 19px), 28.27vw`} />
+            <span className={styles.plus} aria-hidden="true" />
+          </span>
+          <span className={styles.caption}>
+            <span>{name}</span>
+            <span>{price}</span>
+          </span>
+        </QuickView>
+      </li>
+    );
+  });
+  return featured ? <FeaturedRow>{cards}</FeaturedRow> : <ul className={styles.grid}>{cards}</ul>;
 }
 
 export function FeaturedObjects() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { HeroPicture } from "./HeroPicture";
+import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./Navigation.module.css";
 import mobile from "./Menu.module.css";
@@ -96,7 +96,10 @@ export function Menu({ children, panel }: { children: ReactNode; panel: ReactNod
       </nav>
       <div id="mobile-menu" className={mobile.overlay} inert={!open}>
         <div className={mobile.photo}>
-          {mounted && <HeroPicture decorative />}
+          {mounted && <Image src="/images/editorial/about/studio.webp" alt="" fill
+            sizes="100vw" loading="eager" onLoad={event => {
+              event.currentTarget.dataset.ready = "";
+            }} />}
         </div>
         <div className={mobile.window} data-menu-window="">
           <div className={mobile.panel} data-menu-panel=""

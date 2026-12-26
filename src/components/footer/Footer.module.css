@@ -1,13 +1,15 @@
 .footer {
-  box-sizing: border-box;
+  --muted: color-mix(in srgb, var(--paper) 78%, var(--ink));
   min-height: 70svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(40px, 4.2vw, 88px) var(--edge) 0;
+  padding: clamp(40px, 5.8vw, 88px) var(--edge) 0;
   background: var(--ink);
   color: var(--paper);
   letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
 }
 
 /* Return to normal flow on keyboard entry so covered controls scroll into view. */
@@ -20,10 +22,10 @@
 
 .upper {
   display: grid;
-  grid-template-columns: 42% 46%;
+  grid-template-columns: 44.9% 48.5%;
   justify-content: space-between;
-  row-gap: 3vw;
-  margin-bottom: clamp(40px, 4.85vw, 100px);
+  row-gap: clamp(32px, 5.5vw, 96px);
+  margin-bottom: clamp(36px, 5.8vw, 100px);
 }
 .newsletter {
   grid-row: span 2;
@@ -31,68 +33,69 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  position: relative;
 }
-.envelope {
-  width: clamp(36px, 3.125vw, 60px);
-  overflow: visible;
-}
+.envelope { width: clamp(30px, 2.5vw, 44px); overflow: visible }
 .flap { transform-origin: 50% 1px }
 .newsletter:has(input:focus) .flap { transform: scaleY(-1) }
 .newsletter h2 {
-  font-size: clamp(54px, 6.1vw, 120px);
-  line-height: 1;
+  max-width: 4.1em;
+  font-size: clamp(3.5rem, 7.33vw, 7.5rem);
+  line-height: .92;
   letter-spacing: -.045em;
   font-weight: 400;
-  margin: .28em 0 .36em;
+  margin: .36em 0 .45em;
+  text-wrap: balance;
 }
 .newsletter p {
-  margin: 0 0 1.6em;
-  font-size: var(--supporting-copy);
-  letter-spacing: -.01em;
-  line-height: 1.45;
+  margin: 0 0 1.65em;
+  max-width: 12em;
+  font-size: clamp(1rem, 1.58vw, 1.375rem);
+  color: var(--muted);
+  line-height: 1.35;
+  text-wrap: balance;
 }
 .field {
-  margin-top: auto;
   display: flex;
   width: 100%;
-  border-bottom: 1px solid;
+  border-bottom: 1px solid rgb(247 243 235 / 65%);
 }
+.field:focus-within { border-color: var(--paper); box-shadow: inset 0 -1px var(--paper) }
 .field input {
   flex: 1;
   min-width: 0;
   font: inherit;
-  font-size: var(--label);
+  font-size: clamp(1.0625rem, 1.65vw, 1.5rem);
   color: inherit;
   border: none;
   padding: 0;
   background: transparent;
 }
-.field:focus-within { box-shadow: inset 0 -2px currentColor }
+.field input::placeholder { color: var(--muted) }
 .field input:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
-@media (forced-colors: active) {
-  .field input:focus-visible { outline: 2px solid Highlight }
-}
-.field input::placeholder { color: currentColor; opacity: .8 }
+.footer :is(input, button, a) { scroll-margin-block: calc(var(--bar) + 10px) 20px }
 .field button {
   display: grid;
-  place-items: center;
-  min-height: max(44px, 3.4vw);
+  justify-items: end;
+  align-items: center;
+  min-height: max(46px, 4vw);
 }
-.field button span { display: grid; place-items: center; width: 28px; height: 28px }
-.field button svg { width: 100%; color: var(--orange) }
-.newsletter output { position: absolute; top: calc(100% + 6px); font-size: 1rem; line-height: 1.2 }
+.field button span { display: grid; place-items: center; width: 30px; height: 28px }
+.field button svg { width: 24px }
+.newsletter output { font-size: 1rem; line-height: 1.3; min-height: 1.3em; margin-top: 8px }
 
 .groups {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.1fr 1.05fr .9fr;
   gap: var(--gutter);
-  font-size: clamp(16px, 1.55vw, 30px);
-  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  line-height: 1.2;
+}
+.groups h2, .bottom {
+  font: 400 clamp(.75rem, 1.04vw, 1rem)/1.4 var(--technical), monospace;
+  letter-spacing: .01em;
 }
 .groups h2 {
-  font: 400 var(--mono-label)/1.2 var(--technical), monospace;
-  letter-spacing: .04em;
+  color: var(--muted);
   text-transform: uppercase;
   margin: 0;
 }
@@ -102,9 +105,13 @@
   min-height: 44px;
 }
 .groups ul { margin: 0; padding: 0; list-style: none }
+.groups a:focus-visible { color: var(--muted); outline-color: var(--paper) }
+@media (hover: hover) {
+  .groups a:hover { color: var(--muted); text-decoration: underline; text-underline-offset: .25em }
+}
 .logo {
   place-self: end;
-  width: clamp(100px, 11.1vw, 220px);
+  width: clamp(100px, 12.17vw, 220px);
   background: var(--paper);
 }
 .logo img {
@@ -116,145 +123,59 @@
 }
 .bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4.5vw;
-  padding-block: clamp(14px, 1.6vw, 36px);
-  border-top: 1px solid rgb(247 243 235 / 60%);
-  font-size: clamp(14px, 1.25vw, 24px);
+  gap: 0 5vw;
+  padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(247 243 235 / 40%);
 }
 .bottom > :first-child { margin-right: auto }
 .bottom a { margin-left: 5vw }
-@media (prefers-reduced-motion: no-preference) {
-  .field { transition: box-shadow 180ms var(--ease) }
-  .bottom a [aria-hidden] { display: inline-block }
-  .field button svg, .bottom a [aria-hidden] { transition: transform 200ms var(--ease) }
-  .field button:focus-visible svg { transform: translate(3px, -3px) }
-  .bottom a:focus-visible [aria-hidden] { transform: translateY(-4px) }
-  @media (hover: hover) {
-    .field button:hover svg { transform: translate(3px, -3px) }
-    .bottom a:hover [aria-hidden] { transform: translateY(-4px) }
-  }
-  .flap { transition: transform 260ms var(--ease) }
-}
-.signature, .disclosure { display: none }
+.bottom a span { display: flex; align-items: center; gap: .75em }
+.bottom svg { width: .9em; flex: none }
 
 @media (max-width: 760px) {
-  .footer {
-    --rule: 1px solid rgb(247 243 235 / 60%);
-    min-height: auto;
-    padding: clamp(40px, 11vw, 56px) max(var(--edge), 7.8vw) 0;
-    overflow-wrap: anywhere;
-  }
+  .footer { min-height: auto; padding-top: clamp(32px, 9.75vw, 56px) }
   .upper {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
-    margin-bottom: 0;
+    margin-bottom: clamp(20px, 5.4vw, 36px);
   }
-  .envelope, .desktop, .logo, .bottom a { display: none }
-  .newsletter {
-    grid-row: auto;
-    margin-bottom: clamp(40px, 11vw, 48px);
-  }
+  .newsletter { grid-row: auto; margin-bottom: clamp(8px, 3vw, 24px) }
   .newsletter h2 {
-    font-size: clamp(2.625rem, 12.3vw, 4.5rem);
-    line-height: .98;
-    margin: 0 0 clamp(12px, 3.5vw, 16px);
+    max-width: 100%;
+    font-size: clamp(2.4rem, 12.55vw, 4.5rem);
+    line-height: 1;
+    margin: .42em 0 .34em;
   }
-  .newsletter p { margin-bottom: clamp(20px, 5vw, 28px); line-height: 1.3 }
-  .newsletter output { position: static; margin-top: 8px }
-  .newsletter output:empty { display: none }
-  .field input {
-    min-height: 44px;
-    font-size: max(1rem, 16px, var(--supporting-copy));
-    scroll-margin-block: var(--bar) 24px;
-  }
-  .field button { justify-items: end }
-  .field button span { width: 22px; rotate: -45deg }
-  .field button:is(:hover, :focus-visible) svg { transform: translateX(3px) }
-
-  .groups {
-    display: block;
-    border-top: var(--rule);
-    font-size: clamp(1rem, 4.2vw, 1.125rem);
-  }
-  .disclosure {
-    display: block;
-    border-bottom: var(--rule);
-    overflow-anchor: none;
-  }
-  .disclosure summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--gutter);
-    min-height: clamp(52px, 13vw, 60px);
-    padding-block: 8px;
-    cursor: pointer;
-    list-style: none;
-    font-size: clamp(1.375rem, 5.7vw, 1.625rem);
-    line-height: 1.15;
-  }
-  .disclosure summary::-webkit-details-marker { display: none }
-  .disclosure summary span {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: .75em;
-    aspect-ratio: 1;
-  }
-  .disclosure summary span::before, .disclosure summary span::after {
-    content: "";
-    grid-area: 1 / 1;
-    width: 100%;
-    height: 2px;
-    background: currentColor;
-  }
-  .disclosure summary span::after { transform: rotate(90deg) }
-  .disclosure[open] summary span::after { transform: rotate(0) }
-  .disclosure ul { padding-inline-start: clamp(16px, 5vw, 20px) }
-  .disclosure li:last-child { padding-bottom: 10px }
-  .disclosure a { width: 100% }
-  .disclosure a:focus-visible { outline-offset: -2px }
-
-  .signature {
-    display: grid;
-    gap: 24px;
-    padding-block: 12px 32px;
-  }
-  .signature a { justify-self: end; font-size: 1.0625rem }
-  .signature a:active { opacity: .75 }
-  .wordmark {
-    width: 90%;
-    aspect-ratio: 2007 / 700;
-    justify-self: center;
-    background: var(--paper);
-    mask: url("/images/brand/wordmark.svg") center / contain no-repeat;
-  }
-  .bottom {
-    flex-wrap: wrap;
-    border-top: var(--rule);
-    gap: 10px clamp(16px, 6vw, 32px);
-    padding-block: 18px calc(22px + env(safe-area-inset-bottom));
-    font-size: clamp(.875rem, 3.7vw, 1rem);
-  }
-  .bottom > :first-child { margin-right: 0 }
+  .newsletter p { margin-bottom: 1.8em }
+  .groups { grid-template-columns: 1.24fr 1fr .95fr }
+  .logo { width: clamp(60px, 17.7vw, 92px); margin-top: 6px }
+  .bottom { justify-content: space-between; gap: 0 8px; font-size: .75rem; letter-spacing: 0 }
+  .bottom > :first-child, .bottom a { margin: 0 }
 }
 
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .footer[data-enter] .upper, .footer[data-enter] .bottom {
-    animation: appear 450ms var(--ease);
+@container (max-width: 40rem) {
+  .upper { grid-template-columns: minmax(0, 1fr) }
+  .newsletter { grid-row: auto }
+}
+@container (max-width: 20rem) {
+  .groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field { transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease) }
+  .groups a { transition: color 180ms ease-out }
+  .field button svg, .bottom svg { transition: transform 200ms var(--ease) }
+  .field button:focus-visible svg { transform: translateX(4px) }
+  .bottom a:focus-visible svg { transform: translateY(-4px) }
+  @media (hover: hover) {
+    .field button:hover svg { transform: translateX(4px) }
+    .bottom a:hover svg { transform: translateY(-4px) }
   }
-  .disclosure summary span::after { transition: transform 260ms var(--ease) }
-  @supports selector(details::details-content) {
-    .disclosure::details-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 270ms var(--ease), opacity 200ms var(--ease),
-        content-visibility 270ms allow-discrete;
-    }
-    .disclosure[open]::details-content { grid-template-rows: 1fr; opacity: 1 }
-    .disclosure ul { min-height: 0; overflow: clip }
+  .flap { transition: transform 260ms var(--ease) }
+  @media (max-width: 760px) {
+    .footer[data-enter] .upper, .footer[data-enter] .bottom { animation: appear 450ms var(--ease) }
   }
 }
 

@@ -33,14 +33,14 @@ export const combos = [
     description: "Two everyday essentials for a slow morning.",
     image: "/images/combos/morning-ritual.webp",
     alt: "A natural stoneware mug of coffee and a clear ribbed glass in sunlight on a dark walnut table.",
-    products: pair("Slow mornings", ["stoneware-mug", "ribbed-glass"], [[31, 62], [68, 43]]),
+    products: pair("Slow mornings", ["stoneware-mug", "ribbed-glass"], [[35, 62], [70, 43]]),
   },
   {
     slug: "workspace", name: "Workspace",
     description: "Two simple tools for a more organised desk.",
     image: "/images/combos/workspace.webp",
     alt: "Someone sketches beside an ivory desk organiser filled with pencils and a graphite desk clock.",
-    products: pair("A clearer desk", ["desk-clock", "desk-organiser"], [[68, 54], [36, 58]]),
+    products: pair("A clearer desk", ["desk-clock", "desk-organiser"], [[69, 57], [35, 60]]),
   },
   {
     slug: "daily-essentials", name: "Daily Essentials",

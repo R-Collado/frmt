@@ -80,14 +80,13 @@ function Options({ product, current, choose }: {
   );
 }
 
-type Connection = { slug: string; source: "row" | "spot" };
 
 export function BetterTogether({ combos }: { combos: Combo[] }) {
   const section = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const [annotation, setAnnotation] = useState<string | null>(null);
-  const [connection, setConnection] = useState<Connection | null>(null);
+  const [linkedRow, setLinkedRow] = useState<string | null>(null);
   const [active, setActive] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const [variants, setVariants] = useState<Record<string, number>>({});
@@ -151,22 +150,18 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
     return () => controller.abort();
   }, [annotation]);
 
-  function connect(slug: string, source: Connection["source"]) {
+  function rowEvents(slug: string) {
     function clear() {
-      setConnection(current => current?.slug === slug && current.source === source ? null : current);
+      setLinkedRow(current => current === slug ? null : current);
     }
-
     return {
-      "data-linked": annotation
-        ? source === "row" && annotation === slug
-        : connection?.slug === slug && connection.source !== source,
       onPointerEnter(event: React.PointerEvent) {
-        if (event.pointerType === "mouse") setConnection({ slug, source });
+        if (event.pointerType === "mouse") setLinkedRow(slug);
       },
       onPointerLeave: clear,
       onPointerCancel: clear,
       onFocus(event: React.FocusEvent) {
-        if (event.target.matches(":focus-visible")) setConnection({ slug, source });
+        if (event.target.matches(":focus-visible")) setLinkedRow(slug);
       },
       onBlur: clear,
     };
@@ -199,26 +194,15 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
           setPreview(null);
           setNotice("");
           section.current?.setAttribute("data-switched", "");
-          setConnection(null);
+          setLinkedRow(null);
           setAnnotation(null);
           setActive(index);
         }} />
       </div>
       <div role="tabpanel" id="combo-panel" aria-labelledby={combo.slug} className={styles.panel}>
         <div className={styles.scene} data-preview={!!enlarged}>
-          <Scene combo={combo} annotation={annotation}
-            annotate={slug => {
-              setConnection(null);
-              setAnnotation(current => current === slug ? null : slug);
-            }}
-            connect={slug => connect(slug, "spot")}
-            preview={enlarged ? { src: variant(enlarged).image, name: variant(enlarged).alt } : null}
-            open={(index, trigger) => {
-              setAnnotation(null);
-              setConnection(null);
-              opener.current = trigger;
-              setPreview(index);
-            }} />
+          <Scene combo={combo} annotation={annotation} annotate={setAnnotation} linkedRow={linkedRow}
+            preview={enlarged ? { src: variant(enlarged).image, name: variant(enlarged).alt } : null} />
           {enlarged && <>
             <button className={styles.close} ref={close} onClick={dismiss} aria-label="Close preview">×</button>
             <span className={styles.caption}>{enlarged.name}　/　{enlarged.sized && enlarged.option + " "}{variant(enlarged).color}</span>
@@ -231,19 +215,12 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
               <p>{combo.description}</p>
             </div>
             {combo.products.map((item, index) => (
-              <div className={styles.row} key={item.slug} {...connect(item.slug, "row")}>
-                <label className={styles.check}>
-                  <input type="checkbox" checked={!excluded[item.slug]} aria-label={"Include " + item.name}
-                    onChange={event => {
-                      setNotice("");
-                      setExcluded({ ...excluded, [item.slug]: !event.target.checked });
-                    }} />
-                </label>
+              <div className={styles.row} key={item.slug} data-linked={annotation === item.slug} {...rowEvents(item.slug)}>
                 <button className={styles.thumb} aria-label={"Preview " + item.name}
                   aria-pressed={preview === index}
                   onClick={event => {
                     if (preview === index) return dismiss();
-                    setConnection(null);
+                    setLinkedRow(null);
                     opener.current = event.currentTarget;
                     setPreview(index);
                   }}>
@@ -258,15 +235,25 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
                     setVariants({ ...variants, [item.slug]: value });
                   }} />
                 </div>
+                <label className={styles.check}>
+                  <input type="checkbox" checked={!excluded[item.slug]} aria-label={"Include " + item.name}
+                    onChange={event => {
+                      setNotice("");
+                      setExcluded({ ...excluded, [item.slug]: !event.target.checked });
+                    }} />
+                </label>
               </div>
             ))}
           </div>
           <div className={styles.purchase}>
-            <div className={styles.price} aria-live="polite" aria-atomic="true">
-              <strong>{euros(total)}</strong>
-            </div>
             <button className={styles.buy} disabled={!selected.length} onClick={purchase}>
-              <span aria-live="polite"><span key={notice}>{notice || label}</span></span> {!notice && !!selected.length && "↗"}
+              <span aria-live="polite">{notice || label}</span>
+              <span className={styles.price} aria-live="polite" aria-atomic="true">
+                {euros(total)}
+                {!!selected.length && <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4">
+                  <path d="M2 18 18 2M2 2H18V18" />
+                </svg>}
+              </span>
             </button>
           </div>
         </div>

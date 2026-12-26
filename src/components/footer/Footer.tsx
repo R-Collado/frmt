@@ -1,17 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { categories, categoryHref } from "../../catalogue/categories";
 import { FooterShell } from "./FooterShell";
 import { Newsletter } from "./Newsletter";
 import styles from "./Footer.module.css";
-
-const groups = [
-  { title: "Shop", items: ["Tableware", "Living", "Organisation", "Accessories"] },
-  { title: "Help", items: ["Shipping", "Returns", "Contact"] },
-  { title: "FRMT", items: ["Our story", "Instagram ↗", "Pinterest ↗"] },
-];
-
-function BackToTop() {
-  return <a href="#home"><span data-frame>Back to top <span aria-hidden="true">↑</span></span></a>;
-}
 
 export function Footer() {
   return (
@@ -19,39 +11,46 @@ export function Footer() {
       <div className={styles.upper}>
         <Newsletter />
         <nav className={styles.groups} aria-label="Footer">
-          {groups.map(({ title, items }) => {
-            const shop = title === "Shop";
-            const entries = items.map(item => <li key={item}>{item}</li>);
-            return (
-              <div key={title}>
-                <div className={styles.desktop}>
-                  <h2>{shop ? <a href="/shop"><span data-frame>{title}</span></a> : title}</h2>
-                  <ul>{entries}</ul>
-                </div>
-                <details className={styles.disclosure}>
-                  <summary>{title}<span aria-hidden="true" /></summary>
-                  <ul>
-                    {shop && <li><a href="/shop"><span data-frame>Shop all</span></a></li>}
-                    {entries}
-                  </ul>
-                </details>
-              </div>
-            );
-          })}
+          <div>
+            <h2><Link href="/shop" prefetch={false}>Shop</Link></h2>
+            <ul>
+              {categories.map(({ slug, label }) => (
+                <li key={slug}><Link href={categoryHref(slug)} prefetch={false}>{label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li>Shipping</li>
+              <li>Returns</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+          <div>
+            <h2>FRMT</h2>
+            <ul>
+              <li>Our story</li>
+              <li>Instagram</li>
+              <li>Pinterest</li>
+            </ul>
+          </div>
         </nav>
-        <div className={styles.logo}>
+        <div className={styles.logo} data-wordmark="">
           <Image src="/images/brand/logo.svg" width={160} height={160} alt="frmt" />
-        </div>
-        <div className={styles.signature}>
-          <BackToTop />
-          <div className={styles.wordmark} role="img" aria-label="frmt" data-wordmark="" />
         </div>
       </div>
       <div className={styles.bottom}>
         <span>© frmt {new Date().getFullYear()}</span>
         <span>Privacy</span>
         <span>Terms</span>
-        <BackToTop />
+        <a href="#home">
+          <span data-frame>Back to top
+            <svg aria-hidden="true" viewBox="0 0 16 20" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M8 19V1M1 8l7-7 7 7" />
+            </svg>
+          </span>
+        </a>
       </div>
     </FooterShell>
   );
