@@ -49,7 +49,7 @@ export function Filters({ query, products, commit, close }: {
         </details>
       </div>
       <div className={s.actions}>
-        <button type="button" className={s.link} onClick={() => set({ ...empty, sort: query.sort })}>Clear all</button>
+        <button type="button" className={s.link} onClick={() => set({ ...empty, q: query.q, sort: query.sort })}>Clear all</button>
         <button className={s.primary} disabled={!!error}><span aria-live="polite">
           {error ? "Check price" : `Show ${count} object${count === 1 ? "" : "s"}`}</span><span aria-hidden>→</span></button>
       </div>

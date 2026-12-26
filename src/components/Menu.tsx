@@ -67,7 +67,7 @@ export function Menu({ children, panel }: { children: ReactNode; panel: ReactNod
       role={mounted ? "dialog" : undefined} aria-modal={mounted || undefined}
       aria-label={mounted ? "Site menu" : undefined}
       onClick={event => {
-        if (mounted && event.target instanceof Element && event.target.closest("a")) setPhase("closed");
+        if (mounted && event.target instanceof Element && event.target.closest("a, [data-drawer-trigger]")) setPhase("closed");
       }}
       onKeyDown={event => {
         if (!mounted) return;

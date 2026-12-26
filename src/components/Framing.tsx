@@ -99,7 +99,8 @@ export function Framing() {
       const idle = wordmark && wordmarkVisible ? wordmark
         : photo && p > .46 && crop && crop.bottom > 0 ? photo : logo;
       const thumb = menuOpen ? menu.querySelector<HTMLElement>("[data-menu-thumb]") : null;
-      const interaction = expanded?.offsetWidth ? expanded
+      const drawer = frame.closest("[data-drawer]");
+      const interaction = !drawer && expanded?.offsetWidth ? expanded
         : focused?.offsetWidth ? focused : hovered?.offsetWidth ? hovered : null;
       const row = portraitLayout.matches && interaction ? interaction.closest<HTMLElement>("[data-frame-row]") : null;
       if (row !== activeRow) {
@@ -118,6 +119,11 @@ export function Framing() {
       }
       nav.toggleAttribute("data-paper", onPaper);
       nav.toggleAttribute("data-solid", p === 1);
+      if (drawer && (!drawer.contains(target) || target.closest("[inert]") || drawer.getAttribute("data-closing") === "true")) {
+        frame.style.visibility = "hidden";
+        previous = null;
+        return;
+      }
       const switchingLogo = !transferring && previous && previous !== target && (previous === logo || target === logo);
       if ((reduced.matches || transferring) && fade) {
         fade?.cancel();
@@ -162,7 +168,9 @@ export function Framing() {
         frame.classList.toggle("move", !!previous && previous !== target && !switchingLogo && !reduced.matches);
         frame.toggleAttribute("data-menu-move", transferring);
       }
-      frame.style.visibility = thumb && (top < windowTop || top > innerHeight)
+      const clip = drawer?.querySelector("[data-drawer-scroll]")?.getBoundingClientRect();
+      frame.style.visibility = (clip && (top < clip.top || rect.bottom > clip.bottom)) ||
+        (thumb && (top < windowTop || top > innerHeight))
         ? "hidden" : "";
       frame.toggleAttribute("data-wordmark-frame", target === wordmark);
       frame.toggleAttribute("data-photo", target === photo);
@@ -170,6 +178,10 @@ export function Framing() {
       frame.style.width = rect.width + gap * 2 + "px";
       frame.style.height = rect.height + gap * 2 + "px";
       previous = target;
+      // Track a moving thumbnail during the drawer and results transitions.
+      if (drawer && drawer.getAnimations({ subtree: true }).some(a => a.playState === "running" && a.effect instanceof KeyframeEffect && a.effect.target !== frame)) {
+        schedule();
+      }
     }
 
     function schedule() {
@@ -235,6 +247,9 @@ export function Framing() {
     reduced.addEventListener("change", schedule, options);
     document.addEventListener("visibilitychange", visibility, options);
     document.addEventListener("frmt-menu", menuChange, options);
+    document.addEventListener("scroll", event => {
+      if (event.target instanceof Element && event.target.hasAttribute("data-drawer-scroll")) schedule();
+    }, { ...options, capture: true });
     menu.addEventListener("scroll", () => {
       frame.classList.remove("move");
       schedule();

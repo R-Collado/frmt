@@ -21,7 +21,7 @@ export function Catalogue({ products }: { products: Product[] }) {
 
 function Results({ products, query }: { products: Product[]; query: Query }) {
   const [panel, setPanel] = useState<"filters" | "sort" | Product | null>(null);
-  const scope = query.finish.join(",") + ":";
+  const scope = query.q + ":" + query.finish.join(",") + ":";
   const [selected, setSelected] = useState<Record<string,string>>({});
   const heading = useRef<HTMLHeadingElement>(null);
   const filters = useRef<HTMLButtonElement>(null);
@@ -50,8 +50,8 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
     Math.min(...products.filter(p => p.category === category).flatMap(p => p.variants.map(v => v.priceCents))) : null;
   return <main className={s.shop} id="home">
     <div className={s.title}>
-      <h1 ref={heading} tabIndex={-1}>All objects</h1>
-      <span role="status">{results.length}{groups ? " of " + products.length : ""} items</span>
+      <h1 ref={heading} tabIndex={-1}>{query.q ? "Search results" : "All objects"}</h1>
+      <span role="status">{results.length}{groups || query.q ? " of " + products.length : ""} items</span>
     </div>
     <div className={s.toolbar}>
       <div className={s.shortcuts} role="group" aria-label="Categories">
@@ -74,14 +74,17 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
       <button aria-haspopup="dialog" aria-label={"Sort by, " + sort[1]} onClick={e => { e.currentTarget.focus(); setPanel("sort"); }}>
         <span data-frame>Sort by <span aria-hidden>⌄</span></span></button>
     </div>
-    {!!groups && <div className={s.tags}>
+    {(!!groups || query.q) && <div className={s.tags}>
+      {query.q && <button aria-label="Remove search" onClick={() => {
+        filters.current?.focus({preventScroll:true}); commit({ ...query, q: "" });
+      }}>“{query.q}”　×</button>}
       {active.map(tag => <button key={tag.text} aria-label={"Remove " + tag.text}
         onClick={() => { filters.current?.focus({preventScroll:true}); commit(tag.next); }}>{tag.text}　×</button>)}
-      <button className={s.link} onClick={() => { filters.current?.focus({preventScroll:true}); commit({ ...empty, sort: query.sort }); }}>Clear all</button>
+      {!!groups && <button className={s.link} onClick={() => { filters.current?.focus({preventScroll:true}); commit({ ...empty, q: query.q, sort: query.sort }); }}>Clear all</button>}
     </div>}
     {results.length ? <div className={s.grid}>
       {results.map(({ product }, index) => <Fragment key={product.id}>
-        {index === 8 && !groups && query.sort === "featured" &&
+        {index === 8 && !query.q && !groups && query.sort === "featured" &&
           <Link className={s.feature} href={productHref(lamp.id)} prefetch={false}>
             <span data-frame="photo"><Image fill sizes="(max-width:760px) 89vw, 45vw" src="/images/editorial/categories/living.webp" alt="" /></span>
             <small>Living</small>{lamp.name}<span aria-hidden>↗</span>
@@ -92,7 +95,7 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
       <h2>No matching objects</h2>
       <p>{minimum && minimum > cents(query.max)
         ? `${label(category)} starts at ${euros(minimum)}. Your limit is ${euros(cents(query.max))}.`
-        : "No objects match this combination of filters."}</p>
+        : "No objects match your current selection."}</p>
       {alternatives(products, query).map(choice => {
         const first = choice.results[0];
         return <button key={choice.title} className={s.recover} onClick={() => {

@@ -1,29 +1,24 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import type { Product } from "../app/shop/listing";
+import shop from "../app/shop/shop.module.css";
 import styles from "./ProductGrid.module.css";
 
-type QuickViewProps = {
-  name: string;
-  children: ReactNode;
-  details: ReactNode;
-};
+const Preview = dynamic(() => import("../app/shop/Product").then(module => module.Preview));
 
-export function QuickView({ name, children, details }: QuickViewProps) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const title = useId();
-
-  return (
-    <>
-      <button className={styles.card} type="button" aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}>
-        {children}
-      </button>
-      <dialog data-lenis-prevent="" className={styles.dialog} ref={dialog} aria-labelledby={title}>
-        <form method="dialog"><button>Close</button></form>
-        <h2 id={title}>{name}</h2>
-        {details}
-      </dialog>
-    </>
-  );
+export function QuickView({ product, children }: { product: Product; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [sku, choose] = useState("");
+  const variant = product.variants.find(v => v.sku === sku) ?? product.variants[0];
+  return <>
+    <button className={styles.card} type="button" aria-haspopup="dialog"
+      onClick={event => { event.currentTarget.focus({preventScroll:true}); setOpen(true); }}>
+      {children}
+    </button>
+    {open && <div className={shop.shop} style={{display:"contents"}}>
+      <Preview product={product} variant={variant} hasSelection={!!sku} choose={choose} close={() => setOpen(false)} />
+    </div>}
+  </>;
 }

@@ -32,7 +32,7 @@
 .mobile { display:none }
 .link { text-decoration:underline; text-underline-offset:.25em }
 .tags { flex-wrap:wrap; justify-content:start; margin-top:.8em; font-size:.94em }
-.tags button:not(.link) { padding:0 .8em; background:color-mix(in srgb,var(--ink) 6%,transparent) }
+.tags button:not(.link) { max-width:100%; overflow-wrap:anywhere; padding:0 .8em; background:color-mix(in srgb,var(--ink) 6%,transparent) }
 .tags .link { margin-left:1em }
 .grid {
   display:grid;

@@ -1,3 +1,4 @@
+import { search } from "../../catalogue/search";
 import { categories } from "../../catalogue/categories";
 import { euros } from "../../catalogue/price";
 
@@ -13,8 +14,8 @@ export const orders = [
   ["featured", "Featured"], ["price-asc", "Price: low to high"],
   ["price-desc", "Price: high to low"], ["name", "Name: A–Z"],
 ] as const;
-export type Query = { category: string[]; finish: string[]; min: string; max: string; sort: string };
-export const empty: Query = { category: [], finish: [], min: "", max: "", sort: "featured" };
+export type Query = { q: string; category: string[]; finish: string[]; min: string; max: string; sort: string };
+export const empty: Query = { q: "", category: [], finish: [], min: "", max: "", sort: "featured" };
 export const slug = (value: string) => value.toLowerCase().replaceAll(" ", "-");
 export const label = (id: string) => categories.find(c => c.slug === id)?.label;
 export const toggle = (list: string[], value: string) =>
@@ -34,6 +35,7 @@ export function parse(params: URLSearchParams) {
     return Number.isFinite(n) ? String(n / 100) : "";
   };
   const query = {
+    q: params.get("q")?.trim() ?? "",
     category: categories.map(c => c.slug).filter(id => values("category").includes(id)),
     finish: Object.keys(swatches).filter(name => values("finish").includes(slug(name))),
     min: bound("min"), max: bound("max"),
@@ -45,6 +47,7 @@ export function parse(params: URLSearchParams) {
 export function serialize(q: Query, url: URL) {
   const params = url.searchParams;
   for (const key of Object.keys(empty)) params.delete(key);
+  if (q.q) params.set("q", q.q);
   for (const category of q.category) params.append("category", category);
   for (const finish of q.finish) params.append("finish", slug(finish));
   for (const key of ["min", "max"] as const) if (q[key]) params.set(key, String(cents(q[key]) / 100));
@@ -63,14 +66,16 @@ export function tags(q: Query) {
     ...q.min || q.max ? [{ text: priceText(q), next: { ...q, min: "", max: "" } }] : [],
   ];
 }
+const lead = ["stoneware-mug", "desk-clock", "facet-tumbler", "desk-organiser",
+  "classic-watch", "portable-radio", "canvas-tote", "pivot-desk-lamp"];
+const rank = (id: string) => lead.includes(id) ? lead.indexOf(id) : lead.length;
+
 export function listing(products: Product[], q: Query) {
   const low = cents(q.min || "0"), high = q.max ? cents(q.max) : Infinity;
-  const matches = products.flatMap(product => {
-    if (q.category.length && !q.category.includes(product.category)) return [];
-    const variant = product.variants.find(v => (!q.finish.length || q.finish.includes(v.finish)) &&
-      v.priceCents >= low && v.priceCents <= high);
-    return variant ? [{ product, variant }] : [];
-  });
+  const subset = products.filter(p => !q.category.length || q.category.includes(p.category));
+  const matches = search(subset, q.q, v => (!q.finish.length || q.finish.includes(v.finish)) &&
+    v.priceCents >= low && v.priceCents <= high);
+  if (!q.q) matches.sort((a,b) => rank(a.product.id) - rank(b.product.id));
   if (q.sort === "name") matches.sort((a,b) => a.product.name.localeCompare(b.product.name, "en"));
   if (q.sort.startsWith("price-")) matches.sort((a,b) =>
     (a.variant.priceCents - b.variant.priceCents) * (q.sort === "price-asc" ? 1 : -1));
@@ -90,9 +95,9 @@ export function alternatives(products: Product[], q: Query) {
     const next = group.reduce((state, g) => ({ ...state, ...g.clear }), q);
     const results = listing(products, next);
     const key = results.map(r => r.product.id).join(",");
-    if (!results.length || seen.has(key) || !tags(next).length) return [];
+    if (!results.length || seen.has(key) || (!q.q && !tags(next).length)) return [];
     seen.add(key);
-    const title = !next.min && next.max && !next.category.length && !next.finish.length
+    const title = !tags(next).length ? "Keep “" + q.q + "”" : !next.min && next.max && !next.category.length && !next.finish.length
       ? "Keep the " + euros(cents(next.max)) + " limit"
       : "Keep " + tags(next).map(t => t.text).join(", ");
     return [{ next, title, effect: group.map(g => g.effect).join(", "), results }];

@@ -38,7 +38,8 @@ export function Purchase({ product, variant, choose, hasSelection, children, onV
   function purchase() {
     if (product.sized && !hasSelection) return;
     try {
-      addToBag({ bundle:null, priceCents:total, items:[{ slug:product.id, sku:variant.sku, quantity }] });
+      addToBag([{ sku: variant.sku, quantity }]);
+      onView?.();
       setNotice(`Added ${quantity} × ${product.name} to bag`);
     } catch { setNotice("Could not save your bag. Please try again."); }
   }

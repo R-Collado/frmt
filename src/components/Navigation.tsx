@@ -3,6 +3,8 @@ import Link from "next/link";
 import { categories, categoryHref } from "../catalogue/categories";
 import { getProduct } from "../catalogue/products";
 import { Icon } from "./Icon";
+import { Tools } from "./bag/Tools";
+import { items } from "../app/shop/items";
 import { Menu } from "./Menu";
 import styles from "./Navigation.module.css";
 import mobile from "./Menu.module.css";
@@ -30,14 +32,6 @@ const rows = [
   ...shopping.map(item => ({ ...item, image: thumbnails[item.slug] })),
   { label: "About", href: "/#about-title", image: null },
 ];
-
-function Control({ name }: { name: "search" | "bag" }) {
-  return (
-    <button type="button" aria-label={name} aria-disabled="true">
-      <span><Icon name={name} />{name}</span>
-    </button>
-  );
-}
 
 export function Navigation() {
   const panel = (
@@ -75,8 +69,7 @@ export function Navigation() {
         ))}
       </div>
       <div className={styles.tools}>
-        <Control name="search" />
-        <Control name="bag" />
+        <Tools items={items} />
       </div>
       <div className={styles.rule} aria-hidden="true"><i /></div>
     </Menu>

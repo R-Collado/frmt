@@ -174,10 +174,7 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
   function purchase() {
     if (!selected.length) return;
     try {
-      addToBag({
-        bundle: complete ? combo.slug : null, priceCents: total,
-        items: selected.map(item => ({ slug: item.slug, sku: variant(item).sku, quantity: 1 })),
-      });
+      addToBag(selected.map(item => ({ sku: variant(item).sku, quantity: 1 })));
       setNotice("Added to bag");
     } catch {
       setNotice("Could not save your bag");

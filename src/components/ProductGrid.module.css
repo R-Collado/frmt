@@ -14,7 +14,7 @@
   gap: var(--gutter);
   margin-bottom: var(--heading-gap);
 }
-.heading h1, .dialog h2 {
+.heading h1 {
   font-size: var(--heading);
   font-weight: 400;
   line-height: 1.04;
@@ -90,17 +90,6 @@
   line-height: 1.2;
   letter-spacing: -.02em;
 }
-.dialog {
-  background: var(--paper);
-  color: var(--ink);
-  border: none;
-  width: min(90vw, 32rem);
-  padding: clamp(20px, 3vw, 44px);
-  font-size: 1.125rem;
-}
-.dialog::backdrop { background: rgb(0 0 0 / 40%) }
-.dialog form { text-align: right }
-.dialog button { font: var(--nav) var(--technical), monospace; text-transform: uppercase }
 @media (max-width: 760px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .caption span:last-child { color: var(--secondary) }
