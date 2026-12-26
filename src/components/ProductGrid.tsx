@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { FeaturedPhoto } from "./Photography";
 import { products } from "../catalogue/products";
 import { items } from "../app/shop/items";
 import { FeaturedRow } from "./FeaturedRow";
@@ -11,15 +11,14 @@ export function ProductGrid({ featured = false }: { featured?: boolean }) {
   const visible = featured ? products.filter(product => product.featured) : products;
 
   const mobileSize = featured ? "min(41vw, 15rem)" : "calc(44.5vw - 6px)";
-  const cards = visible.map(({ id, name, defaultVariant }, index) => {
+  const cards = visible.map(({ id, name, defaultVariant }) => {
     const image = defaultVariant.gallery.main;
     const price = euros(defaultVariant.priceCents);
     return (
       <li key={id}>
         <QuickView product={items.find(item => item.id === id)!}>
           <span className={styles.photo} data-frame>
-            <Image src={image.src} alt={image.alt} fill
-              loading={!featured && index < 3 ? "eager" : "lazy"}
+            <FeaturedPhoto src={image.src} alt={image.alt} secondary={defaultVariant.gallery.lifestyle.src}
               sizes={`(max-width: 760px) ${mobileSize}, (min-width: 1867px) calc(29.27vw - 19px), 28.27vw`} />
             <span className={styles.plus} aria-hidden="true" />
           </span>

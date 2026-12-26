@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type KeyboardEventHandler, type ReactNode } fr
 import s from "./shop.module.css";
 
 export function Surface({ title, kind, close, children, onKeyDown }: {
-  title: string; kind: "filters" | "sort" | "quick" | "zoom"; onKeyDown?: KeyboardEventHandler<HTMLDialogElement>; close: () => void; children: ReactNode;
+  title: string; kind: "filters" | "sort" | "quick"; onKeyDown?: KeyboardEventHandler<HTMLDialogElement>; close: () => void; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {

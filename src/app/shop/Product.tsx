@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { productHref } from "./productHref";
-import Image from "next/image";
-import { useRef, useState } from "react";
+import { Photography, usePhotoHover, useSwipe } from "../../components/Photography";
+import { useState } from "react";
 import { gallery } from "../../catalogue/gallery";
 import { euros } from "../../catalogue/price";
 import { Purchase, Finishes } from "./Purchase";
@@ -20,33 +20,21 @@ const sizes = "(max-width:760px) 43vw, 22vw";
 
 export function Card({ product, variant, choose, open, navigate, eager, hasSelection }: Selection & { hasSelection: boolean; open: () => void; navigate: () => void; eager: boolean }) {
   const [sample, preview] = useState<Variant>();
-  const [hover, setHover] = useState(false);
-  const [visited, setVisited] = useState("");
+  const { mounted, events } = usePhotoHover();
   const [index, setIndex] = useState(0);
-  const [missing, setMissing] = useState("");
-  const start = useRef({x:0, y:0, moved:false});
+  const {slide,clear,handlers} = useSwipe(index,setIndex);
   const current = sample ?? variant;
   const images = photos(product, current);
-  const position = hover ? 1 : index;
-  const secondary = images[position || 1];
+  const position = slide?.index ?? index;
   const href = productHref(product.id, product.sized && !hasSelection ? undefined : variant.sku);
   const photoId = "photo-" + product.id;
   return <article className={s.card} data-product={product.id}>
-    <div className={s.media} onPointerEnter={e => { if (e.pointerType === "mouse") { setVisited(current.sku); setHover(true); } }}
-      onPointerLeave={() => setHover(false)}>
-      <Link className={s.photo} href={href} onNavigate={navigate} prefetch={false} aria-label={product.name}
-        onPointerDown={e => { start.current = {x:e.clientX, y:e.clientY, moved:false}; }}
-        onPointerUp={e => {
-          const dx = e.clientX - start.current.x;
-          if (e.pointerType === "mouse" || Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(e.clientY - start.current.y)) return;
-          start.current.moved = true;
-          setIndex(i => (i + (dx < 0 ? 1 : 2)) % images.length);
-        }}
-        onClick={e => { if (e.detail && start.current.moved) e.preventDefault(); }}>
+    <div className={s.media} {...events}>
+      <Link className={s.photo} href={href} onNavigate={navigate} prefetch={false} aria-label={product.name} {...handlers}>
         <span id={photoId} data-frame="photo">
-          <Image fill src={images[0]} alt={product.name + " in " + current.finish} sizes={sizes} loading={eager ? "eager" : "lazy"} />
-          {(position !== 0 || visited === current.sku) && secondary !== missing && <Image key={secondary} fill src={secondary} sizes={sizes}
-            alt={views[position]} onError={() => setMissing(secondary)} className={s.alternate} data-visible={position !== 0} />}
+          <Photography src={images[position]} fallback={images[0]} sizes={sizes} eager={eager}
+            alt={product.name + " in " + current.finish + ", " + views[position]}
+            duration={slide ? 320 : 300} hoverSrc={mounted ? images[1] : undefined} slide={slide} clear={clear} />
         </span>
       </Link>
       <button className={s.plus} data-frame-for={photoId} aria-label={"Quick view " + product.name}
@@ -61,7 +49,7 @@ export function Card({ product, variant, choose, open, navigate, eager, hasSelec
       <span>{euros(current.priceCents)}</span>
     </div>
     <div className={s.line}>
-      <Finishes product={product} variant={variant} preview={preview} choose={sku => { choose(sku); setIndex(0); }} />
+      <Finishes product={product} variant={variant} preview={preview} choose={choose} />
       <small>{current.finish}</small>
     </div>
   </article>;
@@ -72,14 +60,14 @@ export function Preview({product, variant, choose, close, hasSelection}: Selecti
   const images = photos(product, variant);
   return <Surface title="Quick view" kind="quick" close={close}>
     <div className={s.gallery}>
-      <div><Image key={images[index]} fill sizes="(max-width:760px) 89vw, (max-width:1200px) 42vw, 510px"
-        src={images[index]} alt={`${product.name} in ${variant.finish}, ${views[index]}`} onError={() => setIndex(0)} /></div>
+      <div><Photography fallback={images[0]} sizes="(max-width:760px) 89vw, (max-width:1200px) 42vw, 510px"
+        src={images[index]} alt={`${product.name} in ${variant.finish}, ${views[index]}`} /></div>
       {images.map((src,i) => <button key={views[i]} aria-label={views[i]} aria-pressed={i===index} onClick={() => setIndex(i)}>
-        <Image src={src} width={76} height={76} alt="" />
+        <span><Photography src={src} sizes="76px" alt="" fallback={images[0]} /></span>
       </button>)}
     </div>
     <Purchase product={product} variant={variant} hasSelection={hasSelection}
-      choose={sku => { setIndex(0); choose(sku); }} onView={close}>
+      choose={choose} onView={close}>
       <div className={s.line}><h3>{product.name}</h3><span aria-live="polite">{euros(variant.priceCents)}</span></div>
     </Purchase>
   </Surface>;

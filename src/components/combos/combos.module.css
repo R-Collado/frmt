@@ -327,7 +327,7 @@
   .tabs::after { transition: transform var(--frame-time) var(--ease), width var(--frame-time) var(--ease) }
   .layer { transition: opacity var(--fade) var(--ease) }
   .row { transition: background-color 180ms var(--ease) }
-  .incoming[data-ready] { animation: blend var(--fade) var(--ease) }
+  .incoming[data-ready] { animation: blend 300ms var(--ease) }
   .spot::before { transition: transform 200ms var(--ease) }
   .marker { transition: transform 180ms var(--ease), color 180ms, outline-offset 180ms, outline-width 180ms }
   .spot[data-linked="true"] .marker { transform: scale(1.08) }
@@ -346,4 +346,4 @@
 @keyframes rise { from { opacity: 0; transform: translateY(12px) } }
 @keyframes uncover { from { clip-path: inset(0 0 9% 0) } to { clip-path: inset(0) } }
 @keyframes switchList { from { opacity: 0; transform: translateY(6px) } }
-@keyframes blend { from { opacity: 0; transform: scale(1.025) } }
+@keyframes blend { from { opacity: 0 } }

@@ -1,48 +1,50 @@
 "use client";
 
-import Image from "next/image";
+import { Photography, useSwipe } from "../../../components/Photography";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { gallery } from "../../../catalogue/gallery";
 import { euros } from "../../../catalogue/price";
 import { type Product, slug } from "../listing";
 import { Purchase } from "../Purchase";
-import { Surface } from "../Surface";
+import { Viewer } from "./Viewer";
 import s from "./details.module.css";
 
 function Gallery({ id, subject, finish }: { id: string; subject: string; finish: string }) {
-  const [zoom, setZoom] = useState<number | null>(null);
+  const [zoom,setZoom] = useState<HTMLButtonElement | null>(null);
+  const close = useCallback(()=>setZoom(null),[]);
+  const [order,setOrder] = useState([0,1,2]);
+  const [lastSwap,setLastSwap] = useState("");
+  function select(index:number) {
+    setLastSwap(finish);
+    setOrder(previous => previous.map(role => role === index ? previous[0] : role === previous[0] ? index : role));
+  }
+  const {slide,clear,handlers,tap} = useSwipe(order[0],select);
   const paths = gallery(id, slug(finish));
   const images = [
     { src: paths.main, alt: subject, sizes: "(max-width: 930px) 58vw, 39.2vw" },
     { src: paths.detail, alt: "Detail of " + subject, sizes: "(max-width: 930px) 30vw, 19vw" },
     { src: paths.lifestyle, alt: subject + " in use", sizes: "(max-width: 930px) 30vw, 19vw" },
   ];
-  function step(delta: number) {
-    setZoom(i => i === null ? null : (i + delta + images.length) % images.length);
-  }
   return <div data-gallery className={s.mosaic}>
-    {images.map(({ src, alt, sizes }, i) => <button key={src} type="button" aria-haspopup="dialog"
-      aria-label={"Enlarge " + alt} onClick={event => { event.currentTarget.focus({preventScroll:true}); setZoom(i); }}>
-      <span data-frame="photo"><Image src={src} alt={alt} sizes={sizes} fill loading="eager"
-        fetchPriority={i === 0 ? "high" : "auto"} /></span>
-      {i === 0 && <span className={s.plus} aria-hidden>+</span>}
-    </button>)}
-    {zoom !== null && <Surface kind="zoom" title={subject} close={() => setZoom(null)}
-      onKeyDown={event => {
-        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-          event.preventDefault();
-          step(event.key === "ArrowLeft" ? -1 : 1);
-        }
-      }}>
-      <div className={s.large}><Image key={images[zoom].src} src={images[zoom].src}
-        alt={images[zoom].alt} fill sizes="(max-width: 930px) 100vw, 85vw" /></div>
-      <div className={s.steps}>
-        <button aria-label="Previous image" onClick={() => step(-1)}>←</button>
-        <span role="status">{zoom + 1} / {images.length}</span>
-        <button aria-label="Next image" onClick={() => step(1)}>→</button>
-      </div>
-    </Surface>}
+    {order.map((role,i) => {
+      const main = i === 0;
+      const image = images[main && slide ? slide.index : role];
+      return <button key={i} type="button" aria-haspopup={main ? "dialog" : undefined}
+        {...(main ? handlers : {})}
+        aria-label={(main ? "Enlarge " : "Show ") + image.alt} onClick={event => {
+          if (!main) { tap(role); return; }
+          event.currentTarget.focus({preventScroll:true});
+          setZoom(event.currentTarget);
+        }}>
+        <span data-frame="photo"><Photography src={image.src} alt={image.alt} sizes={images[i].sizes}
+          fallback={paths.main} eager priority={main} duration={slide || lastSwap === finish ? 350 : 300}
+          slide={main ? slide : undefined} clear={main ? clear : undefined} /></span>
+        {main && <span className={s.plus} aria-hidden>+</span>}
+      </button>;
+    })}
+    {zoom && <Viewer source={zoom} src={images[order[0]].src} alt={images[order[0]].alt}
+      index={order[0]} step={delta=>select((order[0]+delta+3)%3)} close={close} />}
   </div>;
 }
 

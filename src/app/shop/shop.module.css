@@ -43,6 +43,7 @@
 .card { min-width:0 }
 .media,.gallery > div { position:relative; aspect-ratio: 1 / 1.05 }
 .photo,.photo > span,.feature > span:first-child { position:absolute; inset:0; width:100%; height:100% }
+.photo > span { overflow:hidden }
 .photo { touch-action:pan-y pinch-zoom }
 .plus {
   position:absolute;
@@ -152,7 +153,7 @@
 .gallery > div { aspect-ratio:1; margin-bottom:1em }
 .gallery button { margin:0 .75em .4em 0; padding-bottom:.4em }
 .gallery button[aria-pressed=true] { box-shadow:inset 0 -2px }
-.gallery button img { width:clamp(50px,6vw,76px); height:auto }
+.gallery button > span { display:block; position:relative; width:clamp(50px,6vw,76px); aspect-ratio:1 }
 .info { font-size:clamp(1rem,1.6vw,1.5rem); padding:1em .6em 0 0 }
 .info h3 { font-size:1.6em; letter-spacing:-.04em }
 .info .line:first-child { font-size:1.2em; border-bottom:var(--line); padding-bottom:.6em; margin-bottom:.75em }
@@ -211,7 +212,7 @@
   .surface[open] { animation:rise 330ms var(--ease) }
   .surface[data-kind=sort] { animation-duration:180ms }
   .grid { animation:results 200ms ease-out }
-  .alternate,.gallery > div img { animation:fade 240ms ease-out; transition:opacity 240ms }
+  .dots button span { outline:1px solid transparent; outline-offset:3px; transition:outline-color 200ms }
   .plus { transition:opacity 200ms }
   @media (min-width:761px) {
     .surface[data-kind=filters] { animation-name:slide }
@@ -221,16 +222,10 @@
 @keyframes rise { from { transform:translateY(100%) } }
 @keyframes slide { from { transform:translateX(100%) } }
 @keyframes fade { from { opacity:0 } }
-.alternate[data-visible=false] { opacity:0 }
+
 @keyframes results { from { transform:translateY(4px) } }
 @media (max-width: 360px) {
   .toolbar { font-size:.875rem; gap:0 .4em }
   .card .dots { margin-right:-8px }
 }
 .card h2 a, .info > a { display:inline-flex; align-items:center; gap:.4em }
-.surface[data-kind=zoom] { padding-inline:var(--gap) }
-@media (width > 760px) {
-  .surface[data-kind=zoom] { width:min(94vw,1100px) }
-}
-.surface[data-kind=zoom] .head { padding:0; border:0 }
-.surface[data-kind=zoom] h2 { font-size:1.125rem; letter-spacing:-.02em }

@@ -36,8 +36,8 @@
   width:100%;
 }
 .mosaic > button { position:relative; background:var(--stone) }
-.mosaic > button:first-child { grid-row:span 2 }
-.mosaic > button > span:first-child { position:absolute; inset:0 }
+.mosaic > button:first-child { grid-row:span 2; touch-action:pan-y pinch-zoom }
+.mosaic > button > span:first-child { overflow:hidden; position:absolute; inset:0 }
 .mosaic img { object-fit:cover }
 .plus {
   display:grid;
@@ -74,9 +74,21 @@
 .panel dl { margin:0 0 1em; color:var(--secondary); font-size:.95em }
 .panel dl div { padding-block:.35em }
 .panel dd { text-align:right; margin:0 }
-.large { height: min(74dvh, 85vw); position:relative }
-.large img { object-fit:contain }
-.steps button { font-size:1.6rem }
+.viewer {
+  --side:min(90vw,82dvh,calc(100dvh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  position:fixed; inset:0; margin:0; padding:0; border:0; background:none; color:var(--paper);
+  width:100%; height:100dvh; max-width:none; max-height:none; overflow:hidden;
+}
+.viewer::backdrop { background:transparent }
+.viewer > :global(.frmt-frame) { display:block !important }
+.shade { position:absolute; inset:0; background:rgb(24 23 22 / 84%) }
+.large {
+  position:fixed; top:0; left:0; width:var(--side); height:var(--side);
+  transform:translate(calc(50vw - 50%),calc(50dvh - 50%)); overflow:hidden; isolation:isolate;
+}
+.viewer button { min-width:44px; min-height:44px; color:inherit; font-size:1.6rem }
+.close { position:absolute; right:3vw; top:max(6px,env(safe-area-inset-top)); z-index:1 }
+.steps { position:absolute; bottom:max(5px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) }
 @media (max-width:930px) {
   .page { padding:var(--bar) var(--edge) var(--section-gap) }
   .title { font-size:clamp(2rem,10vw,5.5rem); margin:.16em 0 .58em }
@@ -85,7 +97,7 @@
   .mosaic { grid-template-columns:225fr 115fr; aspect-ratio:348/279 }
   .panel p { padding:0 0 1.35em; margin-bottom:1em; font-size:1rem }
   .panel form > button { font-size:1.25rem }
-  .large { height: min(70dvh, 125vw) }
+
 }
 @media (max-width:22rem) {
   .title { flex-wrap:wrap; gap:.3em }

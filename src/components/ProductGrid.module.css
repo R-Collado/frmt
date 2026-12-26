@@ -57,6 +57,7 @@
 }
 .photo img { object-fit: cover }
 .plus {
+  pointer-events:none;
   position: absolute;
   right: 5%;
   bottom: 5%;

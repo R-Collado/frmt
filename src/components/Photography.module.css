@@ -1,0 +1,6 @@
+.overlay { pointer-events:none; opacity:0 }
+[data-hover=true] .overlay[data-ready] { opacity:1 }
+@media (prefers-reduced-motion:no-preference) {
+  .overlay { transform:scale(1.035); transition:opacity 240ms var(--ease),transform 240ms var(--ease) }
+  [data-hover=true] .overlay[data-ready] { transform:none; transition-duration:280ms }
+}

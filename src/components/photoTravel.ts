@@ -7,7 +7,7 @@ export function cancelTravel() {
   active = undefined;
 }
 
-function bounds(rect: DOMRect, gap = 0) {
+export function bounds(rect: DOMRect, gap = 0) {
   return {
     transform: `translate3d(${rect.left-gap}px,${rect.top-gap}px,0)`,
     width: rect.width + gap*2 + "px", height: rect.height + gap*2 + "px",
@@ -20,7 +20,7 @@ function visible(rect: DOMRect) {
 
 // Snapshot decoded pixels only. The canvas keeps its intrinsic aspect ratio
 // while the clipping box changes shape, including during a hover crossfade.
-function snapshot(image: HTMLImageElement) {
+export function snapshot(image: HTMLImageElement) {
   const canvas = document.createElement("canvas");
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
