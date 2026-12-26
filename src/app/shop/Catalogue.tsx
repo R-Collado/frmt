@@ -1,5 +1,6 @@
 "use client";
 
+import { openProduct, restoredColours } from "../../components/storefrontTravel";
 import Link from "next/link";
 import { productHref } from "./productHref";
 import Image from "next/image";
@@ -22,7 +23,7 @@ export function Catalogue({ products }: { products: Product[] }) {
 function Results({ products, query }: { products: Product[]; query: Query }) {
   const [panel, setPanel] = useState<"filters" | "sort" | Product | null>(null);
   const scope = query.q + ":" + query.finish.join(",") + ":";
-  const [selected, setSelected] = useState<Record<string,string>>({});
+  const [selected, setSelected] = useState(restoredColours);
   const heading = useRef<HTMLHeadingElement>(null);
   const filters = useRef<HTMLButtonElement>(null);
   const results = listing(products, query);
@@ -89,7 +90,7 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
             <span data-frame="photo"><Image fill sizes="(max-width:760px) 89vw, 45vw" src="/images/editorial/categories/living.webp" alt="" /></span>
             <small>Living</small>{lamp.name}<span aria-hidden>↗</span>
           </Link>}
-        <Card {...controls(product)} eager={index < 4} open={() => setPanel(product)} />
+        <Card {...controls(product)} navigate={() => openProduct(product.id, selected, scope)} eager={index < 4} open={() => setPanel(product)} />
       </Fragment>)}
     </div> : <section className={s.empty}>
       <h2>No matching objects</h2>

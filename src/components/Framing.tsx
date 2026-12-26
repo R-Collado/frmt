@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useStorefrontTravel } from "./storefrontTravel";
 import { beginIntro } from "./intro";
 import { attachSmoothScroll } from "./smoothScroll";
 
@@ -19,6 +20,7 @@ function targetFor(node: EventTarget | null) {
 }
 
 export function Framing() {
+  useStorefrontTravel();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -63,6 +65,13 @@ export function Framing() {
           return;
         }
         intro.finish();
+      }
+      if (frame.hasAttribute("data-travel")) {
+        fade?.cancel();
+        fade = undefined;
+        leaving = false;
+        previous = pendingFocus = null;
+        return;
       }
       // Native tabbing can leave an already onscreen control under the fixed bar.
       const control = pendingFocus;
@@ -263,6 +272,7 @@ export function Framing() {
     window.visualViewport?.addEventListener("resize", schedule, options);
     reduced.addEventListener("change", schedule, options);
     document.addEventListener("visibilitychange", visibility, options);
+    document.addEventListener("frmt-travel-end", schedule, options);
     document.addEventListener("frmt-menu", menuChange, options);
     document.addEventListener("scroll", event => {
       if (event.target instanceof Element && event.target.hasAttribute("data-drawer-scroll")) schedule();

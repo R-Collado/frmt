@@ -21,7 +21,7 @@ function Gallery({ id, subject, finish }: { id: string; subject: string; finish:
   function step(delta: number) {
     setZoom(i => i === null ? null : (i + delta + images.length) % images.length);
   }
-  return <div className={s.mosaic}>
+  return <div data-gallery className={s.mosaic}>
     {images.map(({ src, alt, sizes }, i) => <button key={src} type="button" aria-haspopup="dialog"
       aria-label={"Enlarge " + alt} onClick={event => { event.currentTarget.focus({preventScroll:true}); setZoom(i); }}>
       <span data-frame="photo"><Image src={src} alt={alt} sizes={sizes} fill loading="eager"
@@ -53,16 +53,16 @@ export function Details({ product, description }: { product: Product; descriptio
   function choose(sku: string) {
     const url = new URL(location.href);
     url.searchParams.set("variant", sku);
-    window.history.replaceState(null, "", url);
+    window.history.replaceState({frmtOrigin: history.state?.frmtOrigin}, "", url);
   }
   return <>
-    <div className={s.title}>
+    <div data-enter className={s.title}>
       <h1>{product.name}</h1>
       <span aria-live="polite">{euros(variant.priceCents)}</span>
     </div>
     <div className={s.layout}>
       <Gallery id={product.id} subject={product.name + " in " + variant.finish} finish={variant.finish} />
-      <div className={s.panel}>
+      <div data-purchase data-sku={selected?.sku} className={s.panel}>
         <Purchase product={product} variant={variant} choose={choose} hasSelection={!!selected}>
           <p>{description}</p>
         </Purchase>

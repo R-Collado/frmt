@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, categoryHref } from "../../../catalogue/categories";
 import { Footer } from "../../../components/footer/Footer";
 import { items } from "../items";
 import { descriptions } from "./copy";
+import { CatalogueLink } from "../../../components/CatalogueLink";
 import { Details } from "./Details";
 import s from "./details.module.css";
 
@@ -41,11 +41,11 @@ export default async function Page({ params, searchParams }: Props) {
   return <>
     <main id="home" className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
-      <Link className={s.back} href={categoryHref(category.slug)} prefetch={false}>
+      <CatalogueLink className={s.back} data-enter returnToOrigin href={categoryHref(category.slug)}>
         <span data-frame><svg aria-hidden width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" fill="none">
           <path d="M8 1 1 8l7 7M1 8h19" />
         </svg>{category.label}</span>
-      </Link>
+      </CatalogueLink>
       <Details key={product.id} product={product} description={description} />
     </main>
     <Footer />

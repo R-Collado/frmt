@@ -18,7 +18,7 @@ export function photos(product: Product, variant: Variant) {
 const views = ["Front", "Lifestyle", "Detail"];
 const sizes = "(max-width:760px) 43vw, 22vw";
 
-export function Card({ product, variant, choose, open, eager, hasSelection }: Selection & { hasSelection: boolean; open: () => void; eager: boolean }) {
+export function Card({ product, variant, choose, open, navigate, eager, hasSelection }: Selection & { hasSelection: boolean; open: () => void; navigate: () => void; eager: boolean }) {
   const [sample, preview] = useState<Variant>();
   const [hover, setHover] = useState(false);
   const [visited, setVisited] = useState("");
@@ -34,7 +34,7 @@ export function Card({ product, variant, choose, open, eager, hasSelection }: Se
   return <article className={s.card} data-product={product.id}>
     <div className={s.media} onPointerEnter={e => { if (e.pointerType === "mouse") { setVisited(current.sku); setHover(true); } }}
       onPointerLeave={() => setHover(false)}>
-      <Link className={s.photo} href={href} prefetch={false} aria-label={product.name}
+      <Link className={s.photo} href={href} onNavigate={navigate} prefetch={false} aria-label={product.name}
         onPointerDown={e => { start.current = {x:e.clientX, y:e.clientY, moved:false}; }}
         onPointerUp={e => {
           const dx = e.clientX - start.current.x;
@@ -57,7 +57,7 @@ export function Card({ product, variant, choose, open, eager, hasSelection }: Se
       </button>
     </div>
     <div className={s.line}>
-      <h2><Link href={href} prefetch={false} data-frame-for={photoId}>{product.name}</Link></h2>
+      <h2><Link href={href} onNavigate={navigate} prefetch={false} data-frame-for={photoId}>{product.name}</Link></h2>
       <span>{euros(current.priceCents)}</span>
     </div>
     <div className={s.line}>

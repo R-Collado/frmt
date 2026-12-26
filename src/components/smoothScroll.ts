@@ -30,6 +30,7 @@ export function attachSmoothScroll(reduced: MediaQueryList, render: () => void) 
   function reset() {
     lenis?.reset();
   }
+  document.addEventListener("frmt-restore", reset, options);
   window.addEventListener("popstate", reset, options);
   window.addEventListener("pageshow", reset, options);
   window.addEventListener("hashchange", reset, options);

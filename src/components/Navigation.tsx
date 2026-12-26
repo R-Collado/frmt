@@ -1,3 +1,4 @@
+import { CatalogueLink } from "./CatalogueLink";
 import Image from "next/image";
 import Link from "next/link";
 import { categories, categoryHref } from "../catalogue/categories";
@@ -37,7 +38,7 @@ export function Navigation() {
   const panel = (
     <nav className={mobile.links} aria-label="Mobile">
       {rows.map(({ label, image, href }) => (
-        <Link key={href} href={href} prefetch={false} data-menu-row="" className={mobile.row}>
+        <CatalogueLink key={href} href={href} data-menu-row="" className={mobile.row}>
           {image && (
             <Image data-menu-thumb="" data-frame src={image} alt=""
               width={64} height={64} sizes="clamp(44px, min(13.2vw, 6.2svh), 64px)" />
@@ -46,7 +47,7 @@ export function Navigation() {
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path d="M2 22 22 2M3 2h19v19" />
           </svg>
-        </Link>
+        </CatalogueLink>
       ))}
       <div className={mobile.secondary}>
         <span>Contact</span>
@@ -63,9 +64,9 @@ export function Navigation() {
       </Link>
       <div className={styles.categories}>
         {shopping.map(({ slug, label, href }) => (
-          <Link key={slug} href={href} prefetch={false}>
+          <CatalogueLink key={slug} href={href}>
             <span><Icon name={slug} />{slug === "shop" ? "Shop" : label}</span>
-          </Link>
+          </CatalogueLink>
         ))}
       </div>
       <div className={styles.tools}>
