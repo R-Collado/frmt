@@ -1,4 +1,4 @@
-import type { Row } from "../../components/bag/useBag";
+import type { Row } from "../../components/bag/row";
 import type { Product } from "../shop/listing";
 
 export const methods = {

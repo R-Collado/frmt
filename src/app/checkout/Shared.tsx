@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { gallery } from "../../catalogue/gallery";
 import { euros } from "../../catalogue/price";
-import { label, type Row } from "../../components/bag/useBag";
+import { label, type Row } from "../../components/bag/row";
 import { slug } from "../shop/listing";
 import s from "./checkout.module.css";
 

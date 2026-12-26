@@ -1,10 +1,8 @@
-import { useMemo, useSyncExternalStore } from "react";
-import type { Product, Variant } from "../../app/shop/listing";
-import { readLines, snapshot, subscribe, type Line } from "../combos/bag";
+"use client";
 
-export type Row = Line & { product: Product; variant: Variant };
-export const label = ({product, variant}: Row) => variant.finish +
-  (product.sized ? " / " + product.option + " " + variant.value : "");
+import { useMemo, useSyncExternalStore } from "react";
+import type { Product } from "../../app/shop/listing";
+import { readLines, snapshot, subscribe } from "../combos/bag";
 
 export function useBag(items: Product[]) {
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);

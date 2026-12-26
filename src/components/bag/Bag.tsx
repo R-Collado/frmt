@@ -9,7 +9,7 @@ import { save, type Line } from "../combos/bag";
 import { Icon } from "../Icon";
 import s from "./bag.module.css";
 
-import { label, type Row } from "./useBag";
+import { label, type Row } from "./row";
 type Removal = { row: Row; index: number; expires: number };
 type Props = {
   checkout: () => void; subtotal: number; items: Product[]; rows: Row[]; count: number; recent: Line[];
