@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { combos } from "../components/combos/catalogue";
 import { BetterTogether } from "../components/combos/BetterTogether";
 import { HeroPicture } from "../components/HeroPicture";
@@ -18,7 +19,7 @@ export default function Home() {
             </div>
             <div className={styles.copy}>
               <h1>Everyday objects.</h1>
-              <a href="/shop">
+              <Link href="/shop" prefetch={false}>
                 <span data-frame>
                   <span className={styles.desktopLabel}>Shop all</span>
                   <span className={styles.mobileLabel}>Shop all</span>
@@ -26,7 +27,7 @@ export default function Home() {
                     <path d="M2 18 18 2M2 2H18V18" />
                   </svg>
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         </section>

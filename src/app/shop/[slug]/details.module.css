@@ -1,0 +1,93 @@
+.page {
+  --line: 1px solid color-mix(in srgb,var(--ink) 28%,transparent);
+  --gap: clamp(8px,1.08vw,24px);
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  padding: max(var(--bar), 8vw) 4.5vw var(--section-gap);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.back, .back span { display:inline-flex; align-items:center; gap:12px }
+.title {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap: .35em;
+  font-size:clamp(2rem,9.33vw,11rem);
+  margin:.16em 0 .36em;
+  letter-spacing:-.055em;
+  line-height:1;
+}
+.title h1 { font:inherit; margin:0; text-wrap:balance }
+.title span { flex:none; font-size:.465em; letter-spacing:-.045em }
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,711fr) minmax(0,341fr);
+  gap:3.33vw;
+  align-items:start;
+}
+.mosaic {
+  display:grid;
+  grid-template-columns:470fr 228fr;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:var(--gap);
+  aspect-ratio:711/542;
+  width:100%;
+}
+.mosaic > button { position:relative; background:var(--stone) }
+.mosaic > button:first-child { grid-row:span 2 }
+.mosaic > button > span:first-child { position:absolute; inset:0 }
+.mosaic img { object-fit:cover }
+.plus {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  right:var(--gap);
+  top:var(--gap);
+  background:var(--paper);
+  width:clamp(38px,3.16vw,60px);
+  aspect-ratio:1;
+  font:400 1.9rem/1 var(--body);
+}
+.panel form { padding:0; font-size:clamp(1rem,1.42vw,1.5rem) }
+.panel p {
+  margin:0 0 1.5em;
+  padding:.45em 0 1.85em;
+  font-size:1.1em;
+  line-height:1.35;
+  color:var(--secondary);
+  border-bottom:var(--line);
+}
+.panel form > div[role=group] { margin: .6em 0 0 -6px }
+.panel [role=group] button span { width:24px }
+.panel form > div:has(output) { padding-block:.5em; gap:0 }
+.panel form > div:has(output) button { font-size:1.45em }
+.panel output { text-align:center; min-width:44px }
+.panel form > button { min-height:57px; padding:.7em .85em; font-size:1.2em; flex-wrap:wrap }
+.panel details { border-block:var(--line); margin-top:1.85em; font-size:clamp(1rem,1.42vw,1.5rem) }
+.panel summary,.panel dl div,.steps { display:flex; align-items:center; justify-content:space-between; gap:1em }
+.panel summary { list-style:none; cursor:pointer; min-height:54px; scroll-margin-top:calc(var(--bar) + 10px) }
+.panel summary::-webkit-details-marker { display:none }
+.panel summary::after { content:"+"; font-size:1.45em }
+.panel details[open] summary::after { content:"−" }
+.panel dl { margin:0 0 1em; color:var(--secondary); font-size:.95em }
+.panel dl div { padding-block:.35em }
+.panel dd { text-align:right; margin:0 }
+.large { height: min(74dvh, 85vw); position:relative }
+.large img { object-fit:contain }
+.steps button { font-size:1.6rem }
+@media (max-width:930px) {
+  .page { padding:var(--bar) var(--edge) var(--section-gap) }
+  .title { font-size:clamp(2rem,10vw,5.5rem); margin:.16em 0 .58em }
+  .title span { font-size:.59em }
+  .layout { grid-template-columns:minmax(0,1fr); gap:22px }
+  .mosaic { grid-template-columns:225fr 115fr; aspect-ratio:348/279 }
+  .panel p { padding:0 0 1.35em; margin-bottom:1em; font-size:1rem }
+  .panel form > button { font-size:1.25rem }
+  .large { height: min(70dvh, 125vw) }
+}
+@media (max-width:22rem) {
+  .title { flex-wrap:wrap; gap:.3em }
+  .title span { margin-left:auto }
+}

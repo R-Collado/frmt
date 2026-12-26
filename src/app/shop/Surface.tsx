@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type KeyboardEventHandler, type ReactNode } from "react";
 import s from "./shop.module.css";
 
-export function Surface({ title, kind, close, children }: {
-  title: string; kind: "filters" | "sort" | "quick"; close: () => void; children: ReactNode;
+export function Surface({ title, kind, close, children, onKeyDown }: {
+  title: string; kind: "filters" | "sort" | "quick" | "zoom"; onKeyDown?: KeyboardEventHandler<HTMLDialogElement>; close: () => void; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
@@ -28,7 +28,7 @@ export function Surface({ title, kind, close, children }: {
       dialog.close();
     };
   }, [kind]);
-  return <dialog ref={ref} aria-label={title} className={s.surface} data-kind={kind}
+  return <dialog ref={ref} onKeyDown={onKeyDown} aria-label={title} className={s.surface} data-kind={kind}
     data-lenis-prevent="" onCancel={close} onClick={event => {
       if (event.target !== ref.current) return;
       const r = event.currentTarget.getBoundingClientRect();

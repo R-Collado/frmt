@@ -71,7 +71,7 @@
 .card .dots { margin-left:-12px }
 .card .dots span { width:16px }
 .card .line + .line { min-height:44px }
-.card .line h2 button { position:relative; z-index:1 }
+.card .line h2 a { position:relative; z-index:1 }
 .feature {
   position:relative; grid-column:span 2; grid-row:span 2;
   display:flex; flex-direction:column; justify-content:end; align-items:start;
@@ -227,3 +227,10 @@
   .toolbar { font-size:.875rem; gap:0 .4em }
   .card .dots { margin-right:-8px }
 }
+.card h2 a, .info > a { display:inline-flex; align-items:center; gap:.4em }
+.surface[data-kind=zoom] { padding-inline:var(--gap) }
+@media (width > 760px) {
+  .surface[data-kind=zoom] { width:min(94vw,1100px) }
+}
+.surface[data-kind=zoom] .head { padding:0; border:0 }
+.surface[data-kind=zoom] h2 { font-size:1.125rem; letter-spacing:-.02em }

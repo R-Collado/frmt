@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { productHref } from "./productHref";
 import Image from "next/image";
 import { Fragment, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -42,7 +44,7 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
       defaults.get(product.id) ?? product.variants[0];
   }
   function controls(product: Product) {
-    return { product, variant: current(product), choose: (sku: string) => setSelected(prev => ({ ...prev, [scope + product.id]: sku })) };
+    return { product, hasSelection: !!selected[scope + product.id], variant: current(product), choose: (sku: string) => setSelected(prev => ({ ...prev, [scope + product.id]: sku })) };
   }
   const minimum = !results.length && category && category !== "multiple" ?
     Math.min(...products.filter(p => p.category === category).flatMap(p => p.variants.map(v => v.priceCents))) : null;
@@ -80,10 +82,10 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
     {results.length ? <div className={s.grid}>
       {results.map(({ product }, index) => <Fragment key={product.id}>
         {index === 8 && !groups && query.sort === "featured" &&
-          <button className={s.feature} aria-haspopup="dialog" onClick={() => setPanel(lamp)}>
+          <Link className={s.feature} href={productHref(lamp.id)} prefetch={false}>
             <span data-frame="photo"><Image fill sizes="(max-width:760px) 89vw, 45vw" src="/images/editorial/categories/living.webp" alt="" /></span>
             <small>Living</small>{lamp.name}<span aria-hidden>↗</span>
-          </button>}
+          </Link>}
         <Card {...controls(product)} eager={index < 4} open={() => setPanel(product)} />
       </Fragment>)}
     </div> : <section className={s.empty}>
@@ -108,6 +110,6 @@ function Results({ products, query }: { products: Product[]; query: Query }) {
       {orders.map(([key,text]) => <button className={s.order} key={key} aria-pressed={key === query.sort}
         onClick={() => commit({ ...query, sort:key })}>{text}</button>)}
     </Surface>}
-    {panel && typeof panel === "object" && <Preview hasSelection={!!selected[scope + panel.id]} {...controls(panel)} close={close} />}
+    {panel && typeof panel === "object" && <Preview {...controls(panel)} close={close} />}
   </main>;
 }
