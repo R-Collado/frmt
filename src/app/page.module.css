@@ -19,7 +19,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(0,0,0,.72),transparent 25%,transparent 60%,rgba(0,0,0,.8));
+  background: linear-gradient(rgb(0 0 0 / 48%), transparent 22%, transparent 70%, rgb(0 0 0 / 56%));
   opacity: clamp(0, 1.65 - var(--p) * 1.9, 1);
 }
 .copy {
@@ -95,7 +95,7 @@
   .mobileLabel { display: inline }
   .copy svg { width: 1em }
   .photo::after {
-    background: linear-gradient(rgb(0 0 0 / 72%), transparent 25%, transparent 54%, rgb(0 0 0 / 84%));
+    background: linear-gradient(rgb(0 0 0 / 48%), transparent 22%, transparent 58%, rgb(0 0 0 / 76%));
   }
 }
 @media (max-width: 930px) {
@@ -110,8 +110,8 @@
   .stage { position: relative }
 }
 
-@media (orientation: portrait), (max-width: 760px) {
-  .photo img { object-position: 69% center }
+@media (orientation: portrait) {
+  .photo img { object-position: 44% center }
 }
 
 /* The opaque page slides over the stationary footer. */

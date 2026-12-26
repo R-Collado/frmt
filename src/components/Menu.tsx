@@ -96,7 +96,7 @@ export function Menu({ children, panel }: { children: ReactNode; panel: ReactNod
       </nav>
       <div id="mobile-menu" className={mobile.overlay} inert={!open}>
         <div className={mobile.photo}>
-          {mounted && <Image src="/images/homepage/hero.webp" alt="" fill sizes="100vw" loading="eager" />}
+          {mounted && <Image src="/images/editorial/hero/analog-living.webp" alt="" fill sizes="(max-aspect-ratio: 16/9) 178svh, 100vw" loading="eager" />}
         </div>
         <div className={mobile.window} data-menu-window="">
           <div className={mobile.panel} data-menu-panel=""

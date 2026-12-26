@@ -14,8 +14,8 @@ export default function Home() {
         <section data-hero className={styles.track}>
           <div className={styles.stage}>
             <div className={styles.photo} data-photo>
-              <Image src="/images/homepage/hero.webp" fill sizes="100vw" loading="eager"
-                fetchPriority="high" alt="A hand lifts a stoneware mug beside an olive glass on a sunlit windowsill" />
+              <Image src="/images/editorial/hero/analog-living.webp" fill sizes="(max-aspect-ratio: 16/9) 178svh, 100vw" loading="eager"
+                fetchPriority="high" alt="A burnt-orange stoneware mug beside a sand-coloured portable radio resting on vinyl records in warm afternoon sunlight." />
             </div>
             <div className={styles.copy}>
               <h1>Everyday objects.</h1>
