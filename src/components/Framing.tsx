@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { beginIntro } from "./intro";
 import { attachSmoothScroll } from "./smoothScroll";
 
 const smooth = (fraction: number) => {
@@ -46,8 +47,23 @@ export function Framing() {
     let previousProgress = -1;
     let previousMobile = portraitLayout.matches;
 
+    let intro: ReturnType<typeof beginIntro>;
+    function releaseIntro() {
+      intro?.clear();
+      intro = undefined;
+      // Re-read scroll and the latest pointer/focus target before the next paint.
+      schedule();
+    }
+
     function update() {
       pending = 0;
+      if (intro) {
+        if (intro.tick(performance.now())) {
+          schedule();
+          return;
+        }
+        intro.finish();
+      }
       // Native tabbing can leave an already onscreen control under the fixed bar.
       const control = pendingFocus;
       pendingFocus = null;
@@ -288,8 +304,12 @@ export function Framing() {
       schedule();
     });
     mounts.observe(body, { childList: true, subtree: true, attributeFilter: ["aria-expanded"] });
+    document.addEventListener("frmt-intro-end", releaseIntro, options);
+    intro = beginIntro(frame, logo);
     visibility();
     return () => {
+      // A Strict Mode remount resumes from the parser timestamp.
+      intro?.clear();
       detachScroll();
       activeRow?.removeEventListener("scroll", schedule);
       controller.abort();

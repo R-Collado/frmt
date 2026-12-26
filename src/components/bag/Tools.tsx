@@ -42,12 +42,17 @@ export function Tools({ items }: { items: Product[] }) {
       setClosing(false);
       setPanel("bag");
     }
+    function edit() { setPanel("bag"); }
+    window.addEventListener("frmt-open-bag", edit);
     window.addEventListener(added, show);
     if (path === "/shop" && location.hash === "#bag") {
       history.replaceState(null, "", location.pathname + location.search);
       document.querySelector<HTMLButtonElement>('[data-tool="bag"]')?.click();
     }
-    return () => window.removeEventListener(added, show);
+    return () => {
+      window.removeEventListener(added, show);
+      window.removeEventListener("frmt-open-bag", edit);
+    };
   }, [path]);
 
   return <>

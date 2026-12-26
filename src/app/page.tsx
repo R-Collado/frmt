@@ -1,3 +1,4 @@
+import { HomeIntro } from "../components/HomeIntro";
 import Link from "next/link";
 import { combos } from "../components/combos/catalogue";
 import { BetterTogether } from "../components/combos/BetterTogether";
@@ -11,6 +12,7 @@ import styles from "./page.module.css";
 export default function Home() {
   return (
     <>
+      <HomeIntro />
       <main id="home" className={styles.content}>
         <section data-hero className={styles.track}>
           <div className={styles.stage}>

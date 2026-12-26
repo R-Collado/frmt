@@ -22,8 +22,20 @@ export function complete(rows: Row[], method: Method, amount: number, address: A
     method, delivery: methods[method].cents, total: amount,
     lines: rows.map(({sku, quantity, variant}) => ({sku, quantity, price: variant.priceCents})),
   };
+  const previous = latest;
   latest = {receipt, address};
-  try { sessionStorage.setItem(key, JSON.stringify(receipt)); } catch { /* Memory-only fallback. */ }
+  let stored: string | null = null;
+  try {
+    stored = sessionStorage.getItem(key);
+    sessionStorage.setItem(key, JSON.stringify(receipt));
+  } catch { /* The in-memory receipt still supports client navigation. */ }
+  return () => {
+    latest = previous;
+    try {
+      if (stored === null) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, stored);
+    } catch { /* Storage is unavailable. */ }
+  };
 }
 
 export function getReceipt(items: Product[]) {

@@ -13,3 +13,15 @@
 }
 .frmt-frame[data-wordmark-frame] { --l: clamp(14px, 4vw, 20px); --d: 3px }
 body:has(dialog:modal) .frmt-frame { display: none }
+
+@media (prefers-reduced-motion:no-preference) {
+  body:has(script[data-opening]) [data-site-header] > nav { opacity: var(--reveal,0) }
+  body:has(script[data-opening]) .frmt-frame {
+    --opening-size: calc(clamp(64px,15vw,82px) + 14px);
+    width: var(--opening-size);
+    height: var(--opening-size);
+    transform: translate3d(calc(50vw - 50%),calc(50svh - 50%),0);
+    animation: opening 240ms 120ms both;
+  }
+  @keyframes opening { from { opacity: 0 } to { opacity: 1 } }
+}

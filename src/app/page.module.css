@@ -120,3 +120,36 @@
   z-index: 1;
   background: var(--paper);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(body:has(script[data-opening])) .stage {
+    background: var(--ink);
+    --size: clamp(64px,15vw,82px);
+  }
+  :global(body:has(script[data-opening])) .photo {
+    clip-path: var(--window, inset(calc((100% - var(--size))/2) calc((100% - var(--size))/2)));
+    background: var(--ink);
+    overflow: clip;
+    will-change: clip-path;
+    animation: logoIn 220ms 105ms both;
+  }
+  :global(body:has(script[data-opening])) .photo img {
+    transform: scale(var(--zoom,1.09));
+    will-change: transform;
+  }
+  :global(body:has(script[data-opening])) .photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--ink) url("/images/brand/logo.svg") center / var(--size) var(--size) no-repeat;
+    opacity: var(--brand,1);
+    pointer-events: none;
+  }
+  :global(body:has(script[data-opening])) .copy {
+    opacity: var(--copy,0);
+    transition: none;
+  }
+}
+
+@keyframes logoIn { from { opacity: 0 } to { opacity: 1 } }
