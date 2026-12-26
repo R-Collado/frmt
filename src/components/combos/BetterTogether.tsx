@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "../Roll";
 import { useEffect, useRef, useState } from "react";
 import type { Combo, Product } from "./catalogue";
 import { addToBag } from "./bag";
@@ -243,10 +244,10 @@ export function BetterTogether({ combos }: { combos: Combo[] }) {
             ))}
           </div>
           <div className={styles.purchase}>
-            <button className={styles.buy} disabled={!selected.length} onClick={purchase}>
+            <button data-action data-arrow="diagonal" className={styles.buy} disabled={!selected.length} onClick={purchase}>
               <span aria-live="polite">{notice || label}</span>
               <span className={styles.price} aria-live="polite" aria-atomic="true">
-                {euros(total)}
+                <Roll money value={total} />
                 {!!selected.length && <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4">
                   <path d="M2 18 18 2M2 2H18V18" />
                 </svg>}

@@ -59,7 +59,7 @@
   width: 100%;
   border-bottom: 1px solid rgb(247 243 235 / 65%);
 }
-.field:focus-within { border-color: var(--paper); box-shadow: inset 0 -1px var(--paper) }
+.field:focus-within { border-color: var(--orange); box-shadow: inset 0 -1px var(--orange) }
 .field input {
   flex: 1;
   min-width: 0;
@@ -105,9 +105,10 @@
   min-height: 44px;
 }
 .groups ul { margin: 0; padding: 0; list-style: none }
+.groups a { background:linear-gradient(currentColor 0 0) left calc(50% + .72em) / 0 1px no-repeat }
 .groups a:focus-visible { color: var(--muted); outline-color: var(--paper) }
-@media (hover: hover) {
-  .groups a:hover { color: var(--muted); text-decoration: underline; text-underline-offset: .25em }
+@media (hover:hover) and (pointer:fine) {
+  .groups a:hover { color: var(--muted); background-size:100% 1px }
 }
 .logo {
   place-self: end;
@@ -164,12 +165,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .field { transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease) }
-  .groups a { transition: color 180ms ease-out }
-  .field button svg, .bottom svg { transition: transform 200ms var(--ease) }
+  .field { transition: border-color var(--interaction) var(--ease), box-shadow var(--interaction) var(--ease) }
+  .groups a { transition:color var(--interaction),background-size var(--interaction) var(--ease) }
+  .field button svg, .bottom svg { transition: transform var(--direction) var(--ease) }
   .field button:focus-visible svg { transform: translateX(4px) }
   .bottom a:focus-visible svg { transform: translateY(-4px) }
-  @media (hover: hover) {
+  @media (hover:hover) and (pointer:fine) {
     .field button:hover svg { transform: translateX(4px) }
     .bottom a:hover svg { transform: translateY(-4px) }
   }
@@ -181,4 +182,9 @@
 
 @keyframes appear {
   from { opacity: 0; transform: translateY(14px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .field button { transition:scale var(--fast) }
+  .field button:active { scale:.96 }
+  .newsletter output:not(:empty) { animation:appear var(--interaction) var(--ease) }
 }

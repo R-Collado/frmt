@@ -130,3 +130,6 @@
   .state { animation: reveal 180ms var(--ease) }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(6px) } }
+@media (prefers-reduced-motion:no-preference) {
+  .field { transition:border-color var(--interaction),box-shadow var(--interaction) }
+}

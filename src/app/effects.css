@@ -25,3 +25,42 @@ body:has(dialog:modal) .frmt-frame { display: none }
   }
   @keyframes opening { from { opacity: 0 } to { opacity: 1 } }
 }
+
+/* Only labelled actions opt into compression. Never move a frame target
+   to animate its arrow. */
+[data-arrow=right] { --arrow-offset:5px 0 }
+[data-arrow=left] { --arrow-offset:-5px 0 }
+[data-arrow=diagonal] { --arrow-offset:3px -3px }
+@media (hover:hover) and (pointer:fine) {
+  [data-action]:not(:disabled):hover { background-color:color-mix(in srgb,var(--ink) 88%,var(--paper)) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-action] { transition:background-color var(--interaction),scale var(--interaction) var(--ease) }
+  [data-action]:not(:disabled):active { scale:.985; transition-duration:var(--press) }
+  [data-arrow] :is(svg,span[aria-hidden=true]) { transition:translate var(--direction) var(--ease) }
+  @media (hover:hover) and (pointer:fine) {
+    [data-arrow]:not(:disabled):hover :is(svg,span[aria-hidden=true]) { translate:var(--arrow-offset) }
+  }
+  :is(form,fieldset) [role=alert]:not(:empty) { animation:frmt-feedback var(--interaction) var(--ease) }
+}
+@keyframes frmt-feedback { from { opacity:0; translate:0 3px } }
+@media (prefers-reduced-motion:no-preference) {
+  [data-underline] { position:relative }
+  [data-underline]::after {
+    content:""; position:absolute; inset:auto 0 calc(50% - .74em); height:1px;
+    background:currentColor; transform:scaleX(0); transform-origin:left;
+    transition:transform var(--interaction) var(--ease); pointer-events:none;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    [data-underline]:hover::after { transform:scaleX(1) }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    [data-arrow]:hover [data-underline]::after { transform:scaleX(1) }
+    [data-retrace]:hover {
+      text-decoration-color:transparent;
+      background:linear-gradient(currentColor 0 0) left calc(50% + .75em) / 100% 1px no-repeat;
+      animation:frmt-line var(--interaction) var(--ease);
+    }
+  }
+}
+@keyframes frmt-line { from { background-size:0 1px } }

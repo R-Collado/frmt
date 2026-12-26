@@ -41,10 +41,10 @@ export default async function Page({ params, searchParams }: Props) {
   return <>
     <main id="home" className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
-      <CatalogueLink className={s.back} data-enter returnToOrigin href={categoryHref(category.slug)}>
+      <CatalogueLink data-arrow="left" className={s.back} data-enter returnToOrigin href={categoryHref(category.slug)}>
         <span data-frame><svg aria-hidden width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" fill="none">
           <path d="M8 1 1 8l7 7M1 8h19" />
-        </svg>{category.label}</span>
+        </svg><span data-underline>{category.label}</span></span>
       </CatalogueLink>
       <Details key={product.id} product={product} description={description} />
     </main>

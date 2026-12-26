@@ -75,11 +75,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .photo img { transition: transform 500ms var(--ease) }
-  .label svg { transition: transform var(--frame-time) var(--ease) }
+  .label svg { transition: transform var(--direction) var(--ease) }
   .item:focus-visible img { transform: scale(1.025) }
   .item:focus-visible svg { transform: translateX(4px) }
 
-  @media (hover: hover) {
+  @media (hover:hover) and (pointer:fine) {
     .item:hover img { transform: scale(1.025) }
     .item:hover svg { transform: translateX(4px) }
   }
@@ -108,4 +108,12 @@
 @keyframes fadePhoto {
   from { opacity: .35 }
   to { opacity: 1 }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .label { background:linear-gradient(currentColor 0 0) left bottom / 0 1px no-repeat; background-origin:border-box }
+  .item:hover .label { background-size:100% 1px }
+  @media (prefers-reduced-motion:no-preference) {
+    .label { transition:background-size var(--interaction) var(--ease) }
+  }
 }

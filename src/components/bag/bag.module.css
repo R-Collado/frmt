@@ -58,7 +58,7 @@
   font-size: var(--supporting-copy);
   border-bottom: var(--line);
 }
-.primary span,.secondary span { font-size: 1.4em }
+.primary span,.secondary span[aria-hidden] { font-size: 1.4em }
 .empty {
   min-height: 100%;
   display: flex;
@@ -101,7 +101,7 @@
 .controls { flex-wrap: wrap; margin-top: 6px; margin-bottom: -5px; font-size: 1rem }
 .step { display: flex; align-items: center; position: relative; font-variant-numeric: tabular-nums }
 .step::before { content: ""; position: absolute; inset: 5px 0; border: var(--line); pointer-events: none }
-.step span { min-width: 1em; text-align: center }
+.step bdi { min-width: 1em; text-align: center }
 .step button { font-size: 1.25rem }
 .step button:disabled { cursor: default; color: var(--secondary) }
 .remove,.undo button { color: var(--secondary); text-decoration: underline; text-underline-offset: 4px; font-size: .875rem }
@@ -119,7 +119,7 @@
   .scroll { flex: none; overflow: visible }
   .item { column-gap: 8px }
 }
-@media (hover:hover) {
+@media (hover:hover) and (pointer:fine) {
   .bag button:enabled:not(.primary):hover { color: color-mix(in srgb,var(--orange) 65%,var(--ink)) }
   .primary:hover { background: #383732 }
 }
@@ -127,6 +127,7 @@
   .slot { transition: grid-template-rows 250ms var(--ease), opacity 220ms, visibility 250ms }
   .slot[data-added] .item { animation: rise 250ms var(--ease) }
   .empty,.bag footer { animation: rise 200ms var(--ease) }
-  .count,.price,.step span { animation: rise 160ms var(--ease) }
+  .step button { transition:scale var(--fast) }
+  .step button:enabled:active { scale:.94 }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(4px) } }

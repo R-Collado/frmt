@@ -1,3 +1,4 @@
+import { Roll } from "../../components/Roll";
 import { useState } from "react";
 import { categories } from "../../catalogue/categories";
 import { empty, listing, problem, swatches, toggle, type Query, type Product } from "./listing";
@@ -23,7 +24,7 @@ export function Filters({ query, products, commit, close }: {
           <summary>Category</summary>
           <div className={s.choices}>
             {categories.map(c => <button key={c.slug} type="button" aria-pressed={draft.category.includes(c.slug)}
-              onClick={() => flip("category", c.slug)}>{c.label}</button>)}
+              onClick={() => flip("category", c.slug)}>{c.label}<span aria-hidden="true">{c.label}</span></button>)}
           </div>
         </details>
         <details open>
@@ -49,9 +50,9 @@ export function Filters({ query, products, commit, close }: {
         </details>
       </div>
       <div className={s.actions}>
-        <button type="button" className={s.link} onClick={() => set({ ...empty, q: query.q, sort: query.sort })}>Clear all</button>
-        <button className={s.primary} disabled={!!error}><span aria-live="polite">
-          {error ? "Check price" : `Show ${count} object${count === 1 ? "" : "s"}`}</span><span aria-hidden>→</span></button>
+        <button type="button" data-retrace className={s.link} onClick={() => set({ ...empty, q: query.q, sort: query.sort })}>Clear all</button>
+        <button data-action data-arrow="right" className={s.primary} disabled={!!error}><span aria-live="polite">
+          {error ? "Check price" : <>Show <Roll value={count} /> object{count === 1 ? "" : "s"}</>}</span><span aria-hidden>→</span></button>
       </div>
     </form>
   </Surface>;

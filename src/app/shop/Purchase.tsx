@@ -1,6 +1,6 @@
+import { Roll } from "../../components/Roll";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { euros } from "../../catalogue/price";
 import { addToBag } from "../../components/combos/bag";
 import { swatches, type Product, type Variant } from "./listing";
 import { productHref } from "./productHref";
@@ -54,13 +54,13 @@ export function Purchase({ product, variant, choose, hasSelection, children, onV
         </select>
       </label>}
       <div className={s.quantity}>Quantity
-        <button type="button" aria-label="Decrease quantity" disabled={quantity===1} onClick={() => {setQuantity(quantity-1);setNotice("");}}>−</button>
-        <output>{quantity}</output>
-        <button type="button" aria-label="Increase quantity" onClick={() => {setQuantity(quantity+1);setNotice("");}}>+</button>
+        <button type="button" aria-label="Decrease quantity" disabled={quantity===1} onClick={() => {setQuantity(n => Math.max(1,n-1));setNotice("");}}>−</button>
+        <output><Roll value={quantity} /></output>
+        <button type="button" aria-label="Increase quantity" onClick={() => {setQuantity(n => n+1);setNotice("");}}>+</button>
       </div>
-      <button className={s.primary}>Add to bag <span>{euros(total)}</span></button>
+      <button data-action className={s.primary}>Add to bag <Roll money value={total} /></button>
       <div role="status">{notice}</div>
-      {onView && <Link onNavigate={onView} className={s.link} prefetch={false}
+      {onView && <Link data-arrow="diagonal" onNavigate={onView} className={s.link} prefetch={false}
         href={productHref(product.id, product.sized && !hasSelection ? undefined : variant.sku)}>
         View product <span aria-hidden>↗</span>
       </Link>}

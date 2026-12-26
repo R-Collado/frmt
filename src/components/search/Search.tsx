@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "../Roll";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -58,7 +59,7 @@ export function SearchContent({ items, dismiss, finish }: { dismiss: () => void;
       <Icon name="search" />
       <input ref={field} aria-label="Search objects" placeholder="Search objects" autoComplete="off"
         enterKeyHint="search" value={text} onChange={event => update(event.target.value)} />
-      {text && <button type="button" className={s.clear} onClick={() => update("")}>Clear</button>}
+      {text && <button type="button" data-retrace className={s.clear} onClick={() => update("")}>Clear</button>}
     </form>
     <span className={s.status} role="status" aria-atomic="true">{query && resultText}</span>
     <div className={s.scroll} ref={list} data-drawer-scroll="">
@@ -73,7 +74,7 @@ export function SearchContent({ items, dismiss, finish }: { dismiss: () => void;
             <button key={term} onClick={() => update(term)}>{term}</button>)}</div>
         </section>}
         <section>
-          <h3>{count ? resultText : "Recommended objects"}</h3>
+          <h3>{count ? <><Roll value={count} />{count === 1 ? " result" : " results"}</> : "Recommended objects"}</h3>
           {products.map(({product, variant}) => {
             const src = gallery(product.id, variant.finish.toLowerCase().replaceAll(" ", "-")).main;
             return <Link key={product.id} className={s.product} prefetch={false} onNavigate={finish}
@@ -86,14 +87,14 @@ export function SearchContent({ items, dismiss, finish }: { dismiss: () => void;
         </section>
         {query && category && <section>
           <h3>Category</h3>
-          <Link className={s.action} prefetch={false} onNavigate={finish} href={categoryHref(category.slug)}>
-            {category.label}<span aria-hidden>↗</span>
+          <Link data-arrow="diagonal" className={s.action} prefetch={false} onNavigate={finish} href={categoryHref(category.slug)}>
+            <span data-underline>{category.label}</span><span aria-hidden>↗</span>
           </Link>
         </section>}
       </div>
     </div>
-    <Link prefetch={false} onNavigate={finish} className={s.action} href={count ? resultsUrl : "/shop"}>
-      {count ? "View all " + resultText : "Shop all objects"}<span aria-hidden>↗</span>
+    <Link prefetch={false} onNavigate={finish} data-arrow="diagonal" className={s.action} href={count ? resultsUrl : "/shop"}>
+      <span data-underline>{count ? "View all " + resultText : "Shop all objects"}</span><span aria-hidden>↗</span>
     </Link>
   </div>;
 }

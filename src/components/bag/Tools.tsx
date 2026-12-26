@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "../Roll";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Product } from "../../app/shop/listing";
 import { Icon } from "../Icon";
@@ -65,7 +66,7 @@ export function Tools({ items }: { items: Product[] }) {
         setPanel(tool);
       }}>
       <span className={s.trigger}><Icon name={tool} />{tool}
-        {tool === "bag" && count > 0 && <b key={count} className={s.count}>{count}</b>}
+        {tool === "bag" && count > 0 && <b className={s.count}><Roll value={count} /></b>}
       </span>
     </button>)}
     {panel && <Drawer onClosed={closed} labelledBy={panel + "-title"} closing={closing} finish={finish} dismiss={dismiss}>

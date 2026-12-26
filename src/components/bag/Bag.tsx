@@ -1,3 +1,4 @@
+import { Roll } from "../Roll";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -5,7 +6,7 @@ import { slug, type Product, type Variant } from "../../app/shop/listing";
 import { productHref } from "../../app/shop/productHref";
 import { gallery } from "../../catalogue/gallery";
 import { euros } from "../../catalogue/price";
-import { save, type Line } from "../combos/bag";
+import { readLines, save, snapshot, type Line } from "../combos/bag";
 import { Icon } from "../Icon";
 import s from "./bag.module.css";
 
@@ -23,7 +24,7 @@ function Empty({items, finish, search}: Pick<Props, "items" | "finish" | "search
     <div>
       <Icon name="bag" />
       <h3>Your bag is empty</h3>
-      <Link href="/shop" prefetch={false} onNavigate={finish} className={s.primary}>Shop all objects {arrow}</Link>
+      <Link href="/shop" prefetch={false} onNavigate={finish} data-action data-arrow="right" className={s.primary}>Shop all objects {arrow}</Link>
     </div>
     <section>
       <h4>Explore objects</h4>
@@ -40,7 +41,7 @@ function Empty({items, finish, search}: Pick<Props, "items" | "finish" | "search
         })}
       </div>
     </section>
-    <button className={s.secondary} onClick={search}>Search the catalogue {arrow}</button>
+    <button data-arrow="right" className={s.secondary} onClick={search}><span data-underline>Search the catalogue</span> {arrow}</button>
   </div>;
 }
 
@@ -55,15 +56,15 @@ function Item({row, finish, change, remove}: {
         sizes="(max-width:760px) 25vw, (max-width:1660px) 10vw, 160px" />
       <span>{product.name}</span>
     </Link>
-    <span className={s.price} key={quantity}>{euros(quantity * variant.priceCents)}</span>
+    <Roll money value={quantity * variant.priceCents} />
     <small>{label(row)}{quantity > 1 && "　/　" + euros(variant.priceCents) + " each"}</small>
     <div className={s.controls}>
       <div className={s.step}>
         <button aria-label={"Decrease quantity of " + name} disabled={quantity === 1} onClick={() => change(-1)}>−</button>
-        <span key={quantity}>{quantity}</span>
+        <Roll value={quantity} />
         <button aria-label={"Increase quantity of " + name} onClick={() => change(1)}>+</button>
       </div>
-      <button className={s.remove} aria-label={"Remove " + name} onClick={() => remove(Date.now())}>Remove</button>
+      <button data-retrace className={s.remove} aria-label={"Remove " + name} onClick={() => remove(Date.now())}>Remove</button>
     </div>
   </div>;
 }
@@ -125,9 +126,14 @@ export function Bag({checkout, subtotal, items, rows, recent, count, finish, dis
     }
   }
   function change(row: Row, delta: number) {
-    const quantity = row.quantity + delta;
+    // A burst of clicks can precede the next external-store render.
+    const lines = readLines(snapshot());
+    const current = lines.find(line => line.sku === row.sku);
+    if (!current) return;
+    const quantity = current.quantity + delta;
     if (quantity < 1 || !Number.isSafeInteger(quantity * row.variant.priceCents)) return;
-    const saved = update(rows.map(r => r === row ? {...row, quantity} : r), row.product.name + ", quantity " + quantity);
+    current.quantity = quantity;
+    const saved = update(lines, row.product.name + ", quantity " + quantity);
     if (saved && quantity === 1) focusIndex.current = rows.indexOf(row);
   }
   function remove(row: Row, time: number) {
@@ -146,7 +152,7 @@ export function Bag({checkout, subtotal, items, rows, recent, count, finish, dis
 
   return <div className={s.bag}>
     <header>
-      <h2 id="bag-title">Your bag{count ? " (" + count + ")" : ""}</h2>
+      <h2 id="bag-title">Your bag{!!count && <> (<Roll value={count} />)</>}</h2>
       <button ref={close} aria-label="Close bag" onClick={dismiss}>×</button>
     </header>
     <span role="status" className={s.status}>{message}</span>
@@ -156,16 +162,16 @@ export function Bag({checkout, subtotal, items, rows, recent, count, finish, dis
         data-added={recent.some(r => r.sku === row.sku) || undefined}>
         <div><Item row={row} finish={finish} change={delta => change(row,delta)} remove={time => remove(row, time)} /></div>
       </div>)}
-      {count ? <button className={s.secondary} onClick={dismiss}>Continue shopping {arrow}</button>
+      {count ? <button data-arrow="right" className={s.secondary} onClick={dismiss}><span data-underline>Continue shopping</span> {arrow}</button>
         : <Empty items={items} finish={finish} search={search} />}
     </div>
     {last && <div className={s.undo}>{last.row.product.name} removed
       <button ref={undo} onClick={() => restore(last)}>Undo</button>
     </div>}
     {!!count && <footer>
-      <div>Subtotal <span className={s.price} key={subtotal}>{euros(subtotal)}</span></div>
+      <div>Subtotal <Roll money value={subtotal} /></div>
       <small role="status">Shipping calculated at checkout.</small>
-      <button className={s.primary} onClick={checkout}>Checkout {arrow}</button>
+      <button data-action data-arrow="right" className={s.primary} onClick={checkout}>Checkout {arrow}</button>
     </footer>}
   </div>;
 }

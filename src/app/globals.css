@@ -11,7 +11,8 @@
   --caption-gap: clamp(10px, 1vw, 16px);
   --link-arrow: clamp(1rem, 1.45vw, 1.625rem);
   --edge:6.1vw; --gutter:clamp(12px,1.5vw,28px);
-  --frame-time:220ms; --return-delay:120ms; --ease:cubic-bezier(.22,.75,.22,1);
+  --press:100ms; --fast:150ms; --interaction:200ms; --direction:220ms; --selection:250ms;
+  --frame-time:var(--direction); --return-delay:120ms; --ease:cubic-bezier(.22,.75,.22,1);
 }
 @media (max-width:760px) { :root { --edge:5.5vw; } }
 @media (prefers-reduced-motion:reduce) {

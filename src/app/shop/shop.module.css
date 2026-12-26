@@ -28,10 +28,11 @@
 .toolbar button { min-height: max(44px,3.2em) }
 .toolbar button > span { display:inline-flex; align-items:center; gap: .55em }
 .shortcuts { margin-right:auto; gap:3vw; flex-wrap:wrap }
-.shortcuts button[aria-pressed=true] { box-shadow: inset 0 -2px }
 .mobile { display:none }
 .link { text-decoration:underline; text-underline-offset:.25em }
-.tags { flex-wrap:wrap; justify-content:start; margin-top:.8em; font-size:.94em }
+.strip { min-height:0 }
+.strip[data-active=true] { min-height:44px; margin-top:.752em }
+.tags { min-height:0; flex-wrap:wrap; justify-content:start; font-size:.94em }
 .tags button:not(.link) { max-width:100%; overflow-wrap:anywhere; padding:0 .8em; background:color-mix(in srgb,var(--ink) 6%,transparent) }
 .tags .link { margin-left:1em }
 .grid {
@@ -129,8 +130,7 @@
 .filters details[open] summary::after { content:"−" }
 .choices,.bounds { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65em; margin-top:.5em }
 .choices button { border:var(--line); padding:.65em; text-align:left; flex-wrap:wrap }
-.choices button[aria-pressed=true],.primary { background:var(--ink); color:var(--paper) }
-.choices button[aria-pressed=true]::after,.order[aria-pressed=true]::after { content:"✓" }
+.primary { background:var(--ink); color:var(--paper) }
 .bounds { gap:1.4em }
 .bounds span { display:flex; align-items:center; font:400 1.25rem var(--body); border-bottom:var(--line) }
 .bounds input { border:none; width:100% }
@@ -229,3 +229,34 @@
   .card .dots { margin-right:-8px }
 }
 .card h2 a, .info > a { display:inline-flex; align-items:center; gap:.4em }
+
+.choices button { position:relative }
+.choices button > span {
+  position:absolute; inset:0; padding:inherit; display:flex; align-items:center;
+  justify-content:space-between; color:var(--paper); background:var(--ink);
+  clip-path:inset(0 100% 0 0); pointer-events:none;
+}
+.choices button[aria-pressed=true] > span { clip-path:inset(0) }
+.choices button > span::after,.order::after { content:"✓"; opacity:0 }
+.choices button[aria-pressed=true] > span::after,.order[aria-pressed=true]::after { opacity:1 }
+.shortcuts button {
+  background:linear-gradient(currentColor 0 0) left bottom / 0 2px no-repeat;
+}
+.shortcuts button[aria-pressed=true] { background-size:100% 2px }
+.bounds span:focus-within { border-color:var(--orange); box-shadow:inset 0 -1px var(--orange) }
+.bounds span:has([aria-invalid=true]) { border-color:#96350e }
+@media (hover:hover) and (pointer:fine) {
+  .order:hover,.choices button:hover,.tags button:not(.link):hover { background-color:color-mix(in srgb,var(--ink) 10%,transparent) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .choices button > span { transition:clip-path var(--selection) var(--ease) }
+  .choices button > span::after,.order::after { transition:opacity var(--interaction) }
+  .shortcuts button { transition:background-size var(--selection) var(--ease) }
+  .order,.choices button,.tags button { transition:background-color var(--fast),scale var(--fast) }
+  .quantity button,.head button { transition:scale var(--fast) }
+  .quantity button:enabled:active,.head button:active,.tags button:active,.order:active { scale:.94 }
+  .bounds span { transition:border-color var(--interaction),box-shadow var(--interaction) }
+  .strip { transition:min-height var(--interaction) var(--ease),margin-top var(--interaction) var(--ease) }
+  .tags button { animation:chip var(--interaction) var(--ease) }
+}
+@keyframes chip { from { opacity:0; translate:-4px 0 } }

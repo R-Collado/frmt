@@ -1,0 +1,25 @@
+.roll {
+  display:inline-grid;
+  vertical-align:bottom;
+  line-height:inherit;
+  overflow:hidden;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  --shift:100%;
+  --duration:var(--direction);
+}
+.roll[data-money=true] { --duration:var(--selection); text-align:end }
+.roll[data-down=true] { --shift:-100% }
+.roll i { grid-area:1/1; font-style:normal }
+.roll i[aria-hidden] { visibility:hidden }
+.roll i[aria-hidden]::before { content:attr(data-previous) }
+.roll i[aria-hidden] { animation:leave var(--duration) var(--ease) }
+.roll i + i { animation:enter var(--duration) var(--ease) }
+@media (prefers-reduced-motion:reduce) {
+  .roll i[aria-hidden],.roll i + i { animation-duration:0s }
+}
+@keyframes enter { from { transform:translateY(var(--shift)) } }
+@keyframes leave {
+  from { visibility:visible; transform:none }
+  to { visibility:visible; transform:translateY(calc(-1 * var(--shift))) }
+}

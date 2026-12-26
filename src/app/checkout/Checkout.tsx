@@ -1,5 +1,6 @@
 "use client";
 
+import { Roll } from "../../components/Roll";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { euros } from "../../catalogue/price";
@@ -142,8 +143,8 @@ export function Checkout({items}: {items: Product[]}) {
         <p>Demo checkout. No payment required.</p>
         <small>Use fictional details.</small>
         {notice && <p role="alert">{notice}</p>}
-        <button className={s.primary} disabled={busy || !Number.isSafeInteger(amount)}>
-          <span aria-live="polite">{busy ? "Placing demo order…" : "Place demo order · " + euros(amount)}</span>
+        <button data-action data-arrow="right" className={s.primary} disabled={busy || !Number.isSafeInteger(amount)}>
+          <span aria-live="polite">{busy ? <span className={s.processing}>Placing demo order<i>…</i></span> : <>Place demo order · <Roll money value={amount} /></>}</span>
           <span aria-hidden>→</span>
         </button>
       </div>;
@@ -153,7 +154,7 @@ export function Checkout({items}: {items: Product[]}) {
     <h1>Checkout</h1>
     <aside ref={summary} className={s.summary} aria-label="Order summary">
       <button type="button" className={s.toggle} aria-expanded={expanded} aria-controls="summary" onClick={() => expand(!expanded)}>
-        Order summary ({count}) {expanded ? "−" : "+"}<span>{euros(amount)}</span>
+        Order summary (<Roll value={count} />) {expanded ? "−" : "+"}<Roll money value={amount} />
       </button>
       <div id="summary" className={s.panel} data-open={expanded}><div>
         <div className={s.line}><h2>Order summary</h2>
@@ -163,9 +164,9 @@ export function Checkout({items}: {items: Product[]}) {
           }}>Edit bag</button>
         </div>
         <Lines rows={rows} />
-        <div className={s.line}>Subtotal <span>{euros(subtotal)}</span></div>
-        <div className={s.line}>{delivery.name} delivery <span>{euros(delivery.cents)}</span></div>
-        <div className={s.total}>Total <span key={amount}>{euros(amount)}</span></div>
+        <div className={s.line}>Subtotal <Roll money value={subtotal} /></div>
+        <div className={s.line}>{delivery.name} delivery <Roll money value={delivery.cents} /></div>
+        <div className={s.total}>Total <Roll money value={amount} /></div>
       </div></div>
       {!narrow && action}
     </aside>

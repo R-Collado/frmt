@@ -21,7 +21,7 @@ export default function Home() {
             </div>
             <div className={styles.copy}>
               <h1>Everyday objects.</h1>
-              <Link href="/shop" prefetch={false}>
+              <Link data-arrow="diagonal" href="/shop" prefetch={false}>
                 <span data-frame>
                   <span className={styles.desktopLabel}>Shop all</span>
                   <span className={styles.mobileLabel}>Shop all</span>

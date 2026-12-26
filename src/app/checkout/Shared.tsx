@@ -26,5 +26,5 @@ export function Lines({rows}: {rows: Row[]}) {
 }
 
 export function Continue() {
-  return <Link className={s.primary} href="/shop">Continue shopping <span aria-hidden>→</span></Link>;
+  return <Link data-action data-arrow="right" className={s.primary} href="/shop">Continue shopping <span aria-hidden>→</span></Link>;
 }
